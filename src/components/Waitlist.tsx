@@ -6,7 +6,7 @@ import { track } from "../lib/analytics";
 /**
  * The book waitlist. Sign-ups go to the book's form in Kit (kit.com), which
  * keeps the list, counts the interest per book and sends the launch email.
- * Kit emails each person a link to confirm before adding them.
+ * The forms auto-confirm, so nobody has to click a link in an email first.
  */
 const kitUrl = (form: string) => `https://app.kit.com/forms/${form}/subscriptions`;
 
@@ -116,11 +116,11 @@ export function Waitlist({ email: contact }: { email: string }) {
         <img className="wl__cover" src={info.poster} alt="" width={info.width} height={info.height} />
         {done ? (
           <div className="wl__body" role="status">
-            <p className="wl__kicker">One more step</p>
-            <h2 id="wl-title">Check your inbox.</h2>
+            <p className="wl__kicker">You are on the list</p>
+            <h2 id="wl-title">See you on launch day.</h2>
             <p>
-              Tap the link in the email that just went out to confirm. Then one more email will arrive the day{" "}
-              <em>{info.title}</em> goes live.
+              An email will arrive the day <em>{info.title}</em> goes live. Until then, the peek inside is free to
+              read as many times as the kids ask.
             </p>
             <button className="wl__btn" onClick={() => setBook(null)}>
               Back to the book
