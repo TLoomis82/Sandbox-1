@@ -17,10 +17,29 @@ import { ResumeView } from "./components/ResumeView";
 import { Welcome, shouldShowWelcome } from "./components/Welcome";
 import { ServicesView } from "./components/ServicesView";
 import { SideProjectsView } from "./components/SideProjectsView";
+import { BooksPage } from "./components/BooksPage";
+import { ScreenplaysPage } from "./components/ScreenplaysPage";
 import { StoryMaker } from "./components/StoryMaker";
+import { ManInComa } from "./components/ManInComa";
+import { Waitlist } from "./components/Waitlist";
+import { GobbledygookBook } from "./components/GobbledygookBook";
+import { FruitBowlBook } from "./components/FruitBowlBook";
+import { BOOK_IDS, isBookId, type BookId } from "./data/books";
+import { SirBook } from "./components/SirBook";
+import { RemyaBook } from "./components/RemyaBook";
 
 /** Views reachable by URL hash, so recruiters and clients can be sent straight there. */
-const HASH_VIEWS: Record<string, View> = { "#resume": "resume", "#services": "services", "#side": "side", "#story": "side" };
+const HASH_VIEWS: Record<string, View> = {
+  "#resume": "resume",
+  "#services": "services",
+  "#side": "side",
+  "#screenplays": "screenplays",
+  "#books": "books",
+  "#story": "screenplays",
+  "#man-in-coma": "screenplays",
+  // Every children's book opens over the Children's Books page.
+  ...Object.fromEntries(BOOK_IDS.map((id) => [`#${id}`, "books" as View])),
+};
 
 const bounds = yearBounds(rawJobs);
 const allFilters = (): Filters => ({ companies: new Set(), years: bounds });
@@ -58,9 +77,26 @@ export default function App() {
   // The Story Maker plays full screen over the Side Projects page; #story links straight to it.
   const [story, setStory] = useState(() => location.hash === "#story");
   const openStory = useCallback(() => setStory(true), []);
+  // Man in Coma plays the same way, at #man-in-coma.
+  const [coma, setComa] = useState(() => location.hash === "#man-in-coma");
+  const openComa = useCallback(() => setComa(true), []);
+  const closeComa = useCallback(() => {
+    setComa(false);
+    setView("screenplays");
+  }, []);
   const closeStory = useCallback(() => {
     setStory(false);
-    setView("side");
+    setView("screenplays");
+    setIntro(false);
+  }, []);
+  // The children's books open the same way; #gobbledygook, #vitamemes and the rest link straight to them.
+  const [book, setBook] = useState<BookId | null>(() => {
+    const id = location.hash.slice(1);
+    return isBookId(id) ? id : null;
+  });
+  const closeBook = useCallback(() => {
+    setBook(null);
+    setView("books");
     setIntro(false);
   }, []);
 
@@ -80,13 +116,15 @@ export default function App() {
     if (selectedId && !visibleIds.has(selectedId)) setSelectedId(null);
   }, [visibleIds, selectedId]);
 
+  // An open story or book keeps its own hash, so the address bar can be copied and shared.
   useEffect(() => {
-    history.replaceState(null, "", view === "map" ? location.pathname : `#${view}`);
-  }, [view]);
+    const hash = story ? "story" : coma ? "man-in-coma" : book ?? (view === "map" ? "" : view);
+    history.replaceState(null, "", hash ? `#${hash}` : location.pathname);
+  }, [view, story, coma, book]);
 
   useEffect(() => {
-    trackView(story ? "story" : view);
-  }, [view, story]);
+    trackView(story ? "story" : coma ? "man-in-coma" : book ?? view);
+  }, [view, story, coma, book]);
 
   // Guided tour: oldest role to newest. The timeline's progress bar times each
   // stop and calls nextStop when it fills, so pausing freezes the countdown.
@@ -211,7 +249,8 @@ export default function App() {
         onGlobeView={setGlobeView}
       />
 
-      <TopBar profile={profile} view={view} onViewChange={changeView} onHome={goHome} />
+      {/* The Children's Books page is a shop for parents, with its own header. */}
+      {view !== "books" && <TopBar profile={profile} view={view} onViewChange={changeView} onHome={goHome} />}
 
       {view === "map" && (
         <>
@@ -282,8 +321,33 @@ export default function App() {
         />
       )}
 
-      {view === "side" && <SideProjectsView onOpenStory={openStory} />}
+      {view === "side" && (
+        <SideProjectsView onOpenScreenplays={() => changeView("screenplays")} onOpenBooks={() => changeView("books")} />
+      )}
+      {view === "screenplays" && (
+        <ScreenplaysPage
+          email={profile.email}
+          onOpenStory={openStory}
+          onOpenComa={openComa}
+          onBack={() => changeView("side")}
+          onOpenBooks={() => changeView("books")}
+        />
+      )}
+      {view === "books" && (
+        <BooksPage
+          onOpenBook={setBook}
+          onBack={() => changeView("side")}
+          onHome={goHome}
+          onOpenScreenplays={() => changeView("screenplays")}
+        />
+      )}
       {story && <StoryMaker email={profile.email} onClose={closeStory} />}
+      {coma && <ManInComa email={profile.email} onClose={closeComa} />}
+      <Waitlist email={profile.email} />
+      {book === "gobbledygook" && <GobbledygookBook email={profile.email} onClose={closeBook} />}
+      {book === "vitamemes" && <FruitBowlBook email={profile.email} onClose={closeBook} />}
+      {book === "remya" && <RemyaBook email={profile.email} onClose={closeBook} />}
+      {book === "sir-talks-a-lot" && <SirBook email={profile.email} onClose={closeBook} />}
 
       <Lightbox item={lightbox?.item ?? null} job={lightbox?.job ?? null} email={profile.email} onClose={closeLightbox} />
     </div>

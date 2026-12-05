@@ -1,0 +1,7 @@
+DejaVu Serif Bold, DejaVu Serif Bold Italic and DejaVu Sans Mono (Latin subsets).
+Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.
+
+Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a
+trademark of Bitstream, Inc.
+
+Full license: https://dejavu-fonts.github.io/License.html

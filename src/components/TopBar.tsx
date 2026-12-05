@@ -1,6 +1,7 @@
 import type { Profile } from "../data/types";
 
-export type View = "map" | "resume" | "services" | "side";
+/** "screenplays" and "books" are the two pages inside Side Projects. */
+export type View = "map" | "resume" | "services" | "side" | "screenplays" | "books";
 
 const TABS: { view: View; label: string }[] = [
   { view: "map", label: "Map" },
@@ -29,7 +30,8 @@ type Props = {
 };
 
 export function TopBar({ profile, view, onViewChange, onHome }: Props) {
-  const index = TABS.findIndex((t) => t.view === view);
+  const tab: View = view === "screenplays" || view === "books" ? "side" : view;
+  const index = TABS.findIndex((t) => t.view === tab);
   return (
     <header className="topbar">
       <button className="topbar__id glass" data-track="Top bar: name (home)" onClick={onHome} aria-label="Home" title="Home">
@@ -45,7 +47,7 @@ export function TopBar({ profile, view, onViewChange, onHome }: Props) {
       >
         <span className="segmented__thumb" style={{ transform: `translateX(${index * 100}%)` }} />
         {TABS.map((t) => (
-          <button key={t.view} role="tab" aria-selected={view === t.view} onClick={() => onViewChange(t.view)}>
+          <button key={t.view} role="tab" aria-selected={tab === t.view} onClick={() => onViewChange(t.view)}>
             <TabLabel label={t.label} />
           </button>
         ))}

@@ -7,7 +7,7 @@
  *   select_company  company_name, source       a company picked on the map, timeline, or resume
  *   open_work       company_name, work_title   a work sample opened
  *   button_click    button_name, tab           any element with a data-track attribute
- *   story_progress  scene_number, scene_name   furthest scene reached in The Story Maker
+ *   story_progress  scene_number, scene_name   scenes reached in The Story Maker and Man in Coma
  */
 type Gtag = (...args: unknown[]) => void;
 
@@ -16,7 +16,14 @@ const PATHS: Record<string, { path: string; title: string }> = {
   resume: { path: "/resume", title: "Resume" },
   services: { path: "/services", title: "Services" },
   side: { path: "/side-projects", title: "Side projects" },
+  screenplays: { path: "/screenplays", title: "Screenplays" },
+  books: { path: "/books", title: "Children's books" },
   story: { path: "/story-maker", title: "The Story Maker" },
+  "man-in-coma": { path: "/man-in-coma", title: "Man in Coma" },
+  gobbledygook: { path: "/gobbledygook-book", title: "The Gobbledygook Book" },
+  vitamemes: { path: "/fruit-bowl-picture-day", title: "Fruit Bowl Picture Day" },
+  remya: { path: "/remya-peculiar-hair", title: "Remya and The Curious Case of Peculiar Hair" },
+  "sir-talks-a-lot": { path: "/sir-talks-a-lot", title: "Sir Talks a Lot" },
 };
 
 let currentPage = "map";

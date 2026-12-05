@@ -21,7 +21,7 @@ export const profile: Profile = {
   tagline:
     "I turn fragmented enterprise data into decisions people can act on, and I design the experience that gets them there.",
   location: "Prosper, TX",
-  email: "tybo82@gmail.com",
+  email: "tyler@tylerloomis.com",
   linkedin: "https://www.linkedin.com/in/tyler-grant-loomis-msim-6648581b/",
   website: "https://tylerloomis.com",
   summary:
