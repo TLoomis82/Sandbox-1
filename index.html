@@ -37,6 +37,22 @@
       gtag("js", new Date());
       gtag("config", "G-5RLGDXL1EE", { send_page_view: false });
     </script>
+    <!-- Share addresses (see share-pages.ts): /books, /remya and so on open their view without reloading the page. -->
+    <script>
+      (function () {
+        var views = {
+          books: "books",
+          screenplays: "screenplays",
+          remya: "remya",
+          "sir-talks-a-lot": "sir-talks-a-lot",
+          "fruit-bowl-picture-day": "vitamemes",
+          gobbledygook: "gobbledygook",
+          "man-in-coma": "man-in-coma",
+        };
+        var view = views[location.pathname.replace(/^\/+|\/+$/g, "")];
+        if (view) history.replaceState(null, "", "/#" + view);
+      })();
+    </script>
     <title>Tyler Loomis</title>
   </head>
   <body>
