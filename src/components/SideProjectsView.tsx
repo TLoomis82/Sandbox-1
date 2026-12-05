@@ -40,7 +40,7 @@ export function SideProjectsView({ onOpenScreenplays, onOpenBooks }: Props) {
           <span className="door__text">
             <span className="door__kicker">For story time</span>
             <span className="door__title">Children&rsquo;s Books</span>
-            <span className="door__line">Four picture books made for reading out loud, each with a peek inside to play with.</span>
+            <span className="door__line">Four picture books made for snuggling up and reading out loud, each with a peek inside to play with.</span>
             <span className="door__go">
               Open the shelf <ArrowIcon />
             </span>

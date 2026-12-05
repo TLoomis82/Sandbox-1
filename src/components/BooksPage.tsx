@@ -47,7 +47,7 @@ export function BooksPage({ onOpenBook, onBack, onHome, onOpenScreenplays }: Pro
 
       <section className="shop__head">
         <p className="shop__kicker">Children&rsquo;s Books</p>
-        <h1>Picture books made for reading out loud.</h1>
+        <h1>Picture books made for snuggling up and reading out loud.</h1>
         <p className="shop__sub">
           Four stories with silly voices, big feelings and plenty of giggles. Peek inside any of them.
           {onSale ? " Take one home as a PDF or a paperback." : " All four are coming soon. Join a waitlist for an email on launch day."}

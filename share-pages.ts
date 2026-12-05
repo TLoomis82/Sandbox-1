@@ -15,7 +15,7 @@ export const SHARE_PAGES: SharePage[] = [
     slug: "books",
     view: "books",
     title: "Children's Books by Tyler & Kiera Loomis",
-    description: "Four picture books made for reading out loud. Peek inside each one and join the waitlist.",
+    description: "Four picture books made for snuggling up and reading out loud. Peek inside each one and join the waitlist.",
     alt: "Four picture book covers standing on a shelf: Remya and The Curious Case of Peculiar Hair, Sir Talks a Lot, Fruit Bowl Picture Day and The Gobbledygook Book",
   },
   {
