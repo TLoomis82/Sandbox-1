@@ -19,8 +19,11 @@ type Shot = {
    * horizontal framings (object-position, in percent) to pan through over the shot.
    */
   focus: number[];
-  /** A second still that surfaces over the first (the scar). */
-  reveal?: string;
+  /**
+   * Stills that fade in over the first, in order, while the shot is pinned
+   * (the hand opening, then the scar). from/to are points in the shot, 0 to 1.
+   */
+  reveals?: { src: string; from: number; to: number }[];
 };
 
 const DIR = "/side/coma/";
@@ -72,19 +75,16 @@ const SHOTS: Shot[] = [
     focus: [8, 92],
   },
   {
+    // One hand, three stills taken from the same spot: curled, open, then scarred.
     src: "7-fingers.webp",
-    alt: "A hand on a blanket, the fingers beginning to uncurl.",
-    lines: ["Under the blanket, a finger stirs."],
-    origin: [66, 50],
-    focus: [58, 66],
-  },
-  {
-    src: "8-palm.webp",
-    reveal: "8-palm-gold.webp",
-    alt: "His open palm. A scar of textured gold slowly surfaces across it.",
-    lines: ["His palm opens. A gold scar surfaces in the skin."],
-    origin: [47, 50],
-    focus: [50, 46],
+    reveals: [
+      { src: "8-palm.webp", from: 0.26, to: 0.48 },
+      { src: "8-palm-gold.webp", from: 0.62, to: 0.9 },
+    ],
+    alt: "A hand on a blanket. The curled fingers slowly open, and a scar of textured gold surfaces across the palm.",
+    lines: ["Under the blanket, a finger stirs.", "His palm opens. A gold scar surfaces in the skin."],
+    origin: [50, 52],
+    focus: [62, 54, 48],
   },
   {
     src: "9-eyes.webp",
@@ -133,7 +133,7 @@ export function ManInComa({ email, onClose }: Props) {
     const parts = shots.map((s) => ({
       s,
       img: s.querySelector<HTMLElement>(".mc-still")!,
-      reveal: s.querySelector<HTMLElement>(".mc-still--reveal"),
+      reveals: Array.from(s.querySelectorAll<HTMLElement>(".mc-still--reveal")),
       shade: s.querySelector<HTMLElement>(".mc-shade"),
       caps: Array.from(s.querySelectorAll<HTMLElement>(".mc-cap > *")),
     }));
@@ -147,7 +147,7 @@ export function ManInComa({ email, onClose }: Props) {
       if (hint) hint.style.opacity = clamp01(1 - el.scrollTop / (H * 0.2)).toFixed(3);
       if (bar.current) bar.current.style.transform = `scaleX(${clamp01(el.scrollTop / (el.scrollHeight - H))})`;
 
-      parts.forEach(({ s, img, reveal, shade, caps }, i) => {
+      parts.forEach(({ s, img, reveals, shade, caps }, i) => {
         const r = s.getBoundingClientRect();
         if (r.bottom < -H * 0.2 || r.top > H * 1.2) return;
         if (r.top < H * 0.5 && !seen.has(i)) {
@@ -163,13 +163,15 @@ export function ManInComa({ email, onClose }: Props) {
           const y = (exit - enter) * 0.3 * H;
           const t = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${(1.03 + 0.09 * p + 0.03 * (1 - enter)).toFixed(4)})`;
           const pos = portrait ? `${at(SHOTS[i].focus, p).toFixed(2)}% 50%` : "";
-          [img, reveal].forEach((n) => {
-            if (!n) return;
+          [img, ...reveals].forEach((n) => {
             n.style.transform = t;
             n.style.objectPosition = pos;
           });
         }
-        if (reveal) reveal.style.opacity = still ? "1" : smooth(clamp01((p - 0.2) / 0.5)).toFixed(3);
+        reveals.forEach((n, k) => {
+          const { from, to } = SHOTS[i].reveals![k];
+          n.style.opacity = still ? "1" : smooth(clamp01((p - from) / (to - from))).toFixed(3);
+        });
         if (shade && i === LAST) shade.style.opacity = (0.2 + 0.52 * smooth(clamp01((p - 0.62) / 0.3))).toFixed(3);
         // Lines fade as they near the top, so they never run under the header.
         caps.forEach((c) => {
@@ -213,60 +215,63 @@ export function ManInComa({ email, onClose }: Props) {
                 loading={i < 2 ? "eager" : "lazy"}
                 style={{ transformOrigin: `${shot.origin[0]}% ${shot.origin[1]}%`, objectPosition: `${shot.focus[0]}% 50%` }}
               />
-              {shot.reveal && (
+              {shot.reveals?.map((r) => (
                 <img
+                  key={r.src}
                   className="mc-still mc-still--reveal"
-                  src={DIR + shot.reveal}
+                  src={DIR + r.src}
                   alt=""
                   width={1672}
                   height={941}
                   loading="lazy"
                   style={{ transformOrigin: `${shot.origin[0]}% ${shot.origin[1]}%`, objectPosition: `${shot.focus[0]}% 50%` }}
                 />
-              )}
+              ))}
               <div className="mc-shade" aria-hidden />
             </div>
 
-            {shot.lines.map((line, n) => (
-              <div className="mc-cap" key={n}>
-                <p>{line}</p>
-              </div>
-            ))}
+            <div className="mc-lines">
+              {shot.lines.map((line, n) => (
+                <div className="mc-cap" key={n}>
+                  <p>{line}</p>
+                </div>
+              ))}
 
-            {i === 0 && (
-              <div className="mc-hint" aria-hidden>
-                Scroll to continue
-                <span />
-              </div>
-            )}
+              {i === 0 && (
+                <div className="mc-hint" aria-hidden>
+                  Scroll to continue
+                  <span />
+                </div>
+              )}
 
-            {i === LAST && (
-              <div className="mc-cap mc-cap--end">
-                <div className="mc-end">
-                  <p className="mc-end__kicker">A limited series by Tyler Grant Loomis</p>
-                  <h2>Man in Coma</h2>
-                  <p className="mc-end__tag">Seven days asleep. Seventy-seven years gone.</p>
-                  <p className="mc-end__logline">
-                    A bitter quadriplegic author wakes from a seven-day coma able to walk, fluent in languages he never
-                    learned, and remembering a seventy-seven-year life no one else can see.
-                  </p>
-                  <div className="mc-end__actions">
-                    <a
-                      className="btn btn--large mc-end__mail"
-                      href={`mailto:${email}?subject=${encodeURIComponent("Man in Coma")}&body=${encodeURIComponent(
-                        "Hi Tyler,\n\nI just watched the Man in Coma teaser and would like to know more about the series.\n\n",
-                      )}`}
-                      data-track="Man in Coma: Want to know more about the series"
-                    >
-                      Want to know more about the series? <ArrowIcon />
-                    </a>
-                    <button className="btn btn--large mc-end__back" onClick={onClose} data-track="Man in Coma: Back to screenplays">
-                      Back to screenplays
-                    </button>
+              {i === LAST && (
+                <div className="mc-cap mc-cap--end">
+                  <div className="mc-end">
+                    <p className="mc-end__kicker">A limited series by Tyler Grant Loomis</p>
+                    <h2>Man in Coma</h2>
+                    <p className="mc-end__tag">Seven days asleep. Seventy-seven years gone.</p>
+                    <p className="mc-end__logline">
+                      A bitter quadriplegic author wakes from a seven-day coma able to walk, fluent in languages he never
+                      learned, and remembering a seventy-seven-year life no one else can see.
+                    </p>
+                    <div className="mc-end__actions">
+                      <a
+                        className="btn btn--large mc-end__mail"
+                        href={`mailto:${email}?subject=${encodeURIComponent("Man in Coma")}&body=${encodeURIComponent(
+                          "Hi Tyler,\n\nI just watched the Man in Coma teaser and would like to know more about the series.\n\n",
+                        )}`}
+                        data-track="Man in Coma: Want to know more about the series"
+                      >
+                        Want to know more about the series? <ArrowIcon />
+                      </a>
+                      <button className="btn btn--large mc-end__back" onClick={onClose} data-track="Man in Coma: Back to screenplays">
+                        Back to screenplays
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </section>
         ))}
       </div>

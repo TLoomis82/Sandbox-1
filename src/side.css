@@ -701,9 +701,14 @@
   position: sticky;
   top: 0;
   height: 100svh;
-  margin-bottom: -100svh;
   overflow: hidden;
   background: #040f14;
+}
+/* The lines sit over the stage. Pulling them up (and not the stage down) lets the stage let go when its shot ends. */
+.mc-lines {
+  position: relative;
+  z-index: 1;
+  margin-top: -100svh;
 }
 .mc-still {
   position: absolute;
