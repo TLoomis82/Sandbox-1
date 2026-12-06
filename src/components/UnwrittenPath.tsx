@@ -413,8 +413,7 @@ export function UnwrittenPath({ email, onClose }: Props) {
             <h2>The UnWritten Path</h2>
             <p className="up-end__credit">Written by Tyler Grant Loomis &amp; Jaclyn Whitt</p>
             <p className="up-end__logline">
-              Desperate to save his marriage, Toby agrees to a $300,000 experiment. He comes home to an empty apartment.{" "}
-              <em>So does his wife.</em>
+              A couple, thrown apart by tragedy and failure, attempt to find their way back to one another after one of them enters into a strange experiment.
             </p>
             <div className="up-end__actions">
               <a
