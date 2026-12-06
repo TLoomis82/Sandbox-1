@@ -1319,3 +1319,507 @@
     flex: 1 1 100%;
   }
 }
+
+/* ── The UnWritten Path banner: his warm side, her cool side, the glass between ── */
+.sp-banner--path {
+  --lean: 0.55;
+  background: #0d0b0a;
+}
+.sp-path__warm,
+.sp-path__cool {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.sp-path__warm {
+  background: radial-gradient(ellipse at 12% 30%, rgba(214, 138, 62, 0.5), transparent 62%), linear-gradient(180deg, #2a1a10, #120c08);
+}
+/* Her side: it takes more of the room the further the water leans her way. */
+.sp-path__cool {
+  background: radial-gradient(ellipse at 88% 30%, rgba(150, 178, 196, 0.42), transparent 62%), linear-gradient(180deg, #1a2026, #0b0e11);
+  -webkit-mask: linear-gradient(90deg, transparent calc(42% - var(--lean) * 10%), #000 calc(62% - var(--lean) * 10%));
+  mask: linear-gradient(90deg, transparent calc(42% - var(--lean) * 10%), #000 calc(62% - var(--lean) * 10%));
+}
+.sp-banner--path .sp-banner__inner {
+  position: relative;
+}
+.sp-banner--path .sp-banner__kicker {
+  color: #efcba0;
+}
+.sp-banner--path h2 {
+  font: 300 clamp(30px, 4.2vw, 58px) / 1.12 -apple-system, "Helvetica Neue", system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: #fff9ef;
+  text-shadow: none;
+}
+.sp-path__tag {
+  margin: 14px 0 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-style: italic;
+  font-size: 20px;
+  color: #efcba0;
+}
+.sp-path__by {
+  margin: 14px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 249, 239, 0.8);
+}
+.sp-banner--path .sp-book__actions {
+  margin-top: 24px;
+}
+.sp-banner--path .btn--primary {
+  background: #fff9ef;
+  color: #17110c;
+}
+.sp-banner--path .btn--primary:hover {
+  background: #fff;
+}
+@media (min-width: 761px) {
+  .sp-banner--path .sp-banner__text {
+    padding-right: clamp(130px, 15vw, 200px);
+  }
+}
+.sp-path__glass {
+  position: absolute;
+  right: 3%;
+  bottom: 8%;
+  width: clamp(110px, 13vw, 170px);
+  height: auto;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.5));
+  pointer-events: none;
+}
+
+/* ── The UnWritten Path teaser: press play ──────────────────────────────── */
+.up {
+  --gold: #efcba0;
+  --paper: #fff9ef;
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: #0a0a0a;
+  color: var(--paper);
+  font-family: Georgia, "Times New Roman", serif;
+  outline: none;
+  animation: fade 0.6s var(--ease);
+  -webkit-user-select: none;
+  user-select: none;
+}
+.up__stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.up-shot {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+  isolation: isolate;
+}
+.up-still {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.up-still img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus) 45%;
+  transform: scale(calc(1 + var(--push, 0) * 0.045));
+  will-change: transform;
+}
+.up-still::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #070707 0%, rgba(6, 6, 6, 0.83) 9%, rgba(6, 6, 6, 0.47) 23%, transparent 44%);
+}
+.up-still--insert {
+  opacity: var(--beat, 0);
+}
+.up-still--insert img {
+  object-position: 50% 50%;
+}
+.up-cap {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: max(86px, 11%);
+  z-index: 2;
+  text-align: center;
+  text-shadow: 0 1px 12px #000, 0 1px 4px #000;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.up-shot[data-front="true"] .up-cap {
+  opacity: 1;
+}
+.up-cap__who,
+.up-end__over {
+  margin: 0;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(10px, 0.85vw, 14px);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.up-cap p {
+  max-width: 35em;
+  margin: 0.45em auto 0;
+  font-size: clamp(22px, min(2.45vw, 4.25vh), 54px);
+  letter-spacing: -0.018em;
+  line-height: 1.24;
+  text-wrap: balance;
+}
+.up-cap span {
+  display: block;
+}
+.up-cap span + span {
+  opacity: var(--beat, 0);
+}
+/* The form asks; the answer is his. */
+.up-shot[data-shot="9"] .up-cap span + span {
+  font-style: italic;
+  color: var(--gold);
+}
+.up-shot[data-shot="1"] .up-cap p,
+.up-shot[data-shot="19"] .up-cap p {
+  font-size: clamp(26px, min(3.05vw, 5.4vh), 72px);
+  line-height: 1.18;
+}
+
+/* End card */
+.up-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6vw;
+  padding: 8vh 7vw 12vh;
+  background: radial-gradient(ellipse at 27% 40%, #2e241d 0%, #100e0d 43%, #090909 80%);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.up-end > img {
+  height: min(74vh, 720px);
+  width: auto;
+  max-width: 35vw;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 12px 70px rgba(0, 0, 0, 0.6);
+}
+.up-end__copy {
+  max-width: 45vw;
+}
+.up-end__tag {
+  margin: 1em 0 0;
+  font-size: clamp(20px, 2vw, 38px);
+  font-style: italic;
+  color: var(--gold);
+}
+.up h2 {
+  margin: 0.5em 0 0.42em;
+  font: 300 clamp(23px, 3.4vw, 70px) / 1.28 -apple-system, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--paper);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.up-end__credit {
+  margin: 0;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(12px, 1vw, 18px);
+  letter-spacing: 0.035em;
+}
+.up-end__logline {
+  max-width: 28em;
+  margin: 1.4em 0;
+  font-size: clamp(17px, 1.5vw, 30px);
+  line-height: 1.47;
+  color: #e3dbd0;
+  text-wrap: pretty;
+}
+.up-end__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+.up-end__mail {
+  background: var(--paper);
+  color: #17110c;
+  font-weight: 600;
+}
+.up-end__mail:hover {
+  background: #fff;
+}
+.up-end__again {
+  background: none;
+  color: var(--paper);
+  box-shadow: inset 0 0 0 1.5px rgba(239, 203, 160, 0.6);
+}
+.up-end__again:hover {
+  background: rgba(239, 203, 160, 0.12);
+}
+
+/* Before play: the first frame, dimmed, with one big button. */
+.up__start {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  background: radial-gradient(ellipse at center, rgba(10, 10, 10, 0.55), rgba(10, 10, 10, 0.9));
+}
+.up__start h2 {
+  margin: 0.3em 0 0.9em;
+}
+.up__play {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  padding: 0 0 0 6px;
+  border: 0;
+  border-radius: 50%;
+  color: #17110c;
+  background: var(--paper);
+  box-shadow: 0 0 0 10px rgba(239, 203, 160, 0.16), 0 20px 60px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  animation: up-pulse 2.6s ease-in-out infinite;
+}
+.up__play:hover {
+  transform: scale(1.06);
+}
+@keyframes up-pulse {
+  50% {
+    box-shadow: 0 0 0 20px rgba(239, 203, 160, 0.06), 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+}
+.up__hint {
+  margin: 22px 0 0;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 249, 239, 0.75);
+}
+.up[data-phase="idle"] .up-cap {
+  opacity: 0;
+}
+.up__top {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 4;
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+.up__top i {
+  margin-left: 10px;
+  font-style: normal;
+  letter-spacing: 0.16em;
+  color: rgba(255, 249, 239, 0.6);
+}
+.up__close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  z-index: 5;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.up__bar {
+  position: absolute;
+  left: clamp(16px, 3vw, 56px);
+  right: clamp(16px, 3vw, 56px);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 2vw, 28px);
+  font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+.up__bar button {
+  min-width: 56px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--paper);
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.up__bar .up__mute {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  color: var(--gold);
+}
+.up__rail {
+  position: relative;
+  flex: 1;
+  height: 44px;
+  cursor: pointer;
+}
+.up__rail::before,
+.up__rail div {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 21px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.up__rail div {
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.up__time {
+  min-width: 82px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 249, 239, 0.7);
+}
+.up__notice {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  z-index: 6;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 9px;
+  translate: -50% 0;
+  background: rgba(21, 20, 17, 0.93);
+  font: 13px -apple-system, "Helvetica Neue", Arial, sans-serif;
+  white-space: nowrap;
+}
+
+/* Wide screens: keep the frame from stretching past its picture. */
+@media (min-aspect-ratio: 19/10) {
+  .up-still {
+    left: 50%;
+    width: 185dvh;
+    translate: -50% 0;
+  }
+  .up-still::after {
+    box-shadow: inset 7vw 0 8vw -7vw #0a0a0a, inset -7vw 0 8vw -7vw #0a0a0a;
+  }
+}
+/* Tall screens: the still sits in the top of the screen, cropped to its own frame, with the words underneath. */
+@media (max-aspect-ratio: 1/1) {
+  .up-still {
+    bottom: auto;
+    height: 62%;
+    display: flex;
+    align-items: center;
+  }
+  .up-still img {
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: var(--ratio);
+    object-position: var(--focus) center;
+  }
+  .up-still::after {
+    background: linear-gradient(#0a0a0a 0%, transparent 17%, transparent 77%, #0a0a0a 100%);
+  }
+  .up-cap {
+    top: 58%;
+    bottom: auto;
+    left: 6%;
+    right: 6%;
+  }
+  .up-cap p {
+    font-size: clamp(17px, min(5.4vw, 3.05dvh), 30px);
+    line-height: 1.25;
+  }
+  .up-cap span + span {
+    margin-top: 0.21em;
+  }
+  .up-shot[data-shot="1"] .up-cap p,
+  .up-shot[data-shot="19"] .up-cap p {
+    font-size: clamp(22px, min(6.6vw, 3.8dvh), 38px);
+  }
+  .up-end {
+    flex-direction: column;
+    gap: 2vh;
+    padding: 56px 6vw 76px;
+    text-align: center;
+  }
+  .up-end > img {
+    height: 34dvh;
+    max-width: 70vw;
+  }
+  .up-end__copy {
+    max-width: 100%;
+  }
+  .up h2 {
+    font-size: clamp(19px, 5.4vw, 32px);
+    letter-spacing: 0.1em;
+  }
+  .up-end__tag {
+    display: none;
+  }
+  .up-end__logline {
+    margin: 0.9em auto;
+    font-size: clamp(15px, 2.1dvh, 20px);
+    line-height: 1.36;
+  }
+  .up-end__actions {
+    justify-content: center;
+  }
+  .up-end__actions .btn {
+    padding-block: 11px;
+    font-size: 14px;
+  }
+  .up__time {
+    display: none;
+  }
+  .up__top i {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .sp-path__glass {
+    position: static;
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 120px;
+    margin-top: 8px;
+  }
+  .sp-banner--path h2 {
+    letter-spacing: 0.1em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .up__play {
+    animation: none;
+  }
+}

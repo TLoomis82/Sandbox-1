@@ -2,22 +2,10 @@ import { useRef } from "react";
 import { ArrowIcon, PlayIcon } from "./icons";
 import { StoryPoster } from "./StoryPoster";
 import { ComaBanner } from "./ComaBanner";
+import { UnwrittenBanner } from "./UnwrittenBanner";
 import { tilt, useBannerParallax } from "../lib/useBannerParallax";
 
-type Props = { email: string; onOpenStory: () => void; onOpenComa: () => void; onBack: () => void; onOpenBooks: () => void };
-
-/** Scripts still being readied for the page. Only what has been said out loud about each. */
-const IN_DEVELOPMENT = [
-  {
-    title: "The UnWritten Path",
-    format: "Sci-fi romance · Feature film",
-    tagline: "Love finds a way.",
-    line: "A couple, thrown apart by tragedy and failure, attempt to find their way back to one another after one of them enters into a strange experiment.",
-    by: "Written by Tyler Grant Loomis & Jaclyn Whitt",
-    poster: "/side/unwritten-path-poster.jpg",
-    alt: "The UnWritten Path poster: a man and a woman lean toward a glass of water on a table, the water tilted up toward her side. Love Finds A Way. Written by Tyler Grant Loomis and Jaclyn Whitt.",
-  },
-];
+type Props = { email: string; onOpenStory: () => void; onOpenComa: () => void; onOpenPath: () => void; onBack: () => void; onOpenBooks: () => void };
 
 const scriptMailto = (email: string, title: string) =>
   `mailto:${email}?subject=${encodeURIComponent(`Script request: ${title}`)}&body=${encodeURIComponent(
@@ -25,7 +13,7 @@ const scriptMailto = (email: string, title: string) =>
   )}`;
 
 /** Screenplays: a poster wall for the scripts, starting with The Story Maker. */
-export function ScreenplaysPage({ email, onOpenStory, onOpenComa, onBack, onOpenBooks }: Props) {
+export function ScreenplaysPage({ email, onOpenStory, onOpenComa, onOpenPath, onBack, onOpenBooks }: Props) {
   const scroller = useRef<HTMLElement>(null);
   useBannerParallax(scroller);
 
@@ -37,7 +25,7 @@ export function ScreenplaysPage({ email, onOpenStory, onOpenComa, onBack, onOpen
         </button>
         <p className="eyebrow">Screenplays</p>
         <h1>Stories for the screen.</h1>
-        <p className="muted">Original scripts from Tyler Grant Loomis. Scroll a teaser, then ask for the script.</p>
+        <p className="muted">Original scripts from Tyler Grant Loomis. Watch a teaser, then ask for the script.</p>
       </header>
 
       <section className="sp-banner sp-banner--story" {...tilt}>
@@ -77,25 +65,7 @@ export function ScreenplaysPage({ email, onOpenStory, onOpenComa, onBack, onOpen
 
       <ComaBanner onOpen={onOpenComa} />
 
-      <div className="side__section">
-        <h2>In development</h2>
-      </div>
-
-      <div className="sc-wall">
-        {IN_DEVELOPMENT.map((s) => (
-          <article key={s.title} className="sc-card">
-            <img className="sc-card__poster" src={s.poster} alt={s.alt} width={800} height={1200} loading="lazy" />
-            <div className="sc-card__text">
-              <p className="sp-banner__kicker">{s.format}</p>
-              <h3>{s.title}</h3>
-              <p className="sc-card__tag">{s.tagline}</p>
-              {s.line && <p className="sc-card__line">{s.line}</p>}
-              <p className="sc-card__by">{s.by}</p>
-              <p className="sc-card__soon">Teaser coming soon</p>
-            </div>
-          </article>
-        ))}
-      </div>
+      <UnwrittenBanner onOpen={onOpenPath} />
 
       <footer className="side__foot">
         <button className="side__cross" onClick={onOpenBooks} data-track="Screenplays: to Children's Books">

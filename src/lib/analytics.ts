@@ -20,6 +20,7 @@ const PATHS: Record<string, { path: string; title: string }> = {
   books: { path: "/books", title: "Children's books" },
   story: { path: "/story-maker", title: "The Story Maker" },
   "man-in-coma": { path: "/man-in-coma", title: "Man in Coma" },
+  "unwritten-path": { path: "/unwritten-path", title: "The UnWritten Path" },
   gobbledygook: { path: "/gobbledygook-book", title: "The Gobbledygook Book" },
   vitamemes: { path: "/fruit-bowl-picture-day", title: "Fruit Bowl Picture Day" },
   remya: { path: "/remya-peculiar-hair", title: "Remya and The Curious Case of Peculiar Hair" },

@@ -21,6 +21,7 @@ import { BooksPage } from "./components/BooksPage";
 import { ScreenplaysPage } from "./components/ScreenplaysPage";
 import { StoryMaker } from "./components/StoryMaker";
 import { ManInComa } from "./components/ManInComa";
+import { UnwrittenPath } from "./components/UnwrittenPath";
 import { Waitlist } from "./components/Waitlist";
 import { GobbledygookBook } from "./components/GobbledygookBook";
 import { FruitBowlBook } from "./components/FruitBowlBook";
@@ -37,6 +38,7 @@ const HASH_VIEWS: Record<string, View> = {
   "#books": "books",
   "#story": "screenplays",
   "#man-in-coma": "screenplays",
+  "#unwritten-path": "screenplays",
   // Every children's book opens over the Children's Books page.
   ...Object.fromEntries(BOOK_IDS.map((id) => [`#${id}`, "books" as View])),
 };
@@ -77,6 +79,13 @@ export default function App() {
   // The Story Maker plays full screen over the Side Projects page; #story links straight to it.
   const [story, setStory] = useState(() => location.hash === "#story");
   const openStory = useCallback(() => setStory(true), []);
+  // The UnWritten Path is a teaser to press play on, at #unwritten-path.
+  const [path, setPath] = useState(() => location.hash === "#unwritten-path");
+  const openPath = useCallback(() => setPath(true), []);
+  const closePath = useCallback(() => {
+    setPath(false);
+    setView("screenplays");
+  }, []);
   // Man in Coma plays the same way, at #man-in-coma.
   const [coma, setComa] = useState(() => location.hash === "#man-in-coma");
   const openComa = useCallback(() => setComa(true), []);
@@ -118,13 +127,13 @@ export default function App() {
 
   // An open story or book keeps its own hash, so the address bar can be copied and shared.
   useEffect(() => {
-    const hash = story ? "story" : coma ? "man-in-coma" : book ?? (view === "map" ? "" : view);
+    const hash = story ? "story" : coma ? "man-in-coma" : path ? "unwritten-path" : book ?? (view === "map" ? "" : view);
     history.replaceState(null, "", hash ? `#${hash}` : location.pathname);
-  }, [view, story, coma, book]);
+  }, [view, story, coma, path, book]);
 
   useEffect(() => {
-    trackView(story ? "story" : coma ? "man-in-coma" : book ?? view);
-  }, [view, story, coma, book]);
+    trackView(story ? "story" : coma ? "man-in-coma" : path ? "unwritten-path" : book ?? view);
+  }, [view, story, coma, path, book]);
 
   // Guided tour: oldest role to newest. The timeline's progress bar times each
   // stop and calls nextStop when it fills, so pausing freezes the countdown.
@@ -329,6 +338,7 @@ export default function App() {
           email={profile.email}
           onOpenStory={openStory}
           onOpenComa={openComa}
+          onOpenPath={openPath}
           onBack={() => changeView("side")}
           onOpenBooks={() => changeView("books")}
         />
@@ -343,6 +353,7 @@ export default function App() {
       )}
       {story && <StoryMaker email={profile.email} onClose={closeStory} />}
       {coma && <ManInComa email={profile.email} onClose={closeComa} />}
+      {path && <UnwrittenPath email={profile.email} onClose={closePath} />}
       <Waitlist email={profile.email} />
       {book === "gobbledygook" && <GobbledygookBook email={profile.email} onClose={closeBook} />}
       {book === "vitamemes" && <FruitBowlBook email={profile.email} onClose={closeBook} />}
