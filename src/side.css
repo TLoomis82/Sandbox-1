@@ -1600,3 +1600,13 @@
     animation: none;
   }
 }
+
+/* Close buttons on full-screen pages: a full-size target for thumbs. */
+@media (pointer: coarse) {
+  .up__close {
+    top: 6px;
+    right: 8px;
+    width: 44px;
+    height: 44px;
+  }
+}

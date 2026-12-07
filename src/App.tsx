@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, lazy, Suspense } from "react";
 import { jobs as rawJobs, profile } from "./data/experience";
 import type { Job, PortfolioItem } from "./data/types";
 import { jobStart } from "./lib/dates";
@@ -7,7 +7,6 @@ import { tourStopMs } from "./lib/readingTime";
 import { applyFilters, yearBounds, type Filters } from "./lib/filters";
 import { isLocated, placeKey } from "./lib/places";
 import { useGeocodedJobs } from "./lib/useGeocodedJobs";
-import { MapView } from "./components/MapView";
 import { TopBar, type View } from "./components/TopBar";
 import { Intro } from "./components/Intro";
 import { Timeline } from "./components/Timeline";
@@ -57,11 +56,20 @@ function useDarkMode() {
   return dark;
 }
 
+// The map is the heaviest thing on the site. Pages that never show it (a shared link to the
+// books or a screenplay) should not download it or hold its memory, which matters most on phones.
+const MapView = lazy(() => import("./components/MapView").then((m) => ({ default: m.MapView })));
+
 export default function App() {
   const dark = useDarkMode();
   const jobs = useGeocodedJobs(rawJobs);
   const [view, setView] = useState<View>(() => HASH_VIEWS[location.hash] ?? "map");
   const [intro, setIntro] = useState(() => !HASH_VIEWS[location.hash]);
+  // The map starts the first time its view is shown, then stays for the rest of the visit.
+  const [mapWanted, setMapWanted] = useState(view === "map");
+  useEffect(() => {
+    if (view === "map") setMapWanted(true);
+  }, [view]);
   const [filters, setFilters] = useState<Filters>(allFilters);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [lightbox, setLightbox] = useState<{ item: PortfolioItem; job: Job } | null>(null);
@@ -235,17 +243,21 @@ export default function App() {
     >
       {welcomeMounted && <Welcome profile={profile} onExit={exitWelcome} onDone={endWelcome} />}
 
-      <MapView
-        jobs={jobs}
-        visibleIds={visibleIds}
-        selectedId={selectedId}
-        onSelect={(id) => {
-          trackCompany(id, "map");
-          selectDuringTour(id);
-        }}
-        dark={dark}
-        intro={intro}
-      />
+      {mapWanted && (
+        <Suspense fallback={null}>
+          <MapView
+            jobs={jobs}
+            visibleIds={visibleIds}
+            selectedId={selectedId}
+            onSelect={(id) => {
+              trackCompany(id, "map");
+              selectDuringTour(id);
+            }}
+            dark={dark}
+            intro={intro}
+          />
+        </Suspense>
+      )}
 
       <Intro
         profile={profile}
