@@ -3,15 +3,20 @@ import { createPortal, flushSync } from "react-dom";
 import { CloseIcon } from "./icons";
 import { track } from "../lib/analytics";
 
-const TRAILER = "/side/coma/trailer.mp4";
-const POSTER = "/side/coma/peace.webp";
+type Teaser = { title: string; src: string; poster: string };
+
+const COMA: Teaser = { title: "Man in Coma", src: "/side/coma/trailer.mp4", poster: "/side/coma/peace.webp" };
+const STORY: Teaser = { title: "The Story Maker", src: "/side/story/teaser.mp4", poster: "/side/story/teaser-poster.webp" };
+
+export const useComaTrailer = (from: string) => useTeaser(COMA, from);
+export const useStoryTeaser = (from: string) => useTeaser(STORY, from);
 
 /**
- * The Man in Coma trailer, in a dialog over whatever page asked for it.
+ * A concept teaser, in a dialog over whatever page asked for it.
  * `watch` must be called straight from a click or tap: browsers only let a
  * video start with sound from inside the gesture itself.
  */
-export function useComaTrailer(from: string) {
+function useTeaser({ title, src, poster }: Teaser, from: string) {
   const [open, setOpen] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
 
@@ -28,7 +33,7 @@ export function useComaTrailer(from: string) {
     v.play().catch(() => {
       /* Left on its poster with the browser's own play button. */
     });
-    track("trailer_play", { title: "Man in Coma", from });
+    track("trailer_play", { title, from });
   };
 
   useEffect(() => {
@@ -46,18 +51,18 @@ export function useComaTrailer(from: string) {
 
   const dialog = open
     ? createPortal(
-        <div className="mc-trailer" role="dialog" aria-modal="true" aria-label="Man in Coma trailer" onClick={close}>
+        <div className="mc-trailer" role="dialog" aria-modal="true" aria-label={`${title} concept teaser`} onClick={close}>
           <video
             ref={video}
-            src={TRAILER}
-            poster={POSTER}
+            src={src}
+            poster={poster}
             controls
             playsInline
             preload="auto"
             onClick={(e) => e.stopPropagation()}
-            onEnded={() => track("trailer_complete", { title: "Man in Coma" })}
+            onEnded={() => track("trailer_complete", { title })}
           />
-          <button className="icon-btn mc-trailer__close" onClick={close} aria-label="Close the trailer">
+          <button className="icon-btn mc-trailer__close" onClick={close} aria-label="Close the concept teaser">
             <CloseIcon />
           </button>
         </div>,

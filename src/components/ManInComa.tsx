@@ -199,8 +199,8 @@ export function ManInComa({ email, onClose }: Props) {
             <h2>Man in Coma</h2>
             <p className="mc-hero__tag">How long was he really gone?</p>
             <div className="mc-end__actions">
-              <button className="btn btn--large mc-end__mail" onClick={trailer.watch} data-track="Man in Coma: Watch trailer (story top)">
-                <PlayIcon /> Watch trailer · 1:28
+              <button className="btn btn--large mc-end__mail" onClick={trailer.watch} data-track="Man in Coma: Watch the concept teaser (story top)">
+                <PlayIcon /> Watch the concept teaser · 1:28
               </button>
             </div>
             <p className="mc-hero__by">Written by Tyler Grant Loomis</p>
@@ -259,8 +259,8 @@ export function ManInComa({ email, onClose }: Props) {
                     </p>
                     <p className="mc-end__credit">Written by Tyler Grant Loomis</p>
                     <div className="mc-end__actions">
-                      <button className="btn btn--large mc-end__mail" onClick={trailer.watch} data-track="Man in Coma: Watch trailer (story end)">
-                        <PlayIcon /> Watch trailer
+                      <button className="btn btn--large mc-end__mail" onClick={trailer.watch} data-track="Man in Coma: Watch the concept teaser (story end)">
+                        <PlayIcon /> Watch the concept teaser
                       </button>
                       <a
                         className="btn btn--large mc-end__back"

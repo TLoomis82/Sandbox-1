@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowIcon, CloseIcon } from "./icons";
+import { ArrowIcon, CloseIcon, PlayIcon } from "./icons";
+import { useStoryTeaser } from "./ComaTrailer";
 import { track } from "../lib/analytics";
 
 /**
@@ -266,6 +267,7 @@ export function StoryMaker({ email, onClose }: Props) {
   }, [onClose]);
 
   const beat = SHOTS[k];
+  const teaser = useStoryTeaser("story");
 
   return (
     <div className="sm" role="dialog" aria-label="The Story Maker">
@@ -323,17 +325,29 @@ export function StoryMaker({ email, onClose }: Props) {
         <p className="sm__comps">
           <em>Pete's Dragon</em> meets <em>Bridge to Terabithia</em>.
         </p>
-        <a
-          className="btn btn--primary btn--large"
-          href={`mailto:${email}?subject=${encodeURIComponent("The Story Maker screenplay")}&body=${encodeURIComponent(
-            "Hi Tyler,\n\nI'd like to know more about The Story Maker.\n\n",
-          )}`}
-          tabIndex={ctaLive ? 0 : -1}
-          data-track="Story Maker: Want to know more about the script"
-        >
-          Want to know more about the script? <ArrowIcon />
-        </a>
+        <div className="sm__actions">
+          <button
+            className="btn btn--primary btn--large"
+            onClick={teaser.watch}
+            tabIndex={ctaLive ? 0 : -1}
+            data-track="Story Maker: Watch the concept teaser (story end)"
+          >
+            <PlayIcon /> Watch the concept teaser · 1:38
+          </button>
+          <a
+            className="btn btn--large sm__more"
+            href={`mailto:${email}?subject=${encodeURIComponent("The Story Maker screenplay")}&body=${encodeURIComponent(
+              "Hi Tyler,\n\nI'd like to know more about The Story Maker.\n\n",
+            )}`}
+            tabIndex={ctaLive ? 0 : -1}
+            data-track="Story Maker: Want to know more about the script"
+          >
+            Want to know more about the script? <ArrowIcon />
+          </a>
+        </div>
       </div>
+
+      {teaser.dialog}
 
       <button className="icon-btn sm__close" data-track="Story Maker: close" onClick={onClose} aria-label="Close The Story Maker">
         <CloseIcon />

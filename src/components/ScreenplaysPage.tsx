@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { ArrowIcon, PlayIcon } from "./icons";
 import { StoryPoster } from "./StoryPoster";
+import { useStoryTeaser } from "./ComaTrailer";
 import { ComaBanner } from "./ComaBanner";
 import { UnwrittenBanner } from "./UnwrittenBanner";
 import { tilt, useBannerParallax } from "../lib/useBannerParallax";
@@ -16,6 +17,7 @@ const scriptMailto = (email: string, title: string) =>
 export function ScreenplaysPage({ email, onOpenStory, onOpenComa, onOpenPath, onBack, onOpenBooks }: Props) {
   const scroller = useRef<HTMLElement>(null);
   useBannerParallax(scroller);
+  const teaser = useStoryTeaser("banner");
 
   return (
     <main className="side" ref={scroller}>
@@ -51,17 +53,22 @@ export function ScreenplaysPage({ email, onOpenStory, onOpenComa, onOpenPath, on
               <em>Pete's Dragon</em> meets <em>Bridge to Terabithia</em>.
             </p>
             <div className="sp-book__actions">
-              <button className="btn btn--primary btn--large" onClick={onOpenStory} data-track="Story Maker: Enter the story">
-                <PlayIcon /> Enter the story
+              <button className="btn btn--primary btn--large" onClick={teaser.watch} data-track="Story Maker: Watch the concept teaser">
+                <PlayIcon /> Watch the concept teaser · 1:38
+              </button>
+              <button className="btn btn--large sc-request" onClick={onOpenStory} data-track="Story Maker: Enter the story">
+                Enter the story
               </button>
               <a className="btn btn--large sc-request" href={scriptMailto(email, "The Story Maker")} data-track="Story Maker: Request the script">
                 Request the script
               </a>
             </div>
-            <p className="sp-banner__note">A scroll-driven trailer. Best with sound off and the lights low.</p>
+            <p className="sp-banner__note">Watch the teaser with sound on, or scroll the story with the lights low.</p>
           </div>
         </div>
       </section>
+
+      {teaser.dialog}
 
       <ComaBanner onOpen={onOpenComa} />
 

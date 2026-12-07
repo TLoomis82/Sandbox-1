@@ -2076,6 +2076,20 @@ code {
   background-clip: text;
   color: transparent;
 }
+.sm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.sm__more {
+  color: #fff;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.55);
+}
+.sm__more:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
 .sm__close {
   position: absolute;
   z-index: 6;

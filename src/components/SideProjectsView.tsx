@@ -24,7 +24,7 @@ export function SideProjectsView({ onOpenScreenplays, onOpenBooks }: Props) {
           <span className="door__text">
             <span className="door__kicker">For the screen</span>
             <span className="door__title">Screenplays</span>
-            <span className="door__line">The Story Maker, The UnWritten Path and Man in Coma, starting with a trailer told in scroll.</span>
+            <span className="door__line">The Story Maker, The UnWritten Path and Man in Coma, each with a concept teaser to watch.</span>
             <span className="door__go">
               Step inside <ArrowIcon />
             </span>

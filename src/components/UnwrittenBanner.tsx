@@ -63,7 +63,7 @@ export function UnwrittenBanner({ onOpen }: Props) {
       <div className="sp-path__cool" aria-hidden />
 
       <div className="sp-banner__inner">
-        <button className="sp-poster" onClick={onOpen} aria-label="Play The UnWritten Path teaser" data-track="UnWritten Path: poster">
+        <button className="sp-poster" onClick={onOpen} aria-label="Watch The UnWritten Path concept teaser" data-track="UnWritten Path: poster">
           <img
             src="/side/unwritten-path-poster.jpg"
             alt="The UnWritten Path poster: a man and a woman lean toward a glass of water on a table, the water tilted up toward her side. Love Finds A Way. Written by Tyler Grant Loomis and Jaclyn Whitt."
@@ -82,10 +82,10 @@ export function UnwrittenBanner({ onOpen }: Props) {
           <p className="sp-path__by">Written by Tyler Grant Loomis &amp; Jaclyn Whitt</p>
           <div className="sp-book__actions">
             <button className="btn btn--primary btn--large" onClick={onOpen} data-track="UnWritten Path: Play the teaser">
-              <PlayIcon /> Play the teaser
+              <PlayIcon /> Watch the concept teaser · 1:45
             </button>
           </div>
-          <p className="sp-banner__note">A scored teaser, 1 min 45. Reach for the glass and see what the water does.</p>
+          <p className="sp-banner__note">Best with sound on. Reach for the glass and see what the water does.</p>
         </div>
 
         <svg className="sp-path__glass" viewBox="0 0 180 220" aria-hidden>

@@ -426,7 +426,7 @@ export function UnwrittenPath({ email, onClose }: Props) {
                 Want to know more about the script? <ArrowIcon />
               </a>
               <button className="btn btn--large up-end__again" onClick={() => play(0)} data-track="UnWritten Path: Replay">
-                Replay teaser
+                Replay the concept teaser
               </button>
             </div>
           </div>
@@ -437,15 +437,15 @@ export function UnwrittenPath({ email, onClose }: Props) {
         <div className="up__start">
           <p className="up-end__over">A romantic sci-fi drama</p>
           <h2>The UnWritten Path</h2>
-          <button className="up__play" onClick={() => play(0)} aria-label="Play the teaser" data-track="UnWritten Path: Play">
+          <button className="up__play" onClick={() => play(0)} aria-label="Watch the concept teaser" data-track="UnWritten Path: Play">
             <PlayIcon size={30} />
           </button>
-          <p className="up__hint">Play the teaser · 1 min 45 · Best with sound on</p>
+          <p className="up__hint">Watch the concept teaser · 1:45 · Best with sound on</p>
         </div>
       )}
 
       <div className="up__top" aria-hidden>
-        The UnWritten Path <i>Teaser</i>
+        The UnWritten Path <i>Concept teaser</i>
       </div>
       <button className="icon-btn up__close" data-track="UnWritten Path: close" onClick={onClose} aria-label="Close The UnWritten Path">
         <CloseIcon />

@@ -57,7 +57,7 @@ export const SHARE_PAGES: SharePage[] = [
     slug: "man-in-coma",
     view: "man-in-coma",
     title: "Man in Coma | A mystery series by Tyler Grant Loomis",
-    description: "Seven days in a hospital bed. A scar that took years to heal. Watch the trailer.",
+    description: "Seven days in a hospital bed. A scar that took years to heal. Watch the concept teaser.",
     alt: "A man sinks underwater with his eyes closed as a burning hull breaks up above him. Man in Coma.",
   },
   {

@@ -112,8 +112,8 @@ export function ComaBanner({ onOpen }: Props) {
           </div>
 
           <div className="sp-book__actions" onPointerDown={(e) => e.stopPropagation()}>
-            <button className="btn btn--primary btn--large" onClick={trailer.watch} data-track="Man in Coma: Watch the trailer">
-              <PlayIcon /> Watch the trailer · 1:28
+            <button className="btn btn--primary btn--large" onClick={trailer.watch} data-track="Man in Coma: Watch the concept teaser">
+              <PlayIcon /> Watch the concept teaser · 1:28
             </button>
             <button className="btn btn--large sp-coma__enter" onClick={onOpen} data-track="Man in Coma: Enter the story">
               Enter the story
