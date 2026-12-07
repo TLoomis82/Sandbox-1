@@ -91,7 +91,7 @@ const SHOTS: Shot[] = [
     x: 50,
   },
   { src: "elbow", alt: "Pieter braces his elbow against the mattress and lifts his shoulders off the pillow.", lines: [], x: 44 },
-  { src: "breath", alt: "Cassie looks down at Pieter’s shoulder, her lips barely parting as she registers the movement.", lines: [], x: 49 },
+  { src: "breath", alt: "Cassie meets Pieter’s eyes as he sits up. Her breath catches and tears gather along her lower eyelids.", lines: [], x: 48 },
   { src: "rise", alt: "As Pieter starts to get out of bed, Cassie gasps and covers her mouth.", lines: [], x: 63 },
   { src: "stride", alt: "Pieter takes his first unaided step in twenty years beside the empty wheelchair.", lines: [], x: 53 },
   {
