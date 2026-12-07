@@ -6,13 +6,13 @@ import { useComaTrailer } from "./ComaTrailer";
 type Props = { onOpen: () => void };
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7];
-/** What Cassie would find on his palm each day. The teaser only says there was none at first, and that by day six it was years old. */
-const SCAR = ["No scar.", "A mark in the palm.", "The mark is longer.", "It is healing already.", "It has healed.", "The scar is years old.", "The scar is years old."];
+/** Each day asleep is eleven years lived somewhere else. */
+const YEARS = ["Eleven", "Twenty-two", "Thirty-three", "Forty-four", "Fifty-five", "Sixty-six", "Seventy-seven"];
 
 /**
  * Banner for Man in Coma: underwater, like the poster. Air trails the pointer
  * and bursts up from a tap, and the week in the hospital bed can be scrubbed:
- * the scar draws itself across his palm, and the water gets darker each day.
+ * the years add up, and the water gets darker each day.
  */
 export function ComaBanner({ onOpen }: Props) {
   const air = useRef<HTMLDivElement>(null);
@@ -88,11 +88,8 @@ export function ComaBanner({ onOpen }: Props) {
           </p>
 
           <div className="sp-coma__week" onPointerDown={(e) => e.stopPropagation()}>
-            <svg className="sp-coma__scar" viewBox="0 0 300 22" aria-hidden>
-              <path d="M4 17 C 70 15, 110 12, 150 9 S 250 4, 296 3" pathLength={100} />
-            </svg>
             <p className="sp-coma__count" aria-live="polite">
-              <b>Day {day} in a hospital bed.</b> <span key={day}>{SCAR[day - 1]}</span>
+              <b>Day {day} asleep.</b> <span key={day}>{YEARS[day - 1]} years gone.</span>
             </p>
             <div className="sp-coma__days" role="group" aria-label="Days asleep">
               {DAYS.map((d) => (
