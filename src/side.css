@@ -1563,12 +1563,6 @@
   inset: 0;
   background: linear-gradient(0deg, #070707 0%, rgba(6, 6, 6, 0.83) 9%, rgba(6, 6, 6, 0.47) 23%, transparent 44%);
 }
-.up-still--insert {
-  opacity: var(--beat, 0);
-}
-.up-still--insert img {
-  object-position: 50% 50%;
-}
 .up-cap {
   position: absolute;
   left: 4%;
@@ -1609,12 +1603,12 @@
   opacity: var(--beat, 0);
 }
 /* The form asks; the answer is his. */
-.up-shot[data-shot="9"] .up-cap span + span {
+.up-shot[data-shot="10"] .up-cap span + span {
   font-style: italic;
   color: var(--gold);
 }
 .up-shot[data-shot="1"] .up-cap p,
-.up-shot[data-shot="19"] .up-cap p {
+.up-shot[data-shot="20"] .up-cap p {
   font-size: clamp(26px, min(3.05vw, 5.4vh), 72px);
   line-height: 1.18;
 }
@@ -1886,7 +1880,7 @@
     margin-top: 0.21em;
   }
   .up-shot[data-shot="1"] .up-cap p,
-  .up-shot[data-shot="19"] .up-cap p {
+  .up-shot[data-shot="20"] .up-cap p {
     font-size: clamp(22px, min(6.6vw, 3.8dvh), 38px);
   }
   .up-end {

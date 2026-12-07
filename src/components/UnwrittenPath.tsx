@@ -24,8 +24,8 @@ type Shot = {
   cut?: boolean;
   /** Hold still: no slow push-in. */
   flat?: boolean;
-  /** A second still that fades in over the first with the second line. */
-  insert?: { src: string; alt: string };
+  /** Seconds into the shot when the second line lands. Defaults to partway through. */
+  delay?: number;
 };
 
 const DIR = "/side/path/";
@@ -94,8 +94,9 @@ const SHOTS: Shot[] = [
     src: "7",
     alt: "The silver card lies on the pavement. A few steps away, Toby has stopped walking.",
     speaker: "Toby",
-    lines: ["They offered me $300,000 to finish an experiment.", "I threw the card away."],
+    lines: ["Three hundred thousand dollars to participate in an experiment?", "I figured it was a scam."],
     dur: 6.25,
+    delay: 3.38,
     focus: 59,
     ratio: 1.51,
   },
@@ -103,23 +104,30 @@ const SHOTS: Shot[] = [
     src: "8",
     alt: "Toby has the card back in his hand. Behind him, a steel door stands ajar.",
     speaker: "Toby",
-    lines: ["Just once, I wanted to walk through our door and say,", "“Kate, I took care of it.”"],
-    dur: 6.8,
+    lines: ["But God, I needed it to be real."],
+    dur: 3.70833333,
     focus: 46,
     ratio: 1.18,
   },
   {
     src: "9",
     alt: "Toby stops, pen poised above the form.",
-    speaker: "Trial application",
-    lines: ["“Would anyone look for you?”", "No."],
-    dur: 6.4,
+    speaker: "Toby",
+    lines: ["Just once, I wanted to come home and say,", "“Kate, I took care of it.”"],
+    dur: 5.54166667,
+    delay: 2.96,
     focus: 34,
     ratio: 1.08,
-    insert: {
-      src: "bracelet",
-      alt: "A slim bracelet on Toby’s wrist has two liquid chambers, one blood red and one clear.",
-    },
+  },
+  {
+    src: "bracelet",
+    alt: "A slim bracelet on Toby’s wrist has two liquid chambers, one blood red and one clear.",
+    speaker: "Trial application",
+    lines: ["“Would anyone look for you?”", "No."],
+    dur: 3.95833333,
+    delay: 2.22,
+    focus: 50,
+    ratio: 1.1,
   },
   {
     src: "10",
@@ -269,8 +277,8 @@ export function UnwrittenPath({ email, onClose }: Props) {
       shot.dataset.front = String(k === front);
       if (k === END) return;
       const own = k === i ? into : 0;
-      // The second line lands partway through the shot. The form's "No." waits for the bracelet.
-      const beat = clamp01((own - (k === 8 ? 3.03 : SHOTS[k].dur * 0.41)) / 0.4);
+      // The second line lands partway through the shot, or on its own cue in the score.
+      const beat = clamp01((own - (SHOTS[k].delay ?? SHOTS[k].dur * 0.41)) / 0.4);
       shot.style.setProperty("--beat", (k === i ? beat : 0).toFixed(3));
       if (!still && !SHOTS[k].flat) shot.style.setProperty("--push", (k === i ? into / dur : 0).toFixed(4));
     });
@@ -387,11 +395,6 @@ export function UnwrittenPath({ email, onClose }: Props) {
             <div className="up-still">
               <img src={`${DIR}${s.src}.webp`} alt={s.alt} width={1672} height={941} />
             </div>
-            {s.insert && (
-              <div className="up-still up-still--insert">
-                <img src={`${DIR}${s.insert.src}.webp`} alt={s.insert.alt} width={1672} height={941} />
-              </div>
-            )}
             {s.lines.length > 0 && (
               <div className="up-cap">
                 <div className="up-cap__who">{s.speaker}</div>
