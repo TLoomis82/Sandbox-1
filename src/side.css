@@ -746,13 +746,116 @@
   padding: 0 24px 15svh;
   pointer-events: none;
 }
-.mc-cap > p {
+.mc-cap:not(.mc-cap--end) > div > p {
   max-width: 21em;
   margin: 0;
   text-align: center;
   font: 400 clamp(22px, 2.5vw, 36px) / 1.35 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   text-wrap: balance;
   text-shadow: 0 2px 22px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.8);
+}
+/* Who is speaking, above a line. */
+.mc-cap small {
+  display: block;
+  margin-bottom: 12px;
+  text-align: center;
+  font: 600 11px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ebc998;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
+}
+/* The opening screen: title, the trailer button, and the way in. */
+.mc-hero {
+  position: relative;
+  height: 100svh;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+.mc-hero > img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 62% center;
+}
+.mc-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(1, 12, 18, 0.92), rgba(0, 16, 25, 0.52) 42%, transparent 80%),
+    linear-gradient(0deg, #040f14, transparent 28%);
+}
+.mc-hero__copy {
+  width: 90%;
+  margin-left: 7vw;
+  padding-bottom: 4vh;
+}
+.mc-hero h2 {
+  margin: 14px 0;
+  font: 300 clamp(32px, 5.2vw, 94px) / 1.2 -apple-system, "Helvetica Neue", system-ui, sans-serif;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+  color: #f9f4ea;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+}
+.mc-hero__tag {
+  margin: 0;
+  font: italic 400 clamp(20px, 2vw, 36px) / 1.3 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  color: #e6e8e5;
+}
+.mc-hero .mc-end__actions {
+  justify-content: flex-start;
+  margin-top: 34px;
+}
+.mc-hero__by {
+  margin: 28px 0 0;
+  font-size: 14px;
+  letter-spacing: 0.055em;
+  color: #d1d6d5;
+}
+.mc-end__credit {
+  margin: 22px 0 0;
+  font-size: 14px;
+  letter-spacing: 0.055em;
+  color: #d1d6d5;
+}
+.mc-end__mail svg,
+.mc-end__back svg {
+  flex-shrink: 0;
+}
+/* The trailer, over everything. */
+.mc-trailer {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px 16px;
+  background: rgba(1, 8, 12, 0.94);
+  animation: fade 0.3s var(--ease);
+}
+.mc-trailer video {
+  display: block;
+  width: min(100%, 1280px, calc((100svh - 96px) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  background: #000;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
+}
+.mc-trailer__close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
 }
 .mc-hint {
   position: absolute;
@@ -1021,6 +1124,30 @@
   display: inline-block;
   animation: coma-tick 0.5s var(--ease);
 }
+.sp-coma__tag {
+  margin: 12px 0 0;
+  font: italic 400 20px/1.3 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  color: #cfe6e8;
+}
+/* The scar: it draws itself across the days, and turns gold when it is old. */
+.sp-coma__scar {
+  display: block;
+  width: min(100%, 420px);
+  height: 22px;
+  margin-bottom: 8px;
+  overflow: visible;
+}
+.sp-coma__scar path {
+  fill: none;
+  stroke: #e8bd6a;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--deep) * 100);
+  opacity: calc(0.35 + var(--deep) * 0.65);
+  filter: drop-shadow(0 0 calc(var(--deep) * 8px) rgba(232, 189, 106, 0.8));
+  transition: stroke-dashoffset 0.9s var(--ease), opacity 0.9s var(--ease), filter 0.9s var(--ease);
+}
 .sp-banner--coma[data-day="7"] .sp-coma__count span {
   color: #e8bd6a;
 }
@@ -1071,6 +1198,14 @@
 .sp-banner--coma .btn--primary:hover {
   background: #fff;
 }
+.sp-coma__enter {
+  color: #f3eee6;
+  background: none;
+  box-shadow: inset 0 0 0 1.5px rgba(143, 208, 214, 0.6);
+}
+.sp-coma__enter:hover {
+  background: rgba(143, 208, 214, 0.14);
+}
 .sc-wall:has(> .sc-card:only-child) {
   grid-template-columns: minmax(0, 620px);
 }
@@ -1085,9 +1220,15 @@
     letter-spacing: 0.22em;
     padding-left: 0.22em;
   }
-  .mc-end__tag {
-    letter-spacing: 0.18em;
-    line-height: 1.6;
+  .mc-hero__copy {
+    margin-left: 6vw;
+  }
+  .mc-hero > img {
+    object-position: 64% center;
+  }
+  .mc-end__actions .btn {
+    padding-block: 11px;
+    font-size: 14px;
   }
   .mc__top i {
     display: none;

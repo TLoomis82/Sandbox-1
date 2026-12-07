@@ -1,125 +1,119 @@
 import { useEffect, useRef } from "react";
-import { ArrowIcon, CloseIcon } from "./icons";
+import { ArrowIcon, CloseIcon, PlayIcon } from "./icons";
+import { useComaTrailer } from "./ComaTrailer";
 import { track } from "../lib/analytics";
 
 /**
- * Man in Coma, told in scroll. Unlike The Story Maker, the stills are not
- * stacked and faded: each one is its own stretch of the page. A still scrolls
+ * Man in Coma: a trailer to watch, and the same story told in scroll. Unlike
+ * The Story Maker, the stills are not stacked and faded: each one is its own stretch of the page. A still scrolls
  * in, pins while its lines travel over it, then scrolls away, and it always
  * moves slower than the page so the lines and the next still slide past it.
  */
+type Line = { text: string; who?: string };
 type Shot = {
   src: string;
   alt: string;
-  lines: string[];
-  /** The point the slow push-in aims at, in percent. */
-  origin: [number, number];
-  /**
-   * Portrait phones see about a quarter of each wide frame. These are the
-   * horizontal framings (object-position, in percent) to pan through over the shot.
-   */
-  focus: number[];
-  /**
-   * Stills that fade in over the first, in order, while the shot is pinned
-   * (the hand opening, then the scar). from/to are points in the shot, 0 to 1.
-   */
-  reveals?: { src: string; from: number; to: number }[];
+  /** Lines that travel over the still. A shot with none is a silent beat and passes quicker. */
+  lines: Line[];
+  /** Where the frame is held when it has to be cropped, in percent from the left. The slow push-in aims here too. */
+  x: number;
+  /** A second still that fades in over the first while the shot is pinned (the fist opening on the scar). */
+  reveal?: { src: string; from: number; to: number };
 };
 
 const DIR = "/side/coma/";
 
 const SHOTS: Shot[] = [
   {
-    src: "1-stage.webp",
-    alt: "A dark-haired author in a wheelchair faces a packed auditorium, hands resting on the armrests, unsmiling.",
+    src: "stage",
+    alt: "Pieter faces a packed auditorium from his wheelchair, unsmiling.",
     lines: [
-      "Another sold-out crowd for Pieter Zollinger. Two thousand readers rise to applaud him.",
-      "Pieter waits for the applause to die. “The body,” he tells them, “is dead weight.”",
+      { who: "Pieter Zollinger / Author", text: "“Twenty years ago I lost the use of everything below my neck.”" },
+      { text: "“Since then my net worth has tripled.”" },
     ],
-    origin: [28, 26],
-    focus: [22, 24, 40],
+    x: 26,
   },
   {
-    src: "2-gangway.webp",
-    alt: "A crewman wheels Pieter up a lit gangway onto a yacht at dusk.",
-    lines: ["That evening, he boards his yacht. Out on the water, nobody needs a word from him."],
-    origin: [52, 30],
-    focus: [50, 54],
+    src: "boat",
+    alt: "An aide wheels Pieter up the gangway onto his yacht.",
+    lines: [{ text: "“Get the boat ready. I’m going under.”" }],
+    x: 53,
   },
   {
-    src: "3-blast.webp",
-    alt: "Fire tears through the yacht. Pieter and his wheelchair are thrown through the air, apart.",
-    lines: ["The explosion throws him clear of the deck."],
-    origin: [60, 45],
-    focus: [26, 80],
+    src: "lift",
+    alt: "At the stern, a lift lowers Pieter into the sea.",
+    lines: [{ text: "“It’s so quiet down there, Marco. Nobody wants anything.”" }],
+    x: 52,
   },
   {
-    src: "4-sinking.webp",
-    alt: "Pieter sinks with his eyes closed as the burning hull breaks up above. His wheelchair drops into the dark below.",
-    lines: ["Above him, the hull comes apart. The only place he ever felt at peace is about to bury him."],
-    origin: [36, 40],
-    focus: [30, 66],
+    src: "peace",
+    alt: "Pieter closes his eyes in the sunlight beneath the waves.",
+    lines: [{ text: "“Water. It keeps us alive.”" }],
+    x: 62,
+  },
+  { src: "blast", alt: "The yacht’s wheelhouse explodes.", lines: [], x: 40 },
+  {
+    src: "sinking",
+    alt: "Pieter sinks beneath the burning hull. His empty wheelchair drops away.",
+    lines: [{ text: "“And takes life away. No other thing is more feared and more craved than water.”" }],
+    x: 43,
   },
   {
-    src: "5-coma.webp",
+    src: "coma",
     alt: "Pieter lies unconscious in a hospital bed.",
-    lines: ["He survives. Doctors place him in a coma."],
-    origin: [50, 36],
-    focus: [50, 52],
+    lines: [{ who: "Medically induced coma", text: "“This wing runs a seven-day protocol.”" }],
+    x: 50,
   },
   {
-    src: "6-ward.webp",
-    alt: "A doctor and two nurses watch over Pieter. By the door, his wife checks her watch, still in her coat.",
-    lines: ["Seven days. Cassie keeps her coat on."],
-    origin: [86, 40],
-    focus: [8, 92],
+    src: "cassie",
+    alt: "Cassie studies him from the doorway.",
+    lines: [{ who: "Cassie / His wife", text: "“I have washed that hand every day since I was twenty-two.”" }],
+    x: 68,
   },
   {
-    // One hand, three stills taken from the same spot: curled, open, then scarred.
-    src: "7-fingers.webp",
-    reveals: [
-      { src: "8-palm.webp", from: 0.26, to: 0.48 },
-      { src: "8-palm-gold.webp", from: 0.62, to: 0.9 },
-    ],
-    alt: "A hand on a blanket. The curled fingers slowly open, and a scar of textured gold surfaces across the palm.",
-    lines: ["Under the blanket, a finger stirs.", "His palm opens. A gold scar surfaces in the skin."],
-    origin: [50, 52],
-    focus: [62, 54, 48],
+    // The same hand from the same spot: curled over the scar, then open on it.
+    src: "fist",
+    reveal: { src: "scar", from: 0.34, to: 0.6 },
+    alt: "A gold scar runs out from beneath Pieter’s curled fingers. The hand opens: the scar is long, raised and fully healed.",
+    lines: [{ text: "Six days ago, there was no scar." }, { text: "The scar is years old." }],
+    x: 48,
   },
   {
-    src: "9-eyes.webp",
-    alt: "Pieter's eyes, open. A distant horizon catches in one of them.",
-    lines: ["Pieter opens his eyes. He remembers seventy-seven years."],
-    origin: [57, 36],
-    focus: [44, 56],
+    src: "eyes",
+    alt: "Pieter opens his eyes, already searching.",
+    lines: [{ who: "Nurse / Day seven", text: "“He’s asking where she is.”" }],
+    x: 50,
   },
   {
-    src: "10-standing.webp",
-    alt: "Pieter pushes off the mattress, bare feet on the floor. A doctor and a nurse freeze. An empty wheelchair sits in the foreground.",
-    lines: [
-      "His bare feet find the floor. For the first time in twenty years, they take his weight.",
-      "“Where’s the girl?!”",
-    ],
-    origin: [72, 56],
-    focus: [80, 80, 76, 22],
+    src: "here",
+    alt: "Cassie bends closer, believing he means her.",
+    lines: [{ who: "Cassie", text: "“I’m here. Pieter. I’m right here.”" }],
+    x: 50,
+  },
+  { src: "elbow", alt: "Pieter braces his elbow against the mattress and lifts his shoulders off the pillow.", lines: [], x: 44 },
+  { src: "breath", alt: "Cassie looks down at Pieter’s shoulder, her lips barely parting as she registers the movement.", lines: [], x: 49 },
+  { src: "rise", alt: "As Pieter starts to get out of bed, Cassie gasps and covers her mouth.", lines: [], x: 63 },
+  { src: "stride", alt: "Pieter takes his first unaided step in twenty years beside the empty wheelchair.", lines: [], x: 53 },
+  {
+    src: "question",
+    alt: "Pieter searches the room for someone.",
+    lines: [{ text: "“Where’s the girl?”" }],
+    x: 43,
   },
 ];
+
+/** How many screens tall a shot is: one per line plus a hold. Silent beats are short; the last shot ends on the title. */
+const screens = (shot: Shot, last: boolean) => (shot.lines.length ? shot.lines.length + (last ? 1 : 0.7) : 1.3);
 
 const LAST = SHOTS.length - 1;
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 const smooth = (v: number) => v * v * (3 - 2 * v);
-/** Walks evenly spaced stops: at(0) is the first, at(1) the last. */
-const at = (stops: number[], t: number) => {
-  const f = clamp01(t) * (stops.length - 1);
-  const i = Math.min(stops.length - 2, Math.floor(f));
-  return stops[i] + (stops[i + 1] - stops[i]) * smooth(f - i);
-};
-
 type Props = { email: string; onClose: () => void };
 
 export function ManInComa({ email, onClose }: Props) {
   const scroller = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
+  const trailer = useComaTrailer("story");
 
   useEffect(() => {
     const el = scroller.current;
@@ -152,7 +146,7 @@ export function ManInComa({ email, onClose }: Props) {
         if (r.bottom < -H * 0.2 || r.top > H * 1.2) return;
         if (r.top < H * 0.5 && !seen.has(i)) {
           seen.add(i);
-          track("story_progress", { scene_number: i + 1, scene_name: `Man in Coma: ${SHOTS[i].src.replace(/^\d+-|\.webp$/g, "")}` });
+          track("story_progress", { scene_number: i + 1, scene_name: `Man in Coma: ${SHOTS[i].src}` });
         }
         // p: 0 as the still pins, 1 as it lets go. enter/exit: how far it still has to travel in or out.
         const p = clamp01(-r.top / Math.max(1, r.height - H));
@@ -162,14 +156,14 @@ export function ManInComa({ email, onClose }: Props) {
           // The still travels at 70% of the page's speed on the way in and out, and pushes in slowly while pinned.
           const y = (exit - enter) * 0.3 * H;
           const t = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${(1.03 + 0.09 * p + 0.03 * (1 - enter)).toFixed(4)})`;
-          const pos = portrait ? `${at(SHOTS[i].focus, p).toFixed(2)}% 50%` : "";
+          const pos = portrait ? `${SHOTS[i].x}% 50%` : "";
           [img, ...reveals].forEach((n) => {
             n.style.transform = t;
             n.style.objectPosition = pos;
           });
         }
-        reveals.forEach((n, k) => {
-          const { from, to } = SHOTS[i].reveals![k];
+        reveals.forEach((n) => {
+          const { from, to } = SHOTS[i].reveal!;
           n.style.opacity = still ? "1" : smooth(clamp01((p - from) / (to - from))).toFixed(3);
         });
         if (shade && i === LAST) shade.style.opacity = (0.2 + 0.52 * smooth(clamp01((p - 0.62) / 0.3))).toFixed(3);
@@ -198,71 +192,83 @@ export function ManInComa({ email, onClose }: Props) {
   return (
     <div className="mc" role="dialog" aria-label="Man in Coma">
       <div className="mc__scroll" ref={scroller} tabIndex={-1}>
+        <section className="mc-hero">
+          <img src={`${DIR}peace.webp`} alt="Pieter floating in shafts of light beneath the surface." width={1672} height={941} />
+          <div className="mc-hero__copy">
+            <p className="mc-end__kicker">A mystery series</p>
+            <h2>Man in Coma</h2>
+            <p className="mc-hero__tag">How long was he really gone?</p>
+            <div className="mc-end__actions">
+              <button className="btn btn--large mc-end__mail" onClick={trailer.watch} data-track="Man in Coma: Watch trailer (story top)">
+                <PlayIcon /> Watch trailer · 1:28
+              </button>
+            </div>
+            <p className="mc-hero__by">Written by Tyler Grant Loomis</p>
+          </div>
+          <div className="mc-hint" aria-hidden>
+            Scroll to enter the story
+            <span />
+          </div>
+        </section>
+
         {SHOTS.map((shot, i) => (
-          <section
-            key={shot.src}
-            className="mc-shot"
-            // One screen per line, plus a hold so the still stays put after its last line. The final shot ends on the title.
-            style={{ height: `${(shot.lines.length + (i === LAST ? 1 : 0.7)) * 100}svh` }}
-          >
+          <section key={shot.src} className="mc-shot" style={{ height: `${screens(shot, i === LAST) * 100}svh` }}>
             <div className="mc-stage">
               <img
                 className="mc-still"
-                src={DIR + shot.src}
+                src={`${DIR}${shot.src}.webp`}
                 alt={shot.alt}
                 width={1672}
                 height={941}
                 loading={i < 2 ? "eager" : "lazy"}
-                style={{ transformOrigin: `${shot.origin[0]}% ${shot.origin[1]}%`, objectPosition: `${shot.focus[0]}% 50%` }}
+                style={{ transformOrigin: `${shot.x}% 40%`, objectPosition: `${shot.x}% 50%` }}
               />
-              {shot.reveals?.map((r) => (
+              {shot.reveal && (
                 <img
-                  key={r.src}
                   className="mc-still mc-still--reveal"
-                  src={DIR + r.src}
+                  src={`${DIR}${shot.reveal.src}.webp`}
                   alt=""
                   width={1672}
                   height={941}
                   loading="lazy"
-                  style={{ transformOrigin: `${shot.origin[0]}% ${shot.origin[1]}%`, objectPosition: `${shot.focus[0]}% 50%` }}
+                  style={{ transformOrigin: `${shot.x}% 40%`, objectPosition: `${shot.x}% 50%` }}
                 />
-              ))}
+              )}
               <div className="mc-shade" aria-hidden />
             </div>
 
             <div className="mc-lines">
               {shot.lines.map((line, n) => (
                 <div className="mc-cap" key={n}>
-                  <p>{line}</p>
+                  <div>
+                    {line.who && <small>{line.who}</small>}
+                    <p>{line.text}</p>
+                  </div>
                 </div>
               ))}
-
-              {i === 0 && (
-                <div className="mc-hint" aria-hidden>
-                  Scroll to continue
-                  <span />
-                </div>
-              )}
 
               {i === LAST && (
                 <div className="mc-cap mc-cap--end">
                   <div className="mc-end">
-                    <p className="mc-end__kicker">A limited series by Tyler Grant Loomis</p>
+                    <p className="mc-end__kicker">Pilot / The Right Pen</p>
                     <h2>Man in Coma</h2>
-                    <p className="mc-end__tag">Seven days asleep. Seventy-seven years gone.</p>
                     <p className="mc-end__logline">
-                      A bitter quadriplegic author wakes from a seven-day coma able to walk, fluent in languages he never
-                      learned, and remembering a seventy-seven-year life no one else can see.
+                      For twenty years, Cassie has washed her husband’s hands. She knows every line on them. Six days into
+                      his coma, she finds a scar that took years to heal.
                     </p>
+                    <p className="mc-end__credit">Written by Tyler Grant Loomis</p>
                     <div className="mc-end__actions">
+                      <button className="btn btn--large mc-end__mail" onClick={trailer.watch} data-track="Man in Coma: Watch trailer (story end)">
+                        <PlayIcon /> Watch trailer
+                      </button>
                       <a
-                        className="btn btn--large mc-end__mail"
+                        className="btn btn--large mc-end__back"
                         href={`mailto:${email}?subject=${encodeURIComponent("Man in Coma")}&body=${encodeURIComponent(
-                          "Hi Tyler,\n\nI just watched the Man in Coma teaser and would like to know more about the series.\n\n",
+                          "Hi Tyler,\n\nI just went through the Man in Coma teaser and would like to know more about the series.\n\n",
                         )}`}
                         data-track="Man in Coma: Want to know more about the series"
                       >
-                        Want to know more about the series? <ArrowIcon />
+                        Want to know more? <ArrowIcon />
                       </a>
                       <button className="btn btn--large mc-end__back" onClick={onClose} data-track="Man in Coma: Back to screenplays">
                         Back to screenplays
@@ -286,6 +292,7 @@ export function ManInComa({ email, onClose }: Props) {
       <button className="icon-btn mc__close" data-track="Man in Coma: close" onClick={onClose} aria-label="Close Man in Coma">
         <CloseIcon />
       </button>
+      {trailer.dialog}
     </div>
   );
 }

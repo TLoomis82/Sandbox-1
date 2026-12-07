@@ -1,21 +1,24 @@
 import { useRef, useState } from "react";
 import { PlayIcon } from "./icons";
 import { reducedMotion, tilt } from "../lib/useBannerParallax";
+import { useComaTrailer } from "./ComaTrailer";
 
 type Props = { onOpen: () => void };
 
 const DAYS = [1, 2, 3, 4, 5, 6, 7];
-const YEARS = ["Eleven", "Twenty-two", "Thirty-three", "Forty-four", "Fifty-five", "Sixty-six", "Seventy-seven"];
+/** What Cassie would find on his palm each day. The teaser only says there was none at first, and that by day six it was years old. */
+const SCAR = ["No scar.", "A mark in the palm.", "The mark is longer.", "It is healing already.", "It has healed.", "The scar is years old.", "The scar is years old."];
 
 /**
  * Banner for Man in Coma: underwater, like the poster. Air trails the pointer
- * and bursts up from a tap, and the week can be scrubbed: every day asleep is
- * eleven more years gone, and the water gets darker the deeper it goes.
+ * and bursts up from a tap, and the week in the hospital bed can be scrubbed:
+ * the scar draws itself across his palm, and the water gets darker each day.
  */
 export function ComaBanner({ onOpen }: Props) {
   const air = useRef<HTMLDivElement>(null);
   const last = useRef(0);
   const [day, setDay] = useState(1);
+  const trailer = useComaTrailer("banner");
 
   const bubble = (x: number, y: number, n: number) => {
     const box = air.current;
@@ -76,16 +79,20 @@ export function ComaBanner({ onOpen }: Props) {
           />
         </button>
         <div className="sp-banner__text">
-          <p className="sp-banner__kicker">Original series · TV miniseries</p>
+          <p className="sp-banner__kicker">A mystery series · TV miniseries</p>
           <h2>Man in Coma</h2>
+          <p className="sp-coma__tag">How long was he really gone?</p>
           <p>
-            A bitter quadriplegic author wakes from a seven-day coma able to walk, fluent in languages he never learned,
-            and remembering a seventy-seven-year life no one else can see.
+            For twenty years, Cassie has washed her husband’s hands. She knows every line on them. Six days into his
+            coma, she finds a scar that took years to heal.
           </p>
 
           <div className="sp-coma__week" onPointerDown={(e) => e.stopPropagation()}>
+            <svg className="sp-coma__scar" viewBox="0 0 300 22" aria-hidden>
+              <path d="M4 17 C 70 15, 110 12, 150 9 S 250 4, 296 3" pathLength={100} />
+            </svg>
             <p className="sp-coma__count" aria-live="polite">
-              <b>Day {day} asleep.</b> <span key={day}>{YEARS[day - 1]} years gone.</span>
+              <b>Day {day} in a hospital bed.</b> <span key={day}>{SCAR[day - 1]}</span>
             </p>
             <div className="sp-coma__days" role="group" aria-label="Days asleep">
               {DAYS.map((d) => (
@@ -104,14 +111,18 @@ export function ComaBanner({ onOpen }: Props) {
             </div>
           </div>
 
-          <div className="sp-book__actions">
-            <button className="btn btn--primary btn--large" onClick={onOpen} data-track="Man in Coma: Enter the story">
-              <PlayIcon /> Enter the story
+          <div className="sp-book__actions" onPointerDown={(e) => e.stopPropagation()}>
+            <button className="btn btn--primary btn--large" onClick={trailer.watch} data-track="Man in Coma: Watch the trailer">
+              <PlayIcon /> Watch the trailer · 1:28
+            </button>
+            <button className="btn btn--large sp-coma__enter" onClick={onOpen} data-track="Man in Coma: Enter the story">
+              Enter the story
             </button>
           </div>
-          <p className="sp-banner__note">Slide through the week, or tap the water. Then scroll the teaser.</p>
+          <p className="sp-banner__note">Slide through the week, or tap the water. Then watch, or scroll the story.</p>
         </div>
       </div>
+      {trailer.dialog}
     </section>
   );
 }
