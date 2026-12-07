@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import { PlayIcon } from "./icons";
 import { reducedMotion, tilt } from "../lib/useBannerParallax";
-import { useComaTrailer } from "./ComaTrailer";
 
 type Props = { onOpen: () => void };
 
@@ -18,7 +17,6 @@ export function ComaBanner({ onOpen }: Props) {
   const air = useRef<HTMLDivElement>(null);
   const last = useRef(0);
   const [day, setDay] = useState(1);
-  const trailer = useComaTrailer("banner");
 
   const bubble = (x: number, y: number, n: number) => {
     const box = air.current;
@@ -109,17 +107,13 @@ export function ComaBanner({ onOpen }: Props) {
           </div>
 
           <div className="sp-book__actions" onPointerDown={(e) => e.stopPropagation()}>
-            <button className="btn btn--primary btn--large" onClick={trailer.watch} data-track="Man in Coma: Watch the concept teaser">
+            <button className="btn btn--primary btn--large" onClick={onOpen} data-track="Man in Coma: Watch the concept teaser">
               <PlayIcon /> Watch the concept teaser · 1:28
             </button>
-            <button className="btn btn--large sp-coma__enter" onClick={onOpen} data-track="Man in Coma: Enter the story">
-              Enter the story
-            </button>
           </div>
-          <p className="sp-banner__note">Slide through the week, or tap the water. Then watch, or scroll the story.</p>
+          <p className="sp-banner__note">Slide through the week, or tap the water. Best with sound on.</p>
         </div>
       </div>
-      {trailer.dialog}
     </section>
   );
 }

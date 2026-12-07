@@ -19,8 +19,7 @@ import { ServicesView } from "./components/ServicesView";
 import { SideProjectsView } from "./components/SideProjectsView";
 import { BooksPage } from "./components/BooksPage";
 import { ScreenplaysPage } from "./components/ScreenplaysPage";
-import { StoryMaker } from "./components/StoryMaker";
-import { ManInComa } from "./components/ManInComa";
+import { MAN_IN_COMA, STORY_MAKER, VideoTeaser } from "./components/VideoTeaser";
 import { UnwrittenPath } from "./components/UnwrittenPath";
 import { Waitlist } from "./components/Waitlist";
 import { GobbledygookBook } from "./components/GobbledygookBook";
@@ -351,8 +350,8 @@ export default function App() {
           onOpenScreenplays={() => changeView("screenplays")}
         />
       )}
-      {story && <StoryMaker email={profile.email} onClose={closeStory} />}
-      {coma && <ManInComa email={profile.email} onClose={closeComa} />}
+      {story && <VideoTeaser film={STORY_MAKER} email={profile.email} onClose={closeStory} />}
+      {coma && <VideoTeaser film={MAN_IN_COMA} email={profile.email} onClose={closeComa} />}
       {path && <UnwrittenPath email={profile.email} onClose={closePath} />}
       <Waitlist email={profile.email} />
       {book === "gobbledygook" && <GobbledygookBook email={profile.email} onClose={closeBook} />}

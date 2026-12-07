@@ -671,331 +671,6 @@
     transition: none;
   }
 }
-
-/* ── Man in Coma: the scroll story ──────────────────────────────────────── */
-.mc {
-  position: fixed;
-  inset: 0;
-  z-index: 70;
-  background: #040f14;
-  color: #f3eee6;
-  animation: fade 0.6s var(--ease);
-}
-.mc__scroll {
-  position: absolute;
-  inset: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  outline: none;
-  scrollbar-width: none;
-  overscroll-behavior: contain;
-}
-.mc__scroll::-webkit-scrollbar {
-  display: none;
-}
-.mc-shot {
-  position: relative;
-}
-/* The still: pinned for the length of its shot, clipped so its slower travel never shows an edge. */
-.mc-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-  background: #040f14;
-}
-/* The lines sit over the stage. Pulling them up (and not the stage down) lets the stage let go when its shot ends. */
-.mc-lines {
-  position: relative;
-  z-index: 1;
-  margin-top: -100svh;
-}
-.mc-still {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  will-change: transform;
-}
-.mc-still--reveal {
-  opacity: 0;
-}
-.mc-shade {
-  position: absolute;
-  inset: 0;
-  background: #040f14;
-  opacity: 0;
-}
-.mc-stage::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(4, 15, 20, 0.5) 0%, transparent 22%, transparent 48%, rgba(4, 15, 20, 0.86) 100%),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.45) 100%);
-  pointer-events: none;
-}
-/* The lines ride over the stills at the page's full speed. */
-.mc-cap {
-  position: relative;
-  z-index: 1;
-  height: 100svh;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0 24px 15svh;
-  pointer-events: none;
-}
-.mc-cap:not(.mc-cap--end) > div > p {
-  max-width: 21em;
-  margin: 0;
-  text-align: center;
-  font: 400 clamp(22px, 2.5vw, 36px) / 1.35 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  text-wrap: balance;
-  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.8);
-}
-/* Who is speaking, above a line. */
-.mc-cap small {
-  display: block;
-  margin-bottom: 12px;
-  text-align: center;
-  font: 600 11px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #ebc998;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9);
-}
-/* The opening screen: title, the trailer button, and the way in. */
-.mc-hero {
-  position: relative;
-  height: 100svh;
-  min-height: 420px;
-  display: flex;
-  align-items: center;
-  overflow: hidden;
-  isolation: isolate;
-}
-.mc-hero > img {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% center;
-}
-.mc-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(90deg, rgba(1, 12, 18, 0.92), rgba(0, 16, 25, 0.52) 42%, transparent 80%),
-    linear-gradient(0deg, #040f14, transparent 28%);
-}
-.mc-hero__copy {
-  width: 90%;
-  margin-left: 7vw;
-  padding-bottom: 4vh;
-}
-.mc-hero h2 {
-  margin: 14px 0;
-  font: 300 clamp(32px, 5.2vw, 94px) / 1.2 -apple-system, "Helvetica Neue", system-ui, sans-serif;
-  letter-spacing: 0.19em;
-  text-transform: uppercase;
-  color: #f9f4ea;
-  background: none;
-  -webkit-text-fill-color: currentColor;
-}
-.mc-hero__tag {
-  margin: 0;
-  font: italic 400 clamp(20px, 2vw, 36px) / 1.3 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  color: #e6e8e5;
-}
-.mc-hero .mc-end__actions {
-  justify-content: flex-start;
-  margin-top: 34px;
-}
-.mc-hero__by {
-  margin: 28px 0 0;
-  font-size: 14px;
-  letter-spacing: 0.055em;
-  color: #d1d6d5;
-}
-.mc-end__credit {
-  margin: 22px 0 0;
-  font-size: 14px;
-  letter-spacing: 0.055em;
-  color: #d1d6d5;
-}
-.mc-end__mail svg,
-.mc-end__back svg {
-  flex-shrink: 0;
-}
-/* The trailer, over everything. */
-.mc-trailer {
-  position: fixed;
-  inset: 0;
-  z-index: 96;
-  display: grid;
-  place-items: center;
-  padding: max(16px, env(safe-area-inset-top)) 16px 16px;
-  background: rgba(1, 8, 12, 0.94);
-  animation: fade 0.3s var(--ease);
-}
-.mc-trailer video {
-  display: block;
-  width: min(100%, 1280px, calc((100svh - 96px) * 16 / 9));
-  aspect-ratio: 16 / 9;
-  border-radius: 10px;
-  background: #000;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7);
-}
-.mc-trailer__close {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.14);
-}
-.mc-hint {
-  position: absolute;
-  z-index: 1;
-  top: calc(100svh - 74px);
-  left: 0;
-  right: 0;
-  display: grid;
-  justify-items: center;
-  gap: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: rgba(243, 238, 230, 0.7);
-}
-.mc-hint span {
-  width: 1px;
-  height: 26px;
-  background: linear-gradient(180deg, rgba(243, 238, 230, 0.8), transparent);
-  animation: mc-drip 1.8s var(--ease) infinite;
-  transform-origin: top;
-}
-@keyframes mc-drip {
-  0% {
-    transform: scaleY(0);
-    opacity: 1;
-  }
-  70% {
-    transform: scaleY(1);
-    opacity: 1;
-  }
-  100% {
-    transform: scaleY(1);
-    opacity: 0;
-  }
-}
-.mc-cap--end {
-  align-items: center;
-  padding-bottom: 0;
-  pointer-events: auto;
-}
-.mc-end {
-  max-width: 760px;
-  text-align: center;
-}
-.mc-end__kicker {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: #8fd0d6;
-}
-.mc-end h2 {
-  margin: 18px 0 0;
-  padding-left: 0.3em;
-  font: 300 clamp(34px, 6.6vw, 92px) / 1 -apple-system, "Helvetica Neue", system-ui, sans-serif;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-.mc-end__tag {
-  margin: 20px 0 0;
-  font-size: clamp(11px, 1.2vw, 14px);
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(243, 238, 230, 0.85);
-}
-.mc-end__logline {
-  max-width: 30em;
-  margin: 26px auto 0;
-  font: 400 clamp(17px, 1.7vw, 22px) / 1.5 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  text-wrap: balance;
-  color: rgba(243, 238, 230, 0.86);
-}
-.mc-end__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-  margin-top: 32px;
-}
-.mc-end__mail {
-  background: #f3eee6;
-  color: #05151b;
-  font-weight: 600;
-}
-.mc-end__mail:hover {
-  background: #fff;
-}
-.mc-end__back {
-  background: none;
-  color: #f3eee6;
-  box-shadow: inset 0 0 0 1.5px rgba(243, 238, 230, 0.5);
-}
-.mc-end__back:hover {
-  background: rgba(243, 238, 230, 0.12);
-}
-.mc__top {
-  position: absolute;
-  top: 18px;
-  left: 20px;
-  display: flex;
-  align-items: baseline;
-  gap: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.8);
-  pointer-events: none;
-}
-.mc__top i {
-  font-style: normal;
-  letter-spacing: 0.16em;
-  color: rgba(243, 238, 230, 0.6);
-}
-.mc__bar {
-  position: absolute;
-  inset: 0 0 auto;
-  height: 2px;
-  background: rgba(255, 255, 255, 0.08);
-}
-.mc__bar div {
-  height: 100%;
-  background: #8fd0d6;
-  transform: scaleX(0);
-  transform-origin: left;
-}
-.mc__close {
-  position: absolute;
-  top: 12px;
-  right: 16px;
-  color: #fff;
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
 /* ── Man in Coma banner: underwater ─────────────────────────────────────── */
 .sp-banner--coma {
   --deep: 0;
@@ -1179,41 +854,10 @@
 .sp-banner--coma .btn--primary:hover {
   background: #fff;
 }
-.sp-coma__enter {
-  color: #f3eee6;
-  background: none;
-  box-shadow: inset 0 0 0 1.5px rgba(143, 208, 214, 0.6);
-}
-.sp-coma__enter:hover {
-  background: rgba(143, 208, 214, 0.14);
-}
 .sc-wall:has(> .sc-card:only-child) {
   grid-template-columns: minmax(0, 620px);
 }
 @media (max-width: 760px) {
-  .mc-cap {
-    padding: 0 20px 17svh;
-  }
-  .mc-cap--end {
-    padding-bottom: 0;
-  }
-  .mc-end h2 {
-    letter-spacing: 0.22em;
-    padding-left: 0.22em;
-  }
-  .mc-hero__copy {
-    margin-left: 6vw;
-  }
-  .mc-hero > img {
-    object-position: 64% center;
-  }
-  .mc-end__actions .btn {
-    padding-block: 11px;
-    font-size: 14px;
-  }
-  .mc__top i {
-    display: none;
-  }
   .sp-banner--coma h2 {
     letter-spacing: 0.16em;
   }
@@ -1222,9 +866,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mc-hint span,
   .sp-coma__poster,
-  .sp-coma__air span {
+.sp-coma__air span {
     animation: none;
   }
 }
@@ -1688,6 +1331,24 @@
   background: rgba(239, 203, 160, 0.12);
 }
 
+/* A teaser that is one video file: the picture sits whole in the frame. */
+.up-film {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #050505;
+}
+.up--film .up-end {
+  z-index: 2;
+  transition: opacity 0.9s ease;
+}
+.up-end__comps {
+  margin: -0.6em 0 1.4em;
+  font-size: clamp(14px, 1.1vw, 20px);
+  color: rgba(255, 249, 239, 0.72);
+}
 /* Before play: the first frame, dimmed, with one big button. */
 .up__start {
   position: absolute;
