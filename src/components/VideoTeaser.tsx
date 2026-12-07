@@ -51,7 +51,7 @@ export const MAN_IN_COMA: Film = {
   tag: "How long was he really gone?",
   credit: "Written by Tyler Grant Loomis",
   logline:
-    "A bitter quadriplegic author slips into a coma for seven days. He wakes up walking, fluent in languages he never learned, and remembering every one of the seventy-seven years he lived while he was gone.",
+    "After a devastating yacht explosion, a bitter, quadriplegic bestselling author awakens from a seven-day coma with the ability to walk, a mysterious golden scar, and memories of a life he couldn’t possibly have lived.",
   comps: (
     <>
       <em>Unbreakable</em> meets <em>The OA</em>.

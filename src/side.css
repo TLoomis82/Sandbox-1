@@ -231,6 +231,63 @@
 .sp-banner--story .sp-banner__comps {
   margin-bottom: 26px;
 }
+/* A note from the writer, after the posters. Set like a letter. */
+.sc-heart {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 110px) 24px clamp(30px, 5vw, 60px);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  color: rgba(242, 239, 230, 0.82);
+}
+.sc-heart .eyebrow {
+  margin: 0 0 12px;
+  color: #d9b56a;
+}
+.sc-heart h2 {
+  margin: 0 0 30px;
+  font: 400 clamp(30px, 4.4vw, 46px) / 1.15 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: -0.01em;
+  color: #f6f1e6;
+}
+.sc-heart > p {
+  margin: 0 0 20px;
+  font-size: clamp(17px, 1.5vw, 19px);
+  line-height: 1.75;
+}
+.sc-heart > .sc-heart__line {
+  margin: 40px 0 34px;
+  font-size: clamp(34px, 6vw, 58px);
+  font-style: italic;
+  line-height: 1.1;
+  text-align: center;
+  color: #f2e6c4;
+}
+.sc-heart blockquote {
+  margin: 0;
+  padding: 26px 0 0;
+  border-top: 1px solid rgba(217, 181, 106, 0.35);
+  text-align: center;
+}
+.sc-heart blockquote p {
+  margin: 0 auto 12px;
+  max-width: 30em;
+  font-size: clamp(17px, 1.6vw, 20px);
+  font-style: italic;
+  line-height: 1.6;
+  color: #f6f1e6;
+}
+.sc-heart cite {
+  font: 600 11px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #d9b56a;
+}
+.sc-heart > .sc-heart__by {
+  margin: 44px 0 0;
+  font-size: 15px;
+  text-align: right;
+  color: rgba(242, 239, 230, 0.6);
+}
 .sc-wall {
   max-width: 1160px;
   margin: 0 auto;

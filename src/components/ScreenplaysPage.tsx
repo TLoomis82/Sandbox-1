@@ -67,6 +67,45 @@ export function ScreenplaysPage({ email, onOpenStory, onOpenComa, onOpenPath, on
 
       <UnwrittenBanner onOpen={onOpenPath} />
 
+      <section className="sc-heart" aria-labelledby="sc-heart-title">
+        <p className="eyebrow">From the writer</p>
+        <h2 id="sc-heart-title">The Heart Behind My Stories</h2>
+        <p>
+          I’ve always had a big heart for people. I find myself drawn to the struggles we carry quietly, the
+          relationships that shape us, and the moments that change who we are forever.
+        </p>
+        <p>
+          When I write, I take something deeply human and introduce something seemingly impossible. I love exploring
+          worlds that challenge what we believe about love, loss, and the very nature of our existence.
+        </p>
+        <p>And if you ever wonder why love finds its way into every story I write, you should meet my wife, Kiera.</p>
+        <p>
+          So much of what I understand about love comes from loving her and being loved by her. She is, in so many ways,
+          the inspiration behind the heart of my stories. I could spend the rest of my life writing love stories and
+          still fall short of capturing just how much I love that woman. But I think a little piece of that love finds
+          its way onto every page.
+        </p>
+        <p>
+          At the heart of every story I create is a desire to give people hope. To remind them that even in their
+          darkest moments, there is a possibility of healing, redemption, and becoming stronger than they ever imagined.
+        </p>
+        <p>
+          I want someone watching one of my stories to see a little of themselves in it. To think, “I know what that
+          feels like,” and eventually, “Maybe I can get through this, too.”
+        </p>
+        <p>
+          Whether it’s the love between a husband and wife, a father and son, or the love God has for each of us, there
+          is a common thread woven throughout everything I write.
+        </p>
+        <p>Because regardless of what we face, what we lose, or how far we’ve fallen, I believe one thing remains true.</p>
+        <p className="sc-heart__line">Love is greater.</p>
+        <blockquote>
+          <p>“Love never gives up, never loses faith, is always hopeful, and endures through every circumstance.”</p>
+          <cite>1 Corinthians 13:7 (NLT)</cite>
+        </blockquote>
+        <p className="sc-heart__by">Tyler Grant Loomis</p>
+      </section>
+
       <footer className="side__foot">
         <button className="side__cross" onClick={onOpenBooks} data-track="Screenplays: to Children's Books">
           Reading to little ones? See the children&rsquo;s books <ArrowIcon />
