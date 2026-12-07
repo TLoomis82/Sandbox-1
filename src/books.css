@@ -878,7 +878,6 @@
   margin-left: calc((46px + var(--depth) * 74px) / -2);
   opacity: calc(0.35 + var(--depth) * 0.65);
   filter: blur(calc((1 - var(--depth)) * 1.6px));
-  will-change: transform;
 }
 .vm[data-beat] .vm-float img {
   animation: vm-hop 0.7s var(--ease);
@@ -928,7 +927,6 @@
 }
 /* Parallax layers: --p is 0 when the page is centered on screen. */
 .vm-layer {
-  will-change: transform;
 }
 .vm-layer--art {
   transform: translateY(calc(var(--p, 0) * -50px));
@@ -1729,7 +1727,6 @@
 }
 /* Parallax layers: --p is set per page in RemyaBook (0 when the page is centered). */
 .rm-layer {
-  will-change: transform;
 }
 .rm-layer--art {
   transform: translateY(calc(var(--p, 0) * -56px)) rotate(calc(var(--p, 0) * -2.5deg));
@@ -2038,7 +2035,6 @@
   height: auto;
   aspect-ratio: 1600 / 300;
   margin-left: calc(max(170%, 1500px) / -2);
-  will-change: transform;
 }
 
 /* Banner: peach sky, plum ink, the kingdom along the bottom. */
@@ -2135,9 +2131,6 @@
   max-width: 100%;
   user-select: none;
   -webkit-user-drag: none;
-}
-.sir-layer {
-  will-change: transform;
 }
 .sir-layer--frame {
   transform: translateY(calc(var(--p, 0) * -40px)) rotate(calc(var(--p, 0) * -1.6deg));
@@ -2601,4 +2594,19 @@
   .gb-words[data-open] .gb-line {
     opacity: 1;
   }
+}
+
+/*
+ * Pinch-zoomed on a phone. Safari redraws every moving layer at the zoomed
+ * size, and a page full of them can run it out of memory. While zoomed in,
+ * the book holds still: nothing drifts, and nothing is blurred or shadowed.
+ */
+html[data-zoomed] .bk *,
+html[data-zoomed] .bk *::before,
+html[data-zoomed] .bk *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+  filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }
