@@ -253,8 +253,9 @@ export function ManInComa({ email, onClose }: Props) {
                     <p className="mc-end__kicker">Pilot / The Right Pen</p>
                     <h2>Man in Coma</h2>
                     <p className="mc-end__logline">
-                      For twenty years, Cassie has washed her husband’s hands. She knows every line on them. Six days into
-                      his coma, she finds a scar that took years to heal.
+                      A bitter quadriplegic author slips into a coma for seven days. He wakes up walking, fluent in
+                      languages he never learned, and remembering every one of the seventy-seven years he lived while
+                      he was gone.
                     </p>
                     <p className="mc-end__credit">Written by Tyler Grant Loomis</p>
                     <div className="mc-end__actions">

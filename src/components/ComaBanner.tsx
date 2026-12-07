@@ -83,8 +83,8 @@ export function ComaBanner({ onOpen }: Props) {
           <h2>Man in Coma</h2>
           <p className="sp-coma__tag">How long was he really gone?</p>
           <p>
-            For twenty years, Cassie has washed her husband’s hands. She knows every line on them. Six days into his
-            coma, she finds a scar that took years to heal.
+            A bitter quadriplegic author slips into a coma for seven days. He wakes up walking, fluent in languages he
+            never learned, and remembering every one of the seventy-seven years he lived while he was gone.
           </p>
 
           <div className="sp-coma__week" onPointerDown={(e) => e.stopPropagation()}>
