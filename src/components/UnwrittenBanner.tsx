@@ -79,7 +79,14 @@ export function UnwrittenBanner({ onOpen }: Props) {
           <p>
             A couple, thrown apart by tragedy and failure, attempt to find their way back to one another after one of them enters into a strange experiment.
           </p>
-          <p className="sp-path__by">Written by Tyler Grant Loomis &amp; Jaclyn Whitt</p>
+          <p className="sp-banner__comps">
+            <em>Eternal Sunshine of the Spotless Mind</em> meets <em>The Adjustment Bureau</em>.
+          </p>
+          <p className="sp-path__by">
+            Story by Tyler Grant Loomis
+            <br />
+            Written by Tyler Grant Loomis &amp; Jaclyn Whitt
+          </p>
           <div className="sp-book__actions">
             <button className="btn btn--primary btn--large" onClick={onOpen} data-track="UnWritten Path: Play the teaser">
               <PlayIcon /> Watch the concept teaser · 1:45

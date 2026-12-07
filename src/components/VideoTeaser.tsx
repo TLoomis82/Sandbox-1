@@ -52,6 +52,11 @@ export const MAN_IN_COMA: Film = {
   credit: "Written by Tyler Grant Loomis",
   logline:
     "A bitter quadriplegic author slips into a coma for seven days. He wakes up walking, fluent in languages he never learned, and remembering every one of the seventy-seven years he lived while he was gone.",
+  comps: (
+    <>
+      <em>Unbreakable</em> meets <em>The OA</em>.
+    </>
+  ),
   src: "/side/coma/trailer.mp4",
   still: "/side/coma/peace.webp",
   poster: "/side/man-in-coma-poster.jpg",

@@ -84,6 +84,9 @@ export function ComaBanner({ onOpen }: Props) {
             A bitter quadriplegic author slips into a coma for seven days. He wakes up walking, fluent in languages he
             never learned, and remembering every one of the seventy-seven years he lived while he was gone.
           </p>
+          <p className="sp-banner__comps">
+            <em>Unbreakable</em> meets <em>The OA</em>.
+          </p>
 
           <div className="sp-coma__week" onPointerDown={(e) => e.stopPropagation()}>
             <p className="sp-coma__count" aria-live="polite">

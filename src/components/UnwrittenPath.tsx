@@ -414,9 +414,16 @@ export function UnwrittenPath({ email, onClose }: Props) {
             <p className="up-end__over">A romantic sci-fi drama</p>
             <p className="up-end__tag">Love finds a way.</p>
             <h2>The UnWritten Path</h2>
-            <p className="up-end__credit">Written by Tyler Grant Loomis &amp; Jaclyn Whitt</p>
+            <p className="up-end__credit">
+              Story by Tyler Grant Loomis
+              <br />
+              Written by Tyler Grant Loomis &amp; Jaclyn Whitt
+            </p>
             <p className="up-end__logline">
               A couple, thrown apart by tragedy and failure, attempt to find their way back to one another after one of them enters into a strange experiment.
+            </p>
+            <p className="up-end__comps">
+              <em>Eternal Sunshine of the Spotless Mind</em> meets <em>The Adjustment Bureau</em>.
             </p>
             <div className="up-end__actions">
               <a

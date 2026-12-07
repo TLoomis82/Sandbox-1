@@ -1127,8 +1127,12 @@
   font-size: 20px;
   color: #efcba0;
 }
+.sp-banner--path .sp-banner__comps {
+  margin-bottom: 0;
+}
 .sp-path__by {
   margin: 14px 0 0;
+  line-height: 1.6;
   font-size: 13px;
   font-weight: 600;
   color: rgba(255, 249, 239, 0.8);
@@ -1296,6 +1300,7 @@
 }
 .up-end__credit {
   margin: 0;
+  line-height: 1.6;
   font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
   font-size: clamp(12px, 1vw, 18px);
   letter-spacing: 0.035em;
