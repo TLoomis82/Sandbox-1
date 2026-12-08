@@ -121,7 +121,7 @@ export const GOBBLEDYGOOK_REASONS: Reason[] = [
   },
   {
     title: "Thirteen voices, never the same twice",
-    text: "A pirate, a queen, a robot, a sleepy giant. Most cues come with a second voice to try, so the next read sounds different.",
+    text: "A pirate, a queen, a robot, a sleepy giant. Many cues come with a second voice to try, so the next read sounds different.",
   },
   {
     title: "There is no wrong way to read it",

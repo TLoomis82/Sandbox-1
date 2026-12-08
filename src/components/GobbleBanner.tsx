@@ -6,7 +6,7 @@ import { tilt } from "../lib/useBannerParallax";
 type Props = { onOpen: () => void };
 
 /** Nonsense from The Gobbledygook Book, drifting behind its banner. */
-const GOBBLE_WORDS = ["Bwoopity!", "Fwoooom!", "Zibba dabadoo…", "Snorbl.", "Pibbit.", "Arrrogg", "ffip.", "Zayzay."];
+const GOBBLE_WORDS = ["Bwoopity!", "Za-ZAM!", "GobbledyGONK!", "Snorbl.", "Pibbit.", "Arrrogg", "THLUP!", "Zayzay."];
 
 /** Banner for The Gobbledygook Book: the cover's navy, gold and cream, with nonsense words floating behind. */
 export function GobbleBanner({ onOpen }: Props) {
@@ -47,7 +47,7 @@ export function GobbleBanner({ onOpen }: Props) {
           </h2>
           <p>
             A book of silly words and even sillier voices. The grown-up peeks at a secret voice cue, then reads a page
-            of pure nonsense out loud. Pirate. Robot. Leaky balloon. Good luck keeping a straight face.
+            of pure nonsense out loud. Pirate. Robot. Talking baby. Good luck keeping a straight face.
           </p>
           <div className="sp-book__by">{BOOK_BYLINE}</div>
           <div className="sp-book__actions">

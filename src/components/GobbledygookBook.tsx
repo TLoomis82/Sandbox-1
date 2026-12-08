@@ -46,13 +46,13 @@ const MORE_VOICES = [
   "A robot",
   "A tiny mouse",
   "A monster",
-  "A leaky balloon",
-  "The sports announcer",
-  "A very grand singer",
+  "Your favorite TV or movie character",
+  "A talking baby",
+  "An opera singer",
   "A very serious teacher",
   "A very big secret",
   "A sleepy giant",
-  "The hiccup twins",
+  "A cartoon character",
   "Your kid picks",
 ];
 
@@ -184,7 +184,7 @@ export function GobbledygookBook({ email, onClose }: Props) {
           <p className="gb-body rise" style={{ "--d": 2 } as React.CSSProperties}>
             Peek at each voice cue in secret.
             <br />
-            Then read the facing page out loud.
+            Then read the next page out loud.
           </p>
           <p className="gb-body gb-body--small rise" style={{ "--d": 3 } as React.CSSProperties}>
             If a word trips you up,

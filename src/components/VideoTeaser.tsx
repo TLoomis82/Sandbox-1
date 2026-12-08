@@ -37,7 +37,7 @@ export const STORY_MAKER: Film = {
       <em>Pete's Dragon</em> meets <em>Bridge to Terabithia</em>.
     </>
   ),
-  src: "/side/story/teaser.mp4",
+  src: "/side/story/story-maker-teaser.mp4",
   still: "/side/story/teaser-poster.webp",
   poster: "/side/story-maker-poster.jpg",
   posterAlt: "The Story Maker poster: a boy facing a giant wolf made of trees.",
@@ -57,7 +57,7 @@ export const MAN_IN_COMA: Film = {
       <em>Unbreakable</em> meets <em>The OA</em>.
     </>
   ),
-  src: "/side/coma/trailer.mp4",
+  src: "/side/coma/man-in-coma-teaser.mp4",
   still: "/side/coma/peace.webp",
   poster: "/side/man-in-coma-poster.jpg",
   posterAlt: "Man in Coma poster: a man sinking underwater with his eyes closed.",
@@ -79,6 +79,8 @@ export function VideoTeaser({ film, email, onClose }: Props) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [muted, setMuted] = useState(false);
   const [silent, setSilent] = useState(false);
+  // "loading" until the first frame is on screen; "failed" if the file never arrives.
+  const [feed, setFeed] = useState<"loading" | "ready" | "failed">("loading");
   const live = useRef<Phase>("idle");
   const { title, length } = film;
 
@@ -107,6 +109,11 @@ export function VideoTeaser({ film, email, onClose }: Props) {
       if (!v) return;
       if (from !== undefined || live.current === "ended") v.currentTime = from ?? 0;
       if (live.current === "idle" || live.current === "ended") track("trailer_play", { title });
+      if (v.error) {
+        // A failed load stays failed until the file is asked for again.
+        setFeed("loading");
+        v.load();
+      }
       set("playing");
       // Browsers only allow sound that starts from a tap, which this is. If it is still refused, play it muted.
       v.play().catch(() => {
@@ -180,11 +187,33 @@ export function VideoTeaser({ film, email, onClose }: Props) {
           preload="auto"
           muted={muted || silent}
           aria-label={`${title} concept teaser`}
+          onPlaying={() => setFeed("ready")}
+          onError={() => {
+            setFeed("failed");
+            track("trailer_error", { title, code: video.current?.error?.code ?? 0 });
+            if (live.current === "playing") set("paused");
+          }}
           onEnded={() => {
             set("ended");
             track("trailer_complete", { title });
           }}
         />
+
+        {/* The still holds the screen until the film itself is showing. */}
+        {feed !== "ready" && <img className="up-film up-film--still" src={film.still} alt="" aria-hidden />}
+        {phase !== "idle" && feed === "loading" && (
+          <p className="up-film__wait" role="status">
+            Loading the teaser
+          </p>
+        )}
+        {feed === "failed" && (
+          <div className="up-film__wait up-film__wait--failed" role="alert" onClick={(e) => e.stopPropagation()}>
+            <p>The teaser did not load.</p>
+            <button className="btn btn--large up-end__again" onClick={() => play(0)} data-track={`${title}: Try again`}>
+              Try again
+            </button>
+          </div>
+        )}
 
         <section
           className="up-shot up-end"

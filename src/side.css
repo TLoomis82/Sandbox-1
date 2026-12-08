@@ -1402,6 +1402,42 @@
   object-fit: contain;
   background: #050505;
 }
+.up-film--still {
+  object-fit: contain;
+  filter: brightness(0.55);
+}
+.up-film__wait {
+  position: absolute;
+  inset: auto 0 18%;
+  z-index: 1;
+  margin: 0;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  font: 600 11px/1.5 -apple-system, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 249, 239, 0.8);
+  text-align: center;
+  animation: up-wait 1.6s ease-in-out infinite;
+}
+.up-film__wait--failed {
+  inset: 0;
+  align-content: center;
+  animation: none;
+}
+.up-film__wait p {
+  margin: 0;
+}
+.up-film__wait .btn {
+  letter-spacing: 0;
+  text-transform: none;
+}
+@keyframes up-wait {
+  50% {
+    opacity: 0.35;
+  }
+}
 .up--film .up-end {
   z-index: 2;
   transition: opacity 0.9s ease;
