@@ -12,7 +12,7 @@ export function shouldShowWelcome(): boolean {
   // `?welcome` replays it, handy for testing or demoing.
   if (new URLSearchParams(location.search).has("welcome")) return true;
   // Deep links (a tab, a story, a book) skip it.
-  if (location.hash.length > 1) return false;
+  if (location.pathname !== "/" || location.hash.length > 1) return false;
   try {
     return localStorage.getItem(SEEN_KEY) !== "1";
   } catch {

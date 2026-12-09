@@ -1,0 +1,14 @@
+# Netlify redirects. Old or alternate addresses go to the one real address for each page.
+# (Old # links like /#resume are handled in the app: src/lib/routes.ts.)
+/index.html              /                        301
+/map                     /                        301
+/side                    /side-projects           301
+/story                   /story-maker             301
+/the-story-maker         /story-maker             301
+/screenplay              /screenplays             301
+/book                    /books                   301
+/childrens-books         /books                   301
+/vitamemes               /fruit-bowl-picture-day  301
+/gobbledygook-book       /gobbledygook            301
+/remya-peculiar-hair     /remya                   301
+/the-unwritten-path      /unwritten-path          301

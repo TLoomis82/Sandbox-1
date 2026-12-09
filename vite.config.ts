@@ -1,17 +1,61 @@
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
-import { SHARE_PAGES } from "./share-pages";
+import { ALL_PAGES, HOME_PAGE, SHARE_PAGES, SITE, pageImage, pageUrl, type SharePage } from "./share-pages";
+import { profile } from "./src/data/experience";
 
-const SITE = "https://tylerloomis.com";
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-/** At build time, emits <slug>/index.html for every share page: the built index.html with that page's preview tags. */
+const person = {
+  "@type": "Person",
+  "@id": `${SITE}/#tyler`,
+  name: profile.name,
+  jobTitle: profile.headline,
+  url: `${SITE}/`,
+  image: `${SITE}/profile.jpg`,
+  ...(profile.linkedin ? { sameAs: [profile.linkedin] } : {}),
+};
+
+/** Structured data that tells search engines who the site is about and what each book is. */
+function structuredData(p: SharePage): string {
+  const graph: object[] = [];
+  if (p === HOME_PAGE) graph.push({ "@type": "WebSite", name: profile.name, url: `${SITE}/` }, person);
+  else if (p.slug === "resume") graph.push({ "@type": "ProfilePage", url: pageUrl(p), mainEntity: person });
+  else if (p.book)
+    graph.push({
+      "@type": "Book",
+      name: p.title,
+      description: p.description,
+      url: pageUrl(p),
+      image: pageImage(p),
+      genre: "Children's picture book",
+      inLanguage: "en",
+      author: [
+        { "@type": "Person", name: profile.name, url: `${SITE}/` },
+        { "@type": "Person", name: "Kiera Loomis" },
+      ],
+    });
+  if (!graph.length) return "";
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  return `    <script type="application/ld+json">${json}</script>\n`;
+}
+
+/**
+ * At build time, gives every address in share-pages.ts its own HTML file
+ * (<slug>/index.html) with that page's title, description, preview tags,
+ * canonical address and structured data, and writes sitemap.xml.
+ * scripts/prerender.mjs then adds each page's content.
+ */
 function sharePages(): Plugin {
+  let ssr = false;
   return {
     name: "share-pages",
     apply: "build",
     enforce: "post",
+    configResolved(config) {
+      ssr = Boolean(config.build.ssr);
+    },
     generateBundle(_, bundle) {
+      if (ssr) return;
       const index = bundle["index.html"];
       if (!index || index.type !== "asset") throw new Error("share-pages: index.html was not built");
       const base = String(index.source);
@@ -20,9 +64,14 @@ function sharePages(): Plugin {
         if (!tag.test(html)) throw new Error(`share-pages: no ${key} tag in index.html`);
         return html.replace(tag, (_m, open: string, close: string) => open + esc(value) + close);
       };
-      for (const p of SHARE_PAGES) {
-        const url = `${SITE}/${p.slug}`;
-        const image = `${SITE}/share/${p.slug}.jpg`;
+      const canonical = /(<link rel="canonical" href=")[^"]*(")/;
+      if (!canonical.test(base)) throw new Error("share-pages: no canonical link in index.html");
+      if (!base.includes(`<title>${esc(HOME_PAGE.title)}</title>`))
+        throw new Error("share-pages: the title in index.html does not match HOME_PAGE in share-pages.ts");
+
+      const build = (p: SharePage) => {
+        const url = pageUrl(p);
+        const image = pageImage(p);
         let html = base;
         html = set(html, "name", "description", p.description);
         html = set(html, "property", "og:url", url);
@@ -33,9 +82,23 @@ function sharePages(): Plugin {
         html = set(html, "name", "twitter:title", p.title);
         html = set(html, "name", "twitter:description", p.description);
         html = set(html, "name", "twitter:image", image);
-        html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)}</title>\n    <link rel="canonical" href="${url}" />`);
-        this.emitFile({ type: "asset", fileName: `${p.slug}/index.html`, source: html });
-      }
+        html = html.replace(canonical, (_m, open: string, close: string) => open + url + close);
+        html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)}</title>`);
+        return html.replace("</head>", () => `${structuredData(p)}  </head>`);
+      };
+
+      index.source = build(HOME_PAGE);
+      for (const p of SHARE_PAGES) this.emitFile({ type: "asset", fileName: `${p.slug}/index.html`, source: build(p) });
+
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = ALL_PAGES.filter((p) => p.listed !== false)
+        .map((p) => `  <url><loc>${pageUrl(p)}</loc><lastmod>${today}</lastmod></url>`)
+        .join("\n");
+      this.emitFile({
+        type: "asset",
+        fileName: "sitemap.xml",
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      });
     },
   };
 }

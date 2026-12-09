@@ -1,7 +1,7 @@
 /**
  * Google Analytics 4. The tag in index.html loads gtag with automatic page
- * views off, because the tabs are URL hashes (#resume, #side), which GA4 would
- * otherwise fold into one page. Each tab is reported as its own path instead.
+ * views off, because tabs change without a page load. Each tab is reported as
+ * its own path instead.
  *
  * Events (each parameter needs a matching custom dimension in GA4 to show in reports):
  *   select_company  company_name, source       a company picked on the map, timeline, or resume
@@ -47,11 +47,14 @@ export function trackView(view: string) {
 }
 
 // One listener for every tracked button: tag an element with data-track="Name" and it reports itself.
-document.addEventListener(
-  "click",
-  (e) => {
-    const el = (e.target as Element | null)?.closest<HTMLElement>("[data-track]");
-    if (el) track("button_click", { button_name: el.dataset.track!, tab: currentPage });
-  },
-  { capture: true },
-);
+// (No document while the build writes the pages' HTML.)
+if (typeof document !== "undefined") {
+  document.addEventListener(
+    "click",
+    (e) => {
+      const el = (e.target as Element | null)?.closest<HTMLElement>("[data-track]");
+      if (el) track("button_click", { button_name: el.dataset.track!, tab: currentPage });
+    },
+    { capture: true },
+  );
+}
