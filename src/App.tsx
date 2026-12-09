@@ -14,6 +14,7 @@ import { Timeline } from "./components/Timeline";
 import { ExperiencePanel } from "./components/ExperiencePanel";
 import { Lightbox } from "./components/Lightbox";
 import { ResumeView } from "./components/ResumeView";
+import { AboutView } from "./components/AboutView";
 import { Welcome, shouldShowWelcome } from "./components/Welcome";
 import { ServicesView } from "./components/ServicesView";
 import { SideProjectsView } from "./components/SideProjectsView";
@@ -31,6 +32,7 @@ import { RemyaBook } from "./components/RemyaBook";
 /** The tab behind each address (see lib/routes.ts), so recruiters and clients can be sent straight there. */
 const ROUTE_VIEWS: Record<string, View> = {
   resume: "resume",
+  about: "about",
   services: "services",
   side: "side",
   screenplays: "screenplays",
@@ -271,6 +273,7 @@ export default function App() {
           onExplore={() => setIntro(false)}
           onResume={() => changeView("resume")}
           onServices={() => changeView("services")}
+          onAbout={() => changeView("about")}
           onGlobeView={setGlobeView}
         />
       )}
@@ -336,6 +339,8 @@ export default function App() {
           }}
         />
       )}
+
+      {view === "about" && <AboutView profile={profile} onGo={changeView} />}
 
       {view === "services" && (
         <ServicesView

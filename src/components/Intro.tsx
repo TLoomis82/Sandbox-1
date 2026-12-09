@@ -12,11 +12,12 @@ type Props = {
   onExplore: () => void;
   onResume: () => void;
   onServices: () => void;
+  onAbout: () => void;
   /** Mobile: true once the text has scrolled out of the way of the globe. */
   onGlobeView: (inView: boolean) => void;
 };
 
-export function Intro({ profile, visible, onTour, onExplore, onResume, onServices, onGlobeView }: Props) {
+export function Intro({ profile, visible, onTour, onExplore, onResume, onServices, onAbout, onGlobeView }: Props) {
   const tab = visible ? 0 : -1;
   const scroller = useRef<HTMLElement>(null);
 
@@ -60,6 +61,9 @@ export function Intro({ profile, visible, onTour, onExplore, onResume, onService
           <button className="btn btn--glass btn--large" onClick={onExplore} tabIndex={tab} data-track="Home: Explore the map">
             Explore the map
           </button>
+          <NavLink to="about" onGo={onAbout} className="btn btn--link" tabIndex={tab} data-track="Home: About">
+            About
+          </NavLink>
           <NavLink to="resume" onGo={onResume} className="btn btn--link" tabIndex={tab} data-track="Home: Resume">
             Resume
           </NavLink>

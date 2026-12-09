@@ -19,7 +19,7 @@ const person = {
 function structuredData(p: SharePage): string {
   const graph: object[] = [];
   if (p === HOME_PAGE) graph.push({ "@type": "WebSite", name: profile.name, url: `${SITE}/` }, person);
-  else if (p.slug === "resume") graph.push({ "@type": "ProfilePage", url: pageUrl(p), mainEntity: person });
+  else if (p.slug === "resume" || p.slug === "about") graph.push({ "@type": "ProfilePage", url: pageUrl(p), mainEntity: person });
   else if (p.book)
     graph.push({
       "@type": "Book",

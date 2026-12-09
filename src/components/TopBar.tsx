@@ -2,7 +2,7 @@ import type { Profile } from "../data/types";
 import { NavLink } from "./NavLink";
 
 /** "screenplays" and "books" are the two pages inside Side Projects. */
-export type View = "map" | "resume" | "services" | "side" | "screenplays" | "books";
+export type View = "map" | "resume" | "services" | "side" | "screenplays" | "books" | "about";
 
 const TABS: { view: View; label: string }[] = [
   { view: "map", label: "Map" },
@@ -45,7 +45,7 @@ export function TopBar({ profile, view, onViewChange, onHome }: Props) {
         aria-label="Pages"
         style={{ "--tabs": TABS.length } as React.CSSProperties}
       >
-        <span className="segmented__thumb" style={{ transform: `translateX(${index * 100}%)` }} />
+        <span className="segmented__thumb" data-off={index < 0 ? "" : undefined} style={{ transform: `translateX(${Math.max(index, 0) * 100}%)` }} />
         {TABS.map((t) => (
           <NavLink key={t.view} to={t.view} onGo={() => onViewChange(t.view)} aria-current={tab === t.view ? "page" : undefined}>
             <TabLabel label={t.label} />

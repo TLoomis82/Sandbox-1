@@ -51,6 +51,15 @@ export const SHARE_PAGES: SharePage[] = [
     image: HOME_IMAGE,
   },
   {
+    slug: "about",
+    view: "about",
+    title: "About Tyler Grant Loomis | Creator, storyteller and product leader",
+    description:
+      "A curious mind. A creative heart. A greater purpose. The person behind the products, the screenplays and the picture books.",
+    alt: HOME_ALT,
+    image: HOME_IMAGE,
+  },
+  {
     slug: "services",
     view: "services",
     title: "Work with Tyler Grant Loomis | Data products, prototypes and websites",

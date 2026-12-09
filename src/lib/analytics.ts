@@ -15,6 +15,7 @@ type Gtag = (...args: unknown[]) => void;
 const PATHS: Record<string, { path: string; title: string }> = {
   map: { path: "/", title: "Career map" },
   resume: { path: "/resume", title: "Resume" },
+  about: { path: "/about", title: "About" },
   services: { path: "/services", title: "Services" },
   side: { path: "/side-projects", title: "Side projects" },
   screenplays: { path: "/screenplays", title: "Screenplays" },
