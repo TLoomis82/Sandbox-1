@@ -50,7 +50,7 @@ export function RemyaBanner({ onOpen }: Props) {
       <div className="sp-banner__inner">
         <button className="sp-poster sp-poster--tall" onClick={onOpen} aria-label="Open Remya and The Curious Case of Peculiar Hair" data-track="Remya: poster">
           <img
-            src="/side/books/remya-poster.jpg"
+            src="/side/books/remya-poster.webp"
             alt="Remya and The Curious Case of Peculiar Hair, Book One, written by Tyler Grant Loomis and Kiera Loomis. A little girl with a big head of golden curls smiles up at one curl looping above her"
             width={1080}
             height={1360}

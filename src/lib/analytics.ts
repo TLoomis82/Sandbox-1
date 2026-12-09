@@ -11,6 +11,7 @@
  */
 type Gtag = (...args: unknown[]) => void;
 
+// Paths match the real addresses in share-pages.ts.
 const PATHS: Record<string, { path: string; title: string }> = {
   map: { path: "/", title: "Career map" },
   resume: { path: "/resume", title: "Resume" },
@@ -21,9 +22,9 @@ const PATHS: Record<string, { path: string; title: string }> = {
   story: { path: "/story-maker", title: "The Story Maker" },
   "man-in-coma": { path: "/man-in-coma", title: "Man in Coma" },
   "unwritten-path": { path: "/unwritten-path", title: "The UnWritten Path" },
-  gobbledygook: { path: "/gobbledygook-book", title: "The Gobbledygook Book" },
+  gobbledygook: { path: "/gobbledygook", title: "The Gobbledygook Book" },
   vitamemes: { path: "/fruit-bowl-picture-day", title: "Fruit Bowl Picture Day" },
-  remya: { path: "/remya-peculiar-hair", title: "Remya and The Curious Case of Peculiar Hair" },
+  remya: { path: "/remya", title: "Remya and The Curious Case of Peculiar Hair" },
   "sir-talks-a-lot": { path: "/sir-talks-a-lot", title: "Sir Talks a Lot" },
 };
 

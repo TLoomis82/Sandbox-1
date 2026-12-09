@@ -48,7 +48,7 @@ export function RoleVenn() {
           </button>
         ))}
         <button className="venn__center" aria-label="All three" data-track="Venn: All three" {...bind("all")}>
-          <img src="/profile.jpg" alt="" />
+          <img src="/profile.webp" alt="" />
         </button>
       </div>
       <div className="venn__detail" aria-live="polite">

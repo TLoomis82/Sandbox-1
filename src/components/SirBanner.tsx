@@ -22,7 +22,7 @@ export function SirBanner({ onOpen }: Props) {
       <div className="sp-banner__inner">
         <button className="sp-poster sp-poster--square" onClick={onOpen} aria-label="Open Sir Talks a Lot" data-track="Sir Talks a Lot: poster">
           <img
-            src="/side/books/sir-talks-a-lot-poster.jpg"
+            src="/side/books/sir-talks-a-lot-poster.webp"
             alt="Sir Talks a Lot: A Knight, His Dragon, and His Horse, written by Tyler Grant Loomis and Kiera Loomis. A small knight with a red plume waves from a village path beside a purple dragon and a cream-colored horse"
             width={1205}
             height={1205}

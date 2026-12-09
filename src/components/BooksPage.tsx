@@ -8,6 +8,7 @@ import { RemyaBanner } from "./RemyaBanner";
 import { SirBanner } from "./SirBanner";
 import { VitaBanner } from "./VitaBanner";
 import { useBannerParallax } from "../lib/useBannerParallax";
+import { NavLink } from "./NavLink";
 
 type Props = {
   onOpenBook: (id: BookId) => void;
@@ -33,16 +34,16 @@ export function BooksPage({ onOpenBook, onBack, onHome, onOpenScreenplays }: Pro
   return (
     <main className="side shop" ref={scroller}>
       <header className="shop__bar">
-        <button className="shop__back" onClick={onBack} data-track="Books: back to Side projects" aria-label="Back to Side projects">
+        <NavLink to="side" onGo={onBack} className="shop__back" data-track="Books: back to Side projects" aria-label="Back to Side projects">
           <ArrowIcon />
-        </button>
+        </NavLink>
         <span className="shop__brand">
           <span>Books by </span>
           <strong>Tyler &amp; Kiera Loomis</strong>
         </span>
-        <button className="shop__home" onClick={onHome} data-track="Books: tylerloomis.com">
+        <NavLink to="map" onGo={onHome} className="shop__home" data-track="Books: tylerloomis.com">
           tylerloomis.com
-        </button>
+        </NavLink>
       </header>
 
       <section className="shop__head">
@@ -68,9 +69,9 @@ export function BooksPage({ onOpenBook, onBack, onHome, onOpenScreenplays }: Pro
             <h2>{b.title}</h2>
             <p className="shelf__hook">{b.hook}</p>
             <div className="shelf__actions">
-              <button className="btn shelf__peek" onClick={open(b.id)} data-track={`${b.track}: shelf Peek inside`}>
+              <NavLink to={b.id} onGo={open(b.id)} className="btn shelf__peek" data-track={`${b.track}: shelf Peek inside`}>
                 <PlayIcon size={11} /> Peek inside
-              </button>
+              </NavLink>
               <BuyBook book={b.id} className="btn shelf__buy" track={`${b.track} shelf`} />
             </div>
           </article>
@@ -112,9 +113,9 @@ export function BooksPage({ onOpenBook, onBack, onHome, onOpenScreenplays }: Pro
       </div>
 
       <footer className="shop__foot">
-        <button onClick={onOpenScreenplays} data-track="Books: to Screenplays">
+        <NavLink to="screenplays" onGo={onOpenScreenplays} data-track="Books: to Screenplays">
           Tyler also writes for the screen. See the screenplays <ArrowIcon />
-        </button>
+        </NavLink>
       </footer>
     </main>
   );

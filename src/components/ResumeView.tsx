@@ -14,7 +14,7 @@ export function ResumeView({ profile, jobs, onShowOnMap }: Props) {
       <article className="resume__page">
         <header className="resume__header">
           <div className="resume__identity">
-            <img className="resume__photo" src="/profile.jpg" alt={profile.name} />
+            <img className="resume__photo" src="/profile.webp" alt={profile.name} />
             <div>
               <h1>{profile.name}</h1>
               <p className="resume__headline">{profile.headline}</p>

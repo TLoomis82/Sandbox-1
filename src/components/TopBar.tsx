@@ -1,4 +1,5 @@
 import type { Profile } from "../data/types";
+import { NavLink } from "./NavLink";
 
 /** "screenplays" and "books" are the two pages inside Side Projects. */
 export type View = "map" | "resume" | "services" | "side" | "screenplays" | "books";
@@ -34,24 +35,23 @@ export function TopBar({ profile, view, onViewChange, onHome }: Props) {
   const index = TABS.findIndex((t) => t.view === tab);
   return (
     <header className="topbar">
-      <button className="topbar__id glass" data-track="Top bar: name (home)" onClick={onHome} aria-label="Home" title="Home">
-        <img className="topbar__avatar" src="/profile.jpg" alt="" />
+      <NavLink to="map" onGo={onHome} className="topbar__id glass" data-track="Top bar: name (home)" aria-label="Home" title="Home">
+        <img className="topbar__avatar" src="/profile.webp" alt="" />
         <span className="topbar__name">{profile.name}</span>
-      </button>
+      </NavLink>
 
-      <div
+      <nav
         className="segmented glass"
-        role="tablist"
-        aria-label="View"
+        aria-label="Pages"
         style={{ "--tabs": TABS.length } as React.CSSProperties}
       >
         <span className="segmented__thumb" style={{ transform: `translateX(${index * 100}%)` }} />
         {TABS.map((t) => (
-          <button key={t.view} role="tab" aria-selected={tab === t.view} onClick={() => onViewChange(t.view)}>
+          <NavLink key={t.view} to={t.view} onGo={() => onViewChange(t.view)} aria-current={tab === t.view ? "page" : undefined}>
             <TabLabel label={t.label} />
-          </button>
+          </NavLink>
         ))}
-      </div>
+      </nav>
 
       <a className="btn btn--primary topbar__contact" data-track="Top bar: Get in touch" href={`mailto:${profile.email}`}>
         Get in touch

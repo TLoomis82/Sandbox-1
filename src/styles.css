@@ -77,6 +77,18 @@ a {
   color: var(--accent);
   text-decoration: none;
 }
+/* Links between the site's own pages (NavLink) look and sit exactly like the buttons they replaced. */
+a:where(.navlink) {
+  display: inline-block;
+  color: inherit;
+  text-align: center;
+  line-height: normal;
+  letter-spacing: normal;
+  cursor: pointer;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
 .muted {
   color: var(--text-2);
 }
@@ -1960,7 +1972,7 @@ code {
   border-radius: 980px;
   padding: 3px;
 }
-.segmented button {
+.segmented a {
   position: relative;
   z-index: 1;
   border: 0;
@@ -3626,11 +3638,11 @@ code {
 
 @media (max-width: 480px) {
   /* Four tabs: tighter, and "Side Projects" shortens to "Side". */
-  .segmented button {
+  .segmented a {
     padding: 7px 10px;
     font-size: 12px;
   }
-  .segmented button .tab-long {
+  .segmented a .tab-long {
     display: none;
   }
   .work__grid {

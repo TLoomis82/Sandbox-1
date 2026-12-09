@@ -15,7 +15,7 @@ if (vv) {
 }
 
 // The build leaves each page's content in #root for search engines (scripts/prerender.mjs),
-// kept out of sight (index.html) so the app's own entrance plays once. The app takes over here.
+// not displayed once scripts run (index.html), so the app's own entrance plays once. The app takes over here.
 const root = document.getElementById("root")!;
 flushSync(() =>
   createRoot(root).render(

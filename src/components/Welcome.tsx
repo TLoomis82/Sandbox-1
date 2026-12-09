@@ -68,7 +68,7 @@ export function Welcome({ profile, onExit, onDone }: Props) {
     >
       <div className="welcome__inner">
         <div className="welcome__photo">
-          <img src="/profile.jpg" alt={profile.name} />
+          <img src="/profile.webp" alt={profile.name} />
         </div>
         <p className="welcome__hello">Hi, I'm {firstName}.</p>
         <p className="welcome__line">Welcome. Let me show you where I've been and what I've built.</p>

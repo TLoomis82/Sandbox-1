@@ -98,7 +98,7 @@ export function RemyaBook({ email, onClose }: Props) {
         <div className="rm-cover__inner">
           <h1 className="sb-sr">{REMYA_TITLE}, Book One</h1>
           <div className="rm-layer rm-layer--art">
-            <img className="rm-cover__art rise" src="/side/books/remya-poster.jpg" alt={`The cover of ${REMYA_TITLE}: Remya smiles up at one golden curl looping above her head`} draggable={false} />
+            <img className="rm-cover__art rise" src="/side/books/remya-poster.webp" alt={`The cover of ${REMYA_TITLE}: Remya smiles up at one golden curl looping above her head`} draggable={false} />
           </div>
           <p className="rm-say rise" style={d(1)}>
             Remya <span>say it</span> <i>{REMYA_SAY}</i>

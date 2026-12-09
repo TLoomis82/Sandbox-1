@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Profile } from "../data/types";
 import { PlayIcon } from "./icons";
+import { NavLink } from "./NavLink";
 
 const WIN_MS = 6000;
 
@@ -46,7 +47,7 @@ export function Intro({ profile, visible, onTour, onExplore, onResume, onService
     <section ref={scroller} className={`intro ${visible ? "" : "intro--hidden"}`} aria-hidden={!visible}>
       <div className="intro__content">
         <div className="intro__who">
-          <img className="intro__photo" src="/profile.jpg" alt="" />
+          <img className="intro__photo" src="/profile.webp" alt="" />
           <p className="intro__eyebrow">{profile.eyebrow}</p>
         </div>
         <h1 className="intro__name">{profile.name}</h1>
@@ -59,12 +60,12 @@ export function Intro({ profile, visible, onTour, onExplore, onResume, onService
           <button className="btn btn--glass btn--large" onClick={onExplore} tabIndex={tab} data-track="Home: Explore the map">
             Explore the map
           </button>
-          <button className="btn btn--link" onClick={onResume} tabIndex={tab} data-track="Home: Resume">
+          <NavLink to="resume" onGo={onResume} className="btn btn--link" tabIndex={tab} data-track="Home: Resume">
             Resume
-          </button>
-          <button className="btn btn--link" onClick={onServices} tabIndex={tab} data-track="Home: Services">
+          </NavLink>
+          <NavLink to="services" onGo={onServices} className="btn btn--link" tabIndex={tab} data-track="Home: Services">
             Services
-          </button>
+          </NavLink>
         </div>
         <dl className="intro__stats">
           {profile.stats.map((s) => (

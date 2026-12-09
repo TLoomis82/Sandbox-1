@@ -84,6 +84,8 @@ function sharePages(): Plugin {
         html = set(html, "name", "twitter:image", image);
         html = html.replace(canonical, (_m, open: string, close: string) => open + url + close);
         html = html.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(p.title)}</title>`);
+        // The Children's Books shop has its own header without the profile photo: don't fetch it up front there.
+        if (p.book || p.view === "books") html = html.replace(/ *<link rel="preload" as="image" href="\/profile\.webp" \/>\n/, "");
         return html.replace("</head>", () => `${structuredData(p)}  </head>`);
       };
 

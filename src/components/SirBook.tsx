@@ -146,7 +146,7 @@ export function SirBook({ email, onClose }: Props) {
         <div className="sir-cover__inner">
           <h1 className="sb-sr">Sir Talks a Lot: A Knight, His Dragon, and His Horse</h1>
           <div className="sir-layer sir-layer--frame">
-            <img className="sir-cover__art rise" src="/side/books/sir-talks-a-lot-poster.jpg" alt="The cover of Sir Talks a Lot: a small knight with a red plume waves from a village path beside a purple dragon and a cream-colored horse" draggable={false} />
+            <img className="sir-cover__art rise" src="/side/books/sir-talks-a-lot-poster.webp" alt="The cover of Sir Talks a Lot: a small knight with a red plume waves from a village path beside a purple dragon and a cream-colored horse" draggable={false} />
           </div>
         </div>
         <div className="bk-hint" aria-hidden>

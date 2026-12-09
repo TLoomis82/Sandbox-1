@@ -30,7 +30,13 @@ const nav =
 const EMPTY = '<div id="root"></div>';
 for (const page of ALL_PAGES) {
   location.pathname = `/${page.slug}`;
-  const body = render();
+  // This copy is not displayed once scripts run (index.html), and lazy pictures that are not
+  // displayed are never fetched, so the app's own download is not crowded out.
+  const body = render()
+    .replace(/(<img [^>]*?) loading="[^"]*"/g, "$1")
+    .replace(/<img /g, '<img loading="lazy" ')
+    .replace(/(<video [^>]*?) preload="[^"]*"/g, "$1")
+    .replace(/<video /g, '<video preload="none" ');
   if (!body.includes("<h1") && !body.includes("<h2")) throw new Error(`prerender: /${page.slug} rendered without a heading`);
   const file = join(dist, page.slug, "index.html");
   const html = readFileSync(file, "utf8");

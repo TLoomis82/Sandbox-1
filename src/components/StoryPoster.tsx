@@ -2,7 +2,7 @@
 export function StoryPoster({ className = "" }: { className?: string }) {
   return (
     <div className={`poster ${className}`}>
-      <img className="poster__art" src="/side/story-maker-poster.jpg" alt="The Story Maker, written by Tyler Grant Loomis" />
+      <img className="poster__art" src="/side/story-maker-poster.webp" alt="The Story Maker, written by Tyler Grant Loomis" />
     </div>
   );
 }

@@ -39,7 +39,7 @@ export function VitaBanner({ onOpen }: Props) {
       <div className="sp-banner__inner">
         <button className="sp-poster sp-poster--wide" onClick={onOpen} aria-label="Open Fruit Bowl Picture Day" data-track="Fruit Bowl: poster">
           <img
-            src="/side/books/vitamemes-poster.jpg"
+            src="/side/books/vitamemes-poster.webp"
             alt="VitaMemes: Fruit Bowl Picture Day, written by Tyler Grant Loomis and Kiera Loomis. An apple, a carrot, cherries, a beet and broccoli, each with a little drawn-on face"
             width={1440}
             height={1008}

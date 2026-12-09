@@ -23,10 +23,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@500;700&family=Oswald:wght@300;400&family=Open+Sans:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@700&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="/profile.jpg" />
+    <link rel="preload" as="image" href="/profile.webp" />
     <!-- Google Analytics 4. Page views are sent from the app (src/lib/analytics.ts) so each tab counts as its own page. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5RLGDXL1EE"></script>
     <script>
@@ -38,13 +38,13 @@
       gtag("config", "G-5RLGDXL1EE", { send_page_view: false });
     </script>
     <!-- Each address has its own HTML file with the page's content in it for search engines
-         (share-pages.ts, scripts/prerender.mjs). It stays out of sight until the app starts. -->
+         (share-pages.ts, scripts/prerender.mjs). It is not displayed once scripts run; the app draws the page. -->
     <script>
       document.documentElement.classList.add("js");
     </script>
     <style>
       html.js #root[data-prerendered] {
-        visibility: hidden;
+        display: none;
       }
     </style>
     <link rel="canonical" href="https://tylerloomis.com/" />
