@@ -4,7 +4,6 @@ import { StoryPoster } from "./StoryPoster";
 import { ComaBanner } from "./ComaBanner";
 import { UnwrittenBanner } from "./UnwrittenBanner";
 import { tilt, useBannerParallax } from "../lib/useBannerParallax";
-import { NavLink } from "./NavLink";
 
 type Props = { email: string; onOpenStory: () => void; onOpenComa: () => void; onOpenPath: () => void; onBack: () => void; onOpenBooks: () => void };
 
@@ -21,16 +20,16 @@ export function ScreenplaysPage({ email, onOpenStory, onOpenComa, onOpenPath, on
   return (
     <main className="side" ref={scroller}>
       <header className="side__head">
-        <NavLink to="side" onGo={onBack} className="side__back" data-track="Screenplays: back to Side projects">
+        <button className="side__back" onClick={onBack} data-track="Screenplays: back to Side projects">
           <ArrowIcon /> Side projects
-        </NavLink>
+        </button>
         <p className="eyebrow">Screenplays</p>
         <h1>Stories for the screen.</h1>
         <p className="muted">Original scripts from Tyler Grant Loomis. Watch a teaser, then ask for the script.</p>
       </header>
 
       <section className="sp-banner sp-banner--story" {...tilt}>
-        <div className="sp-banner__bg" style={{ backgroundImage: "url(/side/story-maker-poster.webp)" }} aria-hidden />
+        <div className="sp-banner__bg" style={{ backgroundImage: "url(/side/story-maker-poster.jpg)" }} aria-hidden />
         <div className="sp-banner__rays" aria-hidden />
         <div className="sp-banner__motes" aria-hidden>
           {Array.from({ length: 18 }, (_, i) => (
@@ -108,9 +107,9 @@ export function ScreenplaysPage({ email, onOpenStory, onOpenComa, onOpenPath, on
       </section>
 
       <footer className="side__foot">
-        <NavLink to="books" onGo={onOpenBooks} className="side__cross" data-track="Screenplays: to Children's Books">
+        <button className="side__cross" onClick={onOpenBooks} data-track="Screenplays: to Children's Books">
           Reading to little ones? See the children&rsquo;s books <ArrowIcon />
-        </NavLink>
+        </button>
       </footer>
     </main>
   );

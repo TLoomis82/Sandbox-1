@@ -1,81 +1,16 @@
 /**
- * Every address on the site: tylerloomis.com/resume, /books, /remya and so on.
- * Search engines and message apps read a page's own HTML, so the build writes
- * one HTML file per address with its own title, description, preview image and
- * the page's real content already in it (see vite.config.ts and
- * scripts/prerender.mjs). The app opens the matching view from the address
- * (src/lib/routes.ts).
- * Preview images are 1200x630 JPEGs in public/share/, named after the address,
- * unless `image` points somewhere else.
+ * Addresses that exist only so a shared link shows the right preview:
+ * tylerloomis.com/books, /remya and so on. Message apps read the preview from
+ * the page's own HTML and ignore anything after a #, so each address gets a
+ * copy of index.html with its own title, description and image. The copy is
+ * the real site: a small script in index.html opens the matching view.
+ * Images are 1200x630 JPEGs in public/share/, named after the address.
  */
-export type SharePage = {
-  slug: string;
-  /** What the app opens: a tab, a teaser or a book. Old #links used the same names. */
-  view: string;
-  title: string;
-  description: string;
-  alt: string;
-  /** Preview image path when it is not /share/<slug>.jpg. */
-  image?: string;
-  /** Children's books get Book structured data. */
-  book?: boolean;
-  /** Left out of sitemap.xml when false. */
-  listed?: boolean;
-};
-
-export const SITE = "https://tylerloomis.com";
-const HOME_IMAGE = "/og-image.jpg";
-const HOME_ALT = "Tyler Grant Loomis, Senior Data Product Manager, beside an interactive career globe";
-
-/** The home page (the career map). Its tags live in index.html; the build checks they match. */
-export const HOME_PAGE: SharePage = {
-  slug: "",
-  view: "map",
-  title: "Tyler Grant Loomis | Senior Data Product Manager",
-  description:
-    "I turn fragmented enterprise data into decisions people can act on, and I design the experience that gets them there.",
-  alt: HOME_ALT,
-  image: HOME_IMAGE,
-};
+export type SharePage = { slug: string; view: string; title: string; description: string; alt: string };
 
 const BY = "Written by Tyler Grant Loomis & Kiera Loomis.";
 
 export const SHARE_PAGES: SharePage[] = [
-  {
-    slug: "resume",
-    view: "resume",
-    title: "Resume | Tyler Grant Loomis, Senior Data Product Manager",
-    description:
-      "20 years across engineering, UX and data, from the Apple Online Store in Cupertino to enterprise data platforms. Read the full resume or download the PDF.",
-    alt: HOME_ALT,
-    image: HOME_IMAGE,
-  },
-  {
-    slug: "about",
-    view: "about",
-    title: "About Tyler Grant Loomis | Creator, storyteller and product leader",
-    description:
-      "A curious mind. A creative heart. A greater purpose. The person behind the products, the screenplays and the picture books.",
-    alt: HOME_ALT,
-    image: HOME_IMAGE,
-  },
-  {
-    slug: "services",
-    view: "services",
-    title: "Work with Tyler Grant Loomis | Data products, prototypes and websites",
-    description: "Coded prototypes, data products and polished websites, from idea to proof in days.",
-    alt: HOME_ALT,
-    image: HOME_IMAGE,
-    listed: false,
-  },
-  {
-    slug: "side-projects",
-    view: "side",
-    title: "Side Projects | Screenplays and children's books by Tyler Grant Loomis",
-    description: "Stories, outside the day job: original screenplays and children's picture books.",
-    alt: "The Story Maker poster: a boy facing a giant wolf made of trees",
-    image: "/share/screenplays.jpg",
-  },
   {
     slug: "books",
     view: "books",
@@ -96,7 +31,6 @@ export const SHARE_PAGES: SharePage[] = [
     title: "Remya and The Curious Case of Peculiar Hair",
     description: `A little girl whose hair has a mind of its own. A picture book for ages 1 to 8. ${BY}`,
     alt: "Cover of Remya and The Curious Case of Peculiar Hair: a smiling girl with a great swirl of golden curls",
-    book: true,
   },
   {
     slug: "sir-talks-a-lot",
@@ -104,7 +38,6 @@ export const SHARE_PAGES: SharePage[] = [
     title: "Sir Talks a Lot: A Knight, His Dragon, and His Horse",
     description: `A very small knight with a very big gift for talking. A rhyming picture book for ages 1 to 8. ${BY}`,
     alt: "Cover of Sir Talks a Lot: a small knight on a village path with a purple dragon and a cream-colored horse",
-    book: true,
   },
   {
     slug: "fruit-bowl-picture-day",
@@ -112,7 +45,6 @@ export const SHARE_PAGES: SharePage[] = [
     title: "VitaMemes: Fruit Bowl Picture Day",
     description: `It is picture day, and everybody wants in the bowl. A picture book for ages 1 to 8. ${BY}`,
     alt: "Cover of VitaMemes: Fruit Bowl Picture Day, with an apple, a carrot, cherries, a beet and broccoli",
-    book: true,
   },
   {
     slug: "gobbledygook",
@@ -120,16 +52,6 @@ export const SHARE_PAGES: SharePage[] = [
     title: "The Gobbledygook Book",
     description: `Silly words and even sillier voices. A read-aloud picture book for ages 1 to 8. ${BY}`,
     alt: "Cover of The Gobbledygook Book: a book of silly words and even sillier voices",
-    book: true,
-  },
-  {
-    slug: "story-maker",
-    view: "story",
-    title: "The Story Maker | A screenplay by Tyler Grant Loomis",
-    description:
-      "An imaginative young boy, reeling from the loss of his father, finds solace in a giant wolf that stalks the woods beside his home. Watch the concept teaser.",
-    alt: "The Story Maker poster: a boy facing a giant wolf made of trees",
-    image: "/share/screenplays.jpg",
   },
   {
     slug: "man-in-coma",
@@ -146,7 +68,3 @@ export const SHARE_PAGES: SharePage[] = [
     alt: "Toby and Kate lean toward a glass of water on a table, the water tilted up toward her side. The UnWritten Path.",
   },
 ];
-
-export const ALL_PAGES: SharePage[] = [HOME_PAGE, ...SHARE_PAGES];
-export const pageUrl = (p: SharePage) => (p.slug ? `${SITE}/${p.slug}` : `${SITE}/`);
-export const pageImage = (p: SharePage) => SITE + (p.image ?? `/share/${p.slug}.jpg`);

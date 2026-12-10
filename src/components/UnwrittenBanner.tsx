@@ -65,7 +65,7 @@ export function UnwrittenBanner({ onOpen }: Props) {
       <div className="sp-banner__inner">
         <button className="sp-poster" onClick={onOpen} aria-label="Watch The UnWritten Path concept teaser" data-track="UnWritten Path: poster">
           <img
-            src="/side/unwritten-path-poster.webp"
+            src="/side/unwritten-path-poster.jpg"
             alt="The UnWritten Path poster: a man and a woman lean toward a glass of water on a table, the water tilted up toward her side. Love Finds A Way. Written by Tyler Grant Loomis and Jaclyn Whitt."
             width={800}
             height={1200}

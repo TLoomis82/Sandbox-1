@@ -32,7 +32,7 @@ export function GobbleBanner({ onOpen }: Props) {
       <div className="sp-banner__inner">
         <button className="sp-poster sp-poster--square" onClick={onOpen} aria-label="Open The Gobbledygook Book" data-track="Gobbledygook: poster">
           <img
-            src="/side/books/gobbledygook-poster.webp"
+            src="/side/books/gobbledygook-poster.jpg"
             alt="The Gobbledygook Book: a book of silly words and even sillier voices, written by Tyler Grant Loomis and Kiera Loomis"
             width={1198}
             height={1198}

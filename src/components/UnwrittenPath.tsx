@@ -409,7 +409,7 @@ export function UnwrittenPath({ email, onClose }: Props) {
         ))}
 
         <section className="up-shot up-end" onClick={(e) => e.stopPropagation()}>
-          <img src="/side/unwritten-path-poster.webp" alt="Toby and Kate at a table, the water in the glass between them rising toward her." width={800} height={1200} />
+          <img src="/side/unwritten-path-poster.jpg" alt="Toby and Kate at a table, the water in the glass between them rising toward her." width={800} height={1200} />
           <div className="up-end__copy">
             <p className="up-end__over">A romantic sci-fi drama</p>
             <p className="up-end__tag">Love finds a way.</p>

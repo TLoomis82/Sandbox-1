@@ -3,7 +3,6 @@ import { jobs as rawJobs, profile } from "./data/experience";
 import type { Job, PortfolioItem } from "./data/types";
 import { jobStart } from "./lib/dates";
 import { track, trackView } from "./lib/analytics";
-import { pathFor, routeView, titleFor } from "./lib/routes";
 import { tourStopMs } from "./lib/readingTime";
 import { applyFilters, yearBounds, type Filters } from "./lib/filters";
 import { isLocated, placeKey } from "./lib/places";
@@ -14,7 +13,6 @@ import { Timeline } from "./components/Timeline";
 import { ExperiencePanel } from "./components/ExperiencePanel";
 import { Lightbox } from "./components/Lightbox";
 import { ResumeView } from "./components/ResumeView";
-import { AboutView } from "./components/AboutView";
 import { Welcome, shouldShowWelcome } from "./components/Welcome";
 import { ServicesView } from "./components/ServicesView";
 import { SideProjectsView } from "./components/SideProjectsView";
@@ -29,19 +27,18 @@ import { BOOK_IDS, isBookId, type BookId } from "./data/books";
 import { SirBook } from "./components/SirBook";
 import { RemyaBook } from "./components/RemyaBook";
 
-/** The tab behind each address (see lib/routes.ts), so recruiters and clients can be sent straight there. */
-const ROUTE_VIEWS: Record<string, View> = {
-  resume: "resume",
-  about: "about",
-  services: "services",
-  side: "side",
-  screenplays: "screenplays",
-  books: "books",
-  story: "screenplays",
-  "man-in-coma": "screenplays",
-  "unwritten-path": "screenplays",
+/** Views reachable by URL hash, so recruiters and clients can be sent straight there. */
+const HASH_VIEWS: Record<string, View> = {
+  "#resume": "resume",
+  "#services": "services",
+  "#side": "side",
+  "#screenplays": "screenplays",
+  "#books": "books",
+  "#story": "screenplays",
+  "#man-in-coma": "screenplays",
+  "#unwritten-path": "screenplays",
   // Every children's book opens over the Children's Books page.
-  ...Object.fromEntries(BOOK_IDS.map((id) => [id, "books" as View])),
+  ...Object.fromEntries(BOOK_IDS.map((id) => [`#${id}`, "books" as View])),
 };
 
 const bounds = yearBounds(rawJobs);
@@ -66,13 +63,10 @@ const MapView = lazy(() => import("./components/MapView").then((m) => ({ default
 export default function App() {
   const dark = useDarkMode();
   const jobs = useGeocodedJobs(rawJobs);
-  // What the address asked for when the page loaded: a tab, a teaser or a book.
-  const [start] = useState(routeView);
-  const [view, setView] = useState<View>(() => ROUTE_VIEWS[start] ?? "map");
-  const [intro, setIntro] = useState(() => !ROUTE_VIEWS[start]);
+  const [view, setView] = useState<View>(() => HASH_VIEWS[location.hash] ?? "map");
+  const [intro, setIntro] = useState(() => !HASH_VIEWS[location.hash]);
   // The map starts the first time its view is shown, then stays for the rest of the visit.
-  // (Never while the build writes the pages' HTML: there is no browser to draw it.)
-  const [mapWanted, setMapWanted] = useState(!import.meta.env.SSR && view === "map");
+  const [mapWanted, setMapWanted] = useState(view === "map");
   useEffect(() => {
     if (view === "map") setMapWanted(true);
   }, [view]);
@@ -89,18 +83,18 @@ export default function App() {
   const [globeView, setGlobeView] = useState(false);
   const exitWelcome = useCallback(() => setWelcome(false), []);
   const endWelcome = useCallback(() => setWelcomeMounted(false), []);
-  // The Story Maker plays full screen over the Screenplays page; /story-maker links straight to it.
-  const [story, setStory] = useState(start === "story");
+  // The Story Maker plays full screen over the Side Projects page; #story links straight to it.
+  const [story, setStory] = useState(() => location.hash === "#story");
   const openStory = useCallback(() => setStory(true), []);
-  // The UnWritten Path is a teaser to press play on, at /unwritten-path.
-  const [path, setPath] = useState(start === "unwritten-path");
+  // The UnWritten Path is a teaser to press play on, at #unwritten-path.
+  const [path, setPath] = useState(() => location.hash === "#unwritten-path");
   const openPath = useCallback(() => setPath(true), []);
   const closePath = useCallback(() => {
     setPath(false);
     setView("screenplays");
   }, []);
-  // Man in Coma plays the same way, at /man-in-coma.
-  const [coma, setComa] = useState(start === "man-in-coma");
+  // Man in Coma plays the same way, at #man-in-coma.
+  const [coma, setComa] = useState(() => location.hash === "#man-in-coma");
   const openComa = useCallback(() => setComa(true), []);
   const closeComa = useCallback(() => {
     setComa(false);
@@ -111,8 +105,11 @@ export default function App() {
     setView("screenplays");
     setIntro(false);
   }, []);
-  // The children's books open the same way; /gobbledygook, /remya and the rest link straight to them.
-  const [book, setBook] = useState<BookId | null>(isBookId(start) ? start : null);
+  // The children's books open the same way; #gobbledygook, #vitamemes and the rest link straight to them.
+  const [book, setBook] = useState<BookId | null>(() => {
+    const id = location.hash.slice(1);
+    return isBookId(id) ? id : null;
+  });
   const closeBook = useCallback(() => {
     setBook(null);
     setView("books");
@@ -135,12 +132,10 @@ export default function App() {
     if (selectedId && !visibleIds.has(selectedId)) setSelectedId(null);
   }, [visibleIds, selectedId]);
 
-  // Every tab, story and book keeps its own address and title, so the address bar can be
-  // copied and shared and search engines see each one as its own page.
+  // An open story or book keeps its own hash, so the address bar can be copied and shared.
   useEffect(() => {
-    const shown = story ? "story" : coma ? "man-in-coma" : path ? "unwritten-path" : book ?? view;
-    history.replaceState(null, "", pathFor(shown));
-    document.title = titleFor(shown);
+    const hash = story ? "story" : coma ? "man-in-coma" : path ? "unwritten-path" : book ?? (view === "map" ? "" : view);
+    history.replaceState(null, "", hash ? `#${hash}` : location.pathname);
   }, [view, story, coma, path, book]);
 
   useEffect(() => {
@@ -264,19 +259,15 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* In the HTML the build writes for each address, the opening screen belongs to the home page only. */}
-      {(intro || !import.meta.env.SSR) && (
-        <Intro
-          profile={profile}
-          visible={intro}
-          onTour={startTour}
-          onExplore={() => setIntro(false)}
-          onResume={() => changeView("resume")}
-          onServices={() => changeView("services")}
-          onAbout={() => changeView("about")}
-          onGlobeView={setGlobeView}
-        />
-      )}
+      <Intro
+        profile={profile}
+        visible={intro}
+        onTour={startTour}
+        onExplore={() => setIntro(false)}
+        onResume={() => changeView("resume")}
+        onServices={() => changeView("services")}
+        onGlobeView={setGlobeView}
+      />
 
       {/* The Children's Books page is a shop for parents, with its own header. */}
       {view !== "books" && <TopBar profile={profile} view={view} onViewChange={changeView} onHome={goHome} />}
@@ -339,8 +330,6 @@ export default function App() {
           }}
         />
       )}
-
-      {view === "about" && <AboutView profile={profile} onGo={changeView} />}
 
       {view === "services" && (
         <ServicesView

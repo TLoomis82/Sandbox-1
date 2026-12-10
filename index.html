@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="description" content="I turn fragmented enterprise data into decisions people can act on, and I design the experience that gets them there." />
+    <meta name="description" content="Tyler Loomis: interactive resume and design portfolio." />
     <!-- Link previews (iMessage, Slack, LinkedIn, X). Image URLs must be absolute. -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://tylerloomis.com/" />
@@ -20,17 +20,13 @@
     <meta name="twitter:image" content="https://tylerloomis.com/og-image.jpg" />
     <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
-    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cinzel:wght@500;700&family=Oswald:wght@300;400&family=Open+Sans:wght@700&display=swap"
       rel="stylesheet"
     />
-    <link rel="preload" as="image" href="/profile.webp" />
+    <link rel="preload" as="image" href="/profile.jpg" />
     <!-- Google Analytics 4. Page views are sent from the app (src/lib/analytics.ts) so each tab counts as its own page. -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5RLGDXL1EE"></script>
     <script>
@@ -41,18 +37,24 @@
       gtag("js", new Date());
       gtag("config", "G-5RLGDXL1EE", { send_page_view: false });
     </script>
-    <!-- Each address has its own HTML file with the page's content in it for search engines
-         (share-pages.ts, scripts/prerender.mjs). It is not displayed once scripts run; the app draws the page. -->
+    <!-- Share addresses (see share-pages.ts): /books, /remya and so on open their view without reloading the page. -->
     <script>
-      document.documentElement.classList.add("js");
+      (function () {
+        var views = {
+          books: "books",
+          screenplays: "screenplays",
+          remya: "remya",
+          "sir-talks-a-lot": "sir-talks-a-lot",
+          "fruit-bowl-picture-day": "vitamemes",
+          gobbledygook: "gobbledygook",
+          "man-in-coma": "man-in-coma",
+          "unwritten-path": "unwritten-path",
+        };
+        var view = views[location.pathname.replace(/^\/+|\/+$/g, "")];
+        if (view) history.replaceState(null, "", "/#" + view);
+      })();
     </script>
-    <style>
-      html.js #root[data-prerendered] {
-        display: none;
-      }
-    </style>
-    <link rel="canonical" href="https://tylerloomis.com/" />
-    <title>Tyler Grant Loomis | Senior Data Product Manager</title>
+    <title>Tyler Loomis</title>
   </head>
   <body>
     <div id="root"></div>

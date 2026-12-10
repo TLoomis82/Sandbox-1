@@ -1,7 +1,7 @@
 /**
  * Google Analytics 4. The tag in index.html loads gtag with automatic page
- * views off, because tabs change without a page load. Each tab is reported as
- * its own path instead.
+ * views off, because the tabs are URL hashes (#resume, #side), which GA4 would
+ * otherwise fold into one page. Each tab is reported as its own path instead.
  *
  * Events (each parameter needs a matching custom dimension in GA4 to show in reports):
  *   select_company  company_name, source       a company picked on the map, timeline, or resume
@@ -11,11 +11,9 @@
  */
 type Gtag = (...args: unknown[]) => void;
 
-// Paths match the real addresses in share-pages.ts.
 const PATHS: Record<string, { path: string; title: string }> = {
   map: { path: "/", title: "Career map" },
   resume: { path: "/resume", title: "Resume" },
-  about: { path: "/about", title: "About" },
   services: { path: "/services", title: "Services" },
   side: { path: "/side-projects", title: "Side projects" },
   screenplays: { path: "/screenplays", title: "Screenplays" },
@@ -23,9 +21,9 @@ const PATHS: Record<string, { path: string; title: string }> = {
   story: { path: "/story-maker", title: "The Story Maker" },
   "man-in-coma": { path: "/man-in-coma", title: "Man in Coma" },
   "unwritten-path": { path: "/unwritten-path", title: "The UnWritten Path" },
-  gobbledygook: { path: "/gobbledygook", title: "The Gobbledygook Book" },
+  gobbledygook: { path: "/gobbledygook-book", title: "The Gobbledygook Book" },
   vitamemes: { path: "/fruit-bowl-picture-day", title: "Fruit Bowl Picture Day" },
-  remya: { path: "/remya", title: "Remya and The Curious Case of Peculiar Hair" },
+  remya: { path: "/remya-peculiar-hair", title: "Remya and The Curious Case of Peculiar Hair" },
   "sir-talks-a-lot": { path: "/sir-talks-a-lot", title: "Sir Talks a Lot" },
 };
 
@@ -49,14 +47,11 @@ export function trackView(view: string) {
 }
 
 // One listener for every tracked button: tag an element with data-track="Name" and it reports itself.
-// (No document while the build writes the pages' HTML.)
-if (typeof document !== "undefined") {
-  document.addEventListener(
-    "click",
-    (e) => {
-      const el = (e.target as Element | null)?.closest<HTMLElement>("[data-track]");
-      if (el) track("button_click", { button_name: el.dataset.track!, tab: currentPage });
-    },
-    { capture: true },
-  );
-}
+document.addEventListener(
+  "click",
+  (e) => {
+    const el = (e.target as Element | null)?.closest<HTMLElement>("[data-track]");
+    if (el) track("button_click", { button_name: el.dataset.track!, tab: currentPage });
+  },
+  { capture: true },
+);

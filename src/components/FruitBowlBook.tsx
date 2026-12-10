@@ -168,7 +168,7 @@ export function FruitBowlBook({ email, onClose }: Props) {
             <div className="vm-row rise" style={d(2)}>
               {["apple", "carrot", "cherries", "beet", "broccoli"].map((id, i) => (
                 <button key={id} className="vm-poke" style={{ "--i": i } as React.CSSProperties} onClick={() => setCoverTalk(id)} aria-label={`Poke ${cap(id)}`} data-track={`Fruit Bowl: cover ${id}`}>
-                  {coverTalk === id && <Bubble text={{ apple: "Everybody in the bowl!", carrot: "Carrot here!", cherries: "My good side!", beet: "Bum ba-da BUM!", broccoli: "I love my new do." }[id] ?? ""} color={VITA_CAST[id]?.color} />}
+                  {coverTalk === id && <Bubble text={{ apple: "Everybody in the picture!", carrot: "Carrot here!", cherries: "My good side!", beet: "Bum ba-da BUM!", broccoli: "I love my new do." }[id] ?? ""} color={VITA_CAST[id]?.color} />}
                   <img src={vitaArt(id)} alt={cap(id)} draggable={false} key={coverTalk === id ? "on" : "off"} data-hop={coverTalk === id || undefined} />
                 </button>
               ))}
@@ -190,7 +190,7 @@ export function FruitBowlBook({ email, onClose }: Props) {
       <section className="bk-page vm-scene" data-page style={{ "--c": VITA_CAST.apple.color } as React.CSSProperties}>
         <div className="vm-scene__body">
           <div className="vm-layer vm-layer--art vm-solo">
-            {calls > 0 && <Bubble text="Everybody in the bowl!" color={VITA_CAST.apple.color} key={calls} />}
+            {calls > 0 && <Bubble text="Everybody in the picture!" color={VITA_CAST.apple.color} key={calls} />}
             <img className="rise" src={vitaArt("apple")} alt="Apple, a green apple with a little drawn-on smile, waving" data-move="wave" loading="lazy" draggable={false} />
           </div>
           <div className="vm-layer vm-layer--text">
@@ -199,7 +199,7 @@ export function FruitBowlBook({ email, onClose }: Props) {
               Hi. I’m Apple. Remember me?
             </p>
             <p className="vm-say vm-say--punch rise" style={d(2)}>
-              It’s picture day! Everybody in the bowl!
+              It’s picture day! Everybody in the picture!
             </p>
             <div className="vm-do rise" style={d(3)}>
               <button className="vm-btn" onClick={() => setCalls((c) => c + 1)} data-track="Fruit Bowl: Call everybody">
@@ -334,7 +334,7 @@ export function FruitBowlBook({ email, onClose }: Props) {
       {/* Picture time. */}
       <section className="bk-page vm-snap" data-page data-snapped={snaps > 0 || undefined}>
         <div className="vm-snap__inner">
-          <p className="vm-label rise">Nineteen friends. One bowl.</p>
+          <p className="vm-label rise">Twenty-one friends. One bowl.</p>
           <h2 className="rise" style={d(1)}>
             Everybody say…
           </h2>

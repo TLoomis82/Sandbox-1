@@ -3,7 +3,7 @@
 /* ── Shared bits ────────────────────────────────────────────────────────── */
 .side__back,
 .side__cross,
-.shop__foot a {
+.shop__foot button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -639,7 +639,7 @@
   padding: 8px 20px 80px;
   text-align: center;
 }
-.shop__foot a {
+.shop__foot button {
   color: var(--shop-red);
   text-align: left;
 }
