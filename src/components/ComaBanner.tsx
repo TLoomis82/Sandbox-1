@@ -48,7 +48,7 @@ export function ComaBanner({ onOpen }: Props) {
       onPointerLeave={tilt.onPointerLeave}
       onPointerDown={(e) => bubble(...at(e), 9)}
     >
-      <div className="sp-banner__bg" style={{ backgroundImage: "url(/side/man-in-coma-poster.jpg)" }} aria-hidden />
+      <div className="sp-banner__bg" style={{ backgroundImage: "url(/side/man-in-coma-poster.webp)" }} aria-hidden />
       <div className="sp-coma__rays" aria-hidden />
       <div className="sp-coma__depth" aria-hidden />
       <div className="sp-coma__air" aria-hidden>
@@ -69,7 +69,7 @@ export function ComaBanner({ onOpen }: Props) {
       <div className="sp-banner__inner">
         <button className="sp-poster sp-coma__poster" onClick={onOpen} aria-label="Open Man in Coma" data-track="Man in Coma: poster">
           <img
-            src="/side/man-in-coma-poster.jpg"
+            src="/side/man-in-coma-poster.webp"
             alt="Man in Coma poster: a man in a dark suit floats underwater beneath a hospital ceiling, a wheelchair sinking below. Seven days asleep. Seventy-seven years gone. Written by Tyler Grant Loomis."
             width={800}
             height={1200}

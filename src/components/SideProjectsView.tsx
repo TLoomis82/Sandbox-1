@@ -1,5 +1,6 @@
 import { ArrowIcon } from "./icons";
 import { BOOK_SHELF } from "../data/books";
+import { NavLink } from "./NavLink";
 
 type Props = { onOpenScreenplays: () => void; onOpenBooks: () => void };
 
@@ -14,12 +15,12 @@ export function SideProjectsView({ onOpenScreenplays, onOpenBooks }: Props) {
       </header>
 
       <div className="doors">
-        <button className="door door--screen" onClick={onOpenScreenplays} data-track="Side projects: Screenplays door">
-          <span className="door__bg" style={{ backgroundImage: "url(/side/story-maker-poster.jpg)" }} aria-hidden />
+        <NavLink to="screenplays" onGo={onOpenScreenplays} className="door door--screen" data-track="Side projects: Screenplays door">
+          <span className="door__bg" style={{ backgroundImage: "url(/side/story-maker-poster.webp)" }} aria-hidden />
           <span className="door__art door__art--poster" aria-hidden>
-            <img src="/side/unwritten-path-poster.jpg" alt="" width={800} height={1200} style={{ "--i": 0 } as React.CSSProperties} />
-            <img src="/side/story-maker-poster.jpg" alt="" width={878} height={1536} style={{ "--i": 1 } as React.CSSProperties} />
-            <img src="/side/man-in-coma-poster.jpg" alt="" width={800} height={1200} style={{ "--i": 2 } as React.CSSProperties} />
+            <img src="/side/unwritten-path-poster.webp" alt="" width={800} height={1200} style={{ "--i": 0 } as React.CSSProperties} />
+            <img src="/side/story-maker-poster.webp" alt="" width={878} height={1536} style={{ "--i": 1 } as React.CSSProperties} />
+            <img src="/side/man-in-coma-poster.webp" alt="" width={800} height={1200} style={{ "--i": 2 } as React.CSSProperties} />
           </span>
           <span className="door__text">
             <span className="door__kicker">For the screen</span>
@@ -29,9 +30,9 @@ export function SideProjectsView({ onOpenScreenplays, onOpenBooks }: Props) {
               Step inside <ArrowIcon />
             </span>
           </span>
-        </button>
+        </NavLink>
 
-        <button className="door door--books" onClick={onOpenBooks} data-track="Side projects: Children's Books door">
+        <NavLink to="books" onGo={onOpenBooks} className="door door--books" data-track="Side projects: Children's Books door">
           <span className="door__art door__art--fan" aria-hidden>
             {BOOK_SHELF.map((b, i) => (
               <img key={b.id} src={b.poster} alt="" width={b.width} height={b.height} style={{ "--i": i } as React.CSSProperties} />
@@ -45,7 +46,7 @@ export function SideProjectsView({ onOpenScreenplays, onOpenBooks }: Props) {
               Open the shelf <ArrowIcon />
             </span>
           </span>
-        </button>
+        </NavLink>
       </div>
     </main>
   );
