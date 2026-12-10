@@ -3977,3 +3977,13 @@ code {
     white-space: nowrap;
   }
 }
+
+/* Tab names stay on one line; the smallest phones get tighter tabs so all four fit. */
+.segmented a {
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .segmented a {
+    padding-inline: 8px;
+  }
+}

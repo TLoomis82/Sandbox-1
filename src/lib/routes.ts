@@ -8,6 +8,9 @@ import { ALL_PAGES } from "../../share-pages";
  */
 const bySlug = new Map(ALL_PAGES.map((p) => [p.slug, p]));
 const byView = new Map(ALL_PAGES.map((p) => [p.view, p]));
+// The tab has two addresses, one per setting of OPEN_FOR_WORK (share-pages.ts).
+// A link to the one not in use still opens the tab, at its current address.
+for (const alias of ["services", "what-i-do"]) if (!bySlug.has(alias)) bySlug.set(alias, byView.get("services")!);
 
 /** The view named by the current address: "map", "resume", "story", a book id... */
 export function routeView(): string {

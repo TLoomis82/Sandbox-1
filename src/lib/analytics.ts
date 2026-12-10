@@ -1,3 +1,4 @@
+import { OPEN_FOR_WORK } from "../../share-pages";
 /**
  * Google Analytics 4. The tag in index.html loads gtag with automatic page
  * views off, because tabs change without a page load. Each tab is reported as
@@ -16,7 +17,7 @@ const PATHS: Record<string, { path: string; title: string }> = {
   map: { path: "/", title: "Career map" },
   resume: { path: "/resume", title: "Resume" },
   about: { path: "/about", title: "About" },
-  services: { path: "/services", title: "Services" },
+  services: OPEN_FOR_WORK ? { path: "/services", title: "Services" } : { path: "/what-i-do", title: "What I do" },
   side: { path: "/side-projects", title: "Side projects" },
   screenplays: { path: "/screenplays", title: "Screenplays" },
   books: { path: "/books", title: "Children's books" },

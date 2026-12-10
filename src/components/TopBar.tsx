@@ -1,4 +1,5 @@
 import type { Profile } from "../data/types";
+import { OPEN_FOR_WORK } from "../../share-pages";
 import { NavLink } from "./NavLink";
 
 /** "screenplays" and "books" are the two pages inside Side Projects. */
@@ -7,14 +8,15 @@ export type View = "map" | "resume" | "services" | "side" | "screenplays" | "boo
 const TABS: { view: View; label: string }[] = [
   { view: "map", label: "Map" },
   { view: "resume", label: "Resume" },
-  { view: "services", label: "Services" },
+  { view: "services", label: OPEN_FOR_WORK ? "Services" : "What I Do" },
   { view: "side", label: "Side Projects" },
 ];
 
 /** "Side Projects" drops its second word on narrow phones. */
 function TabLabel({ label }: { label: string }) {
   const [first, ...rest] = label.split(" ");
-  if (!rest.length) return <>{label}</>;
+  // "What I Do" stays whole: "What" on its own says nothing.
+  if (!rest.length || label === "What I Do") return <>{label}</>;
   return (
     <>
       {first}

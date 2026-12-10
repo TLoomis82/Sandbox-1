@@ -1,3 +1,4 @@
+import { OPEN_FOR_WORK } from "../../share-pages";
 import { useEffect, useRef, useState } from "react";
 import type { Profile } from "../data/types";
 import { PlayIcon } from "./icons";
@@ -68,7 +69,7 @@ export function Intro({ profile, visible, onTour, onExplore, onResume, onService
             Resume
           </NavLink>
           <NavLink to="services" onGo={onServices} className="btn btn--link" tabIndex={tab} data-track="Home: Services">
-            Services
+            {OPEN_FOR_WORK ? "Services" : "What I Do"}
           </NavLink>
         </div>
         <dl className="intro__stats">

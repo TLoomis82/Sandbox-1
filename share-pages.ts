@@ -23,6 +23,15 @@ export type SharePage = {
   listed?: boolean;
 };
 
+/**
+ * THE SWITCH. false: the Services tab reads as "What I Do", a showcase of skills
+ * with no offer of contract work (no packages, no "Start a project", no inquiry
+ * emails), at /what-i-do. true: the full "Work with me" page comes back exactly
+ * as it was, at /services. Nothing is deleted either way. Change this one word,
+ * build and push.
+ */
+export const OPEN_FOR_WORK = false;
+
 export const SITE = "https://tylerloomis.com";
 const HOME_IMAGE = "/og-image.jpg";
 const HOME_ALT = "Tyler Grant Loomis, Senior Data Product Manager, beside an interactive career globe";
@@ -60,10 +69,14 @@ export const SHARE_PAGES: SharePage[] = [
     image: HOME_IMAGE,
   },
   {
-    slug: "services",
+    slug: OPEN_FOR_WORK ? "services" : "what-i-do",
     view: "services",
-    title: "Work with Tyler Grant Loomis | Data products, prototypes and websites",
-    description: "Coded prototypes, data products and polished websites, from idea to proof in days.",
+    title: OPEN_FOR_WORK
+      ? "Work with Tyler Grant Loomis | Data products, prototypes and websites"
+      : "What Tyler Grant Loomis does | Data products, prototypes and websites",
+    description: OPEN_FOR_WORK
+      ? "Coded prototypes, data products and polished websites, from idea to proof in days."
+      : "Where design, data and code meet: coded prototypes, data products and polished websites.",
     alt: HOME_ALT,
     image: HOME_IMAGE,
     listed: false,

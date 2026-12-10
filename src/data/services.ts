@@ -4,6 +4,8 @@
 // without client names, figures, or internal product names.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { OPEN_FOR_WORK } from "../../share-pages";
+
 export type Service = {
   id: string;
   /** Short label for the icon tile. */
@@ -14,7 +16,7 @@ export type Service = {
   proof: string;
 };
 
-export const services: Service[] = [
+const hireServices: Service[] = [
   {
     id: "prototypes",
     icon: "prototype",
@@ -91,7 +93,7 @@ export const services: Service[] = [
 
 /** "Where I come in": what a team gets from each discipline alone, and from all three in one person. */
 export type RoleId = "design" | "data" | "code" | "all";
-export const roles: Record<RoleId, { label: string; title: string; detail: string }> = {
+const hireRoles: Record<RoleId, { label: string; title: string; detail: string }> = {
   design: {
     label: "Design",
     title: "Design on its own",
@@ -116,7 +118,7 @@ export const roles: Record<RoleId, { label: string; title: string; detail: strin
 };
 
 /** "Where projects stall": one stop per project stage. */
-export const stalls = [
+const hireStalls = [
   {
     stage: "Idea",
     stall: "Everyone in the room pictures something different, so the idea never gets a yes.",
@@ -194,7 +196,7 @@ export const starters = [
   },
 ];
 
-export const steps = [
+const hireSteps = [
   { title: "Discover", detail: "A working session on your goals, your users, and the data you already have. You leave with a clear opportunity, not a proposal deck." },
   { title: "Prototype", detail: "Within days you click through a working version built on your real data, so feedback is about the product, not a mockup." },
   { title: "Build", detail: "We turn the winning prototype into production: data model, integrations, and an interface people want to use." },
@@ -269,3 +271,63 @@ export const toolkit = [
   "Claude",
   "ChatGPT",
 ];
+
+// ───────────────────────────────────────────────────────────────────────────
+// Showcase wording, used while OPEN_FOR_WORK (share-pages.ts) is false. Same
+// facts, told as "how I work" with no offer to a client. Everything above is
+// untouched and comes back when the switch is true.
+// ───────────────────────────────────────────────────────────────────────────
+const showcase: Record<string, Partial<Service>> = {
+  prototypes: {
+    title: "Prototypes that sell the idea",
+    pitch: "Working software in days, not slide decks. Stakeholders click through real screens with real data, so decisions happen in the first meeting.",
+  },
+  revenue: {
+    title: "Turn existing data into revenue",
+    pitch: "Most companies already own the data for their next product. I find where it can earn: premium insights, benchmarks, churn and upsell signals.",
+    deliverables: ["Data opportunity assessment", "Monetizable product concepts", "Signals tied to the metrics buyers report"],
+  },
+  simplify: {
+    pitch: "Too much data hides the few numbers that matter. I find out which ones users care about, then cut everything else.",
+  },
+  apis: {
+    title: "Connect tools and APIs",
+    pitch: "The CRM, support desk, product analytics, and monitoring all know something different. I connect them and surface only what users need.",
+    deliverables: ["Integrations across a SaaS stack", "Third-party data enrichment", "The few numbers that matter, front and center"],
+  },
+  research: {
+    pitch: "I talk to users, watch the analytics, and redesign around what they actually do. Then I measure whether it worked.",
+  },
+  ai: {
+    pitch: "Leaders ask a question in plain English and get an answer from the company's own data. I also use AI to prototype in days instead of months.",
+  },
+  leadership: {
+    title: "Product leadership",
+    pitch: "Roadmaps, priorities, and the executive story, plus hands-on help shipping it.",
+  },
+};
+
+const showRoles: typeof hireRoles = {
+  ...hireRoles,
+  all: {
+    ...hireRoles.all,
+    detail:
+      "I started as an engineer, led UX and product for years, and now lead a data team. I can interview users, design the screen, wire up the data, and put a working prototype in front of executives. Fewer handoffs means less gets lost.",
+  },
+};
+
+const showFixes: Record<string, string> = {
+  Idea: "I build a working prototype on real data, so the room reacts to the same thing.",
+};
+
+const showSteps: typeof hireSteps = [
+  { title: "Discover", detail: "A working session on the goals, the users, and the data already on hand. The result is a clear opportunity, not a proposal deck." },
+  { title: "Prototype", detail: "Within days there is a working version built on real data to click through, so feedback is about the product, not a mockup." },
+  { title: "Build", detail: "The winning prototype becomes production: data model, integrations, and an interface people want to use." },
+  { title: "Measure", detail: "Usage and outcome tracking from day one, so the return is visible and the next step is clear." },
+];
+
+export const services: Service[] = OPEN_FOR_WORK ? hireServices : hireServices.map((s) => ({ ...s, ...showcase[s.id] }));
+export const roles = OPEN_FOR_WORK ? hireRoles : showRoles;
+export const stalls = OPEN_FOR_WORK ? hireStalls : hireStalls.map((s) => ({ ...s, fix: showFixes[s.stage] ?? s.fix }));
+export const steps = OPEN_FOR_WORK ? hireSteps : showSteps;

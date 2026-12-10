@@ -1,15 +1,29 @@
 import { useEffect, useRef, useState } from "react";
+import { OPEN_FOR_WORK } from "../../share-pages";
 import type { Profile } from "../data/types";
-import { engagements, services, starters, steps, toolkit, type Service } from "../data/services";
+import {
+  engagements,
+  services,
+  starters,
+  steps,
+  toolkit,
+  type Service,
+} from "../data/services";
 import { ArrowIcon } from "./icons";
-import { ClarityCompare, CountUp, RoleVenn, StallTrack } from "./ServicesWidgets";
+import {
+  ClarityCompare,
+  CountUp,
+  RoleVenn,
+  StallTrack,
+} from "./ServicesWidgets";
 
 type Props = {
   profile: Profile;
   onSeeWork: () => void;
 };
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reducedMotion = () =>
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function ServicesView({ profile, onSeeWork }: Props) {
   const scroller = useRef<HTMLElement>(null);
@@ -17,7 +31,8 @@ export function ServicesView({ profile, onSeeWork }: Props) {
   const [starterId, setStarterId] = useState<string | null>(null);
   const starter = starters.find((s) => s.id === starterId) ?? null;
   // The picker's email asks the same questions as the matching engagement.
-  const starterPlan = starter && engagements.find((e) => e.name === starter.engagement);
+  const starterPlan =
+    starter && engagements.find((e) => e.name === starter.engagement);
   const starterMail =
     starter &&
     starterPlan &&
@@ -42,11 +57,17 @@ export function ServicesView({ profile, onSeeWork }: Props) {
           // stays in range however far down the page the band sits.
           const band = el.querySelector<HTMLElement>(".svc-proof");
           if (band) {
-            const off = band.offsetTop + band.offsetHeight / 2 - (el.scrollTop + el.clientHeight / 2);
+            const off =
+              band.offsetTop +
+              band.offsetHeight / 2 -
+              (el.scrollTop + el.clientHeight / 2);
             el.style.setProperty("--proof-off", String(Math.round(off)));
           }
         }
-        el.style.setProperty("--progress", String(el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight)));
+        el.style.setProperty(
+          "--progress",
+          String(el.scrollTop / Math.max(1, el.scrollHeight - el.clientHeight)),
+        );
       });
     };
     el.addEventListener("scroll", onScroll, { passive: true });
@@ -84,22 +105,48 @@ export function ServicesView({ profile, onSeeWork }: Props) {
       <div className="svc-progress" aria-hidden />
       {/* Hero: layers drift at different speeds as you scroll. */}
       <section className="svc-hero">
-        <div className="svc-hero__layer svc-hero__orb svc-hero__orb--a" aria-hidden />
-        <div className="svc-hero__layer svc-hero__orb svc-hero__orb--b" aria-hidden />
-        <div className="svc-hero__layer svc-hero__orb svc-hero__orb--c" aria-hidden />
+        <div
+          className="svc-hero__layer svc-hero__orb svc-hero__orb--a"
+          aria-hidden
+        />
+        <div
+          className="svc-hero__layer svc-hero__orb svc-hero__orb--b"
+          aria-hidden
+        />
+        <div
+          className="svc-hero__layer svc-hero__orb svc-hero__orb--c"
+          aria-hidden
+        />
         <DataNetwork />
         <div className="svc-hero__content">
-          <p className="intro__eyebrow">Work with me</p>
-          <h1>Your data already knows your next product.</h1>
+          <p className="intro__eyebrow">
+            {OPEN_FOR_WORK ? "Work with me" : "What I do"}
+          </p>
+          <h1>
+            {OPEN_FOR_WORK
+              ? "Your data already knows your next product."
+              : "The data already knows the next product."}
+          </h1>
           <p className="svc-hero__lede">
-            I sit where design, data, and code meet. I find out what your users need from your data, then build it
-            so they use it. Contract, project, or fractional.
+            {OPEN_FOR_WORK
+              ? "I sit where design, data, and code meet. I find out what your users need from your data, then build it so they use it. Contract, project, or fractional."
+              : "I sit where design, data, and code meet. I find out what users need from the data, then build it so they use it."}
           </p>
           <div className="intro__actions">
-            <a className="btn btn--primary btn--large" href={contact} data-track="Start a project">
-              Start a project <ArrowIcon />
-            </a>
-            <button className="btn btn--glass btn--large" onClick={onSeeWork} data-track="See the work">
+            {OPEN_FOR_WORK && (
+              <a
+                className="btn btn--primary btn--large"
+                href={contact}
+                data-track="Start a project"
+              >
+                Start a project <ArrowIcon />
+              </a>
+            )}
+            <button
+              className={`btn ${OPEN_FOR_WORK ? "btn--glass" : "btn--primary"} btn--large`}
+              onClick={onSeeWork}
+              data-track="See the work"
+            >
               See the work
             </button>
           </div>
@@ -107,11 +154,22 @@ export function ServicesView({ profile, onSeeWork }: Props) {
         <button
           className="svc-hero__scroll"
           data-track="Scroll to explore"
-          onClick={() => document.getElementById("svc-start")?.scrollIntoView({ behavior: "smooth" })}
+          onClick={() =>
+            document
+              .getElementById("svc-start")
+              ?.scrollIntoView({ behavior: "smooth" })
+          }
         >
           Scroll to explore
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
-            <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M6 9l6 6 6-6"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              fill="none"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </button>
       </section>
@@ -119,8 +177,15 @@ export function ServicesView({ profile, onSeeWork }: Props) {
       <section className="svc-section" id="svc-start">
         <header className="svc-section__head reveal">
           <p className="eyebrow">Where I come in</p>
-          <h2>Most projects hire for one of these. I bring all three.</h2>
-          <p className="muted">Hover or tap each circle to see what goes missing without the other two.</p>
+          <h2>
+            {OPEN_FOR_WORK
+              ? "Most projects hire for one of these. I bring all three."
+              : "Most teams split these across three roles. I bring all three."}
+          </h2>
+          <p className="muted">
+            Hover or tap each circle to see what goes missing without the other
+            two.
+          </p>
         </header>
         <div className="reveal">
           <RoleVenn />
@@ -143,7 +208,8 @@ export function ServicesView({ profile, onSeeWork }: Props) {
           <p className="eyebrow">Less, on purpose</p>
           <h2>The most valuable thing I do is take data away.</h2>
           <p className="muted">
-            Users rarely need more numbers. They need the right three. Drag the handle to see the difference.
+            Users rarely need more numbers. They need the right three. Drag the
+            handle to see the difference.
           </p>
         </header>
         <div className="reveal">
@@ -154,36 +220,58 @@ export function ServicesView({ profile, onSeeWork }: Props) {
       <section className="svc-section">
         <header className="svc-section__head reveal">
           <p className="eyebrow">What I do</p>
-          <h2>Nine ways I can help</h2>
-          <p className="muted">Each one comes from work I've already shipped. Not sure where to start? Pick what you have.</p>
+          <h2>{OPEN_FOR_WORK ? "Nine ways I can help" : "Nine things I do"}</h2>
+          <p className="muted">
+            Each one comes from work I've already shipped.
+            {OPEN_FOR_WORK && " Not sure where to start? Pick what you have."}
+          </p>
         </header>
-        <div className="starter reveal" role="group" aria-label="Find your starting point">
-          {starters.map((s) => (
-            <button
-              key={s.id}
-              className="starter__chip"
-              aria-pressed={starterId === s.id}
-              data-track={`Starting point: ${s.label}`}
-              onClick={() => setStarterId((id) => (id === s.id ? null : s.id))}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
+        {OPEN_FOR_WORK && (
+          <div
+            className="starter reveal"
+            role="group"
+            aria-label="Find your starting point"
+          >
+            {starters.map((s) => (
+              <button
+                key={s.id}
+                className="starter__chip"
+                aria-pressed={starterId === s.id}
+                data-track={`Starting point: ${s.label}`}
+                onClick={() =>
+                  setStarterId((id) => (id === s.id ? null : s.id))
+                }
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        )}
         {starter && (
           <div className="starter__plan" key={starter.id} aria-live="polite">
             <div>
-              <p className="eyebrow">Start with a {starter.engagement.toLowerCase()}</p>
+              <p className="eyebrow">
+                Start with a {starter.engagement.toLowerCase()}
+              </p>
               <p>{starter.plan}</p>
             </div>
-            <a className="btn btn--primary" href={starterMail!} data-track={`Start here: ${starter.label}`}>
+            <a
+              className="btn btn--primary"
+              href={starterMail!}
+              data-track={`Start here: ${starter.label}`}
+            >
               Start here <ArrowIcon />
             </a>
           </div>
         )}
         <div className={`svc-grid ${starter ? "svc-grid--picked" : ""}`}>
           {services.map((s, i) => (
-            <ServiceCard key={s.id} service={s} index={i} picked={!!starter?.services.includes(s.id)} />
+            <ServiceCard
+              key={s.id}
+              service={s}
+              index={i}
+              picked={!!starter?.services.includes(s.id)}
+            />
           ))}
         </div>
       </section>
@@ -207,12 +295,18 @@ export function ServicesView({ profile, onSeeWork }: Props) {
 
       <section className="svc-section">
         <header className="svc-section__head reveal">
-          <p className="eyebrow">How it works</p>
+          <p className="eyebrow">
+            {OPEN_FOR_WORK ? "How it works" : "How I work"}
+          </p>
           <h2>From idea to proof in days</h2>
         </header>
         <ol className="svc-steps">
           {steps.map((s, i) => (
-            <li key={s.title} className="svc-step reveal" style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
+            <li
+              key={s.title}
+              className="svc-step reveal"
+              style={{ "--d": `${i * 90}ms` } as React.CSSProperties}
+            >
               <span className="svc-step__num">{i + 1}</span>
               <h3>{s.title}</h3>
               <p>{s.detail}</p>
@@ -221,44 +315,52 @@ export function ServicesView({ profile, onSeeWork }: Props) {
         </ol>
       </section>
 
-      <section className="svc-section">
-        <header className="svc-section__head reveal">
-          <p className="eyebrow">Ways to work together</p>
-          <h2>Pick the shape that fits</h2>
-        </header>
-        <div className="svc-plans">
-          {engagements.map((e, i) => (
-            <article
-              key={e.name}
-              className={`svc-plan reveal ${e.featured ? "svc-plan--featured" : ""}`}
-              style={{ "--d": `${i * 90}ms` } as React.CSSProperties}
-            >
-              {e.featured && <span className="svc-plan__badge">End to end</span>}
-              <h3>{e.name}</h3>
-              <p className="svc-plan__length">{e.length}</p>
-              <p>{e.summary}</p>
-              <ul>
-                {e.includes.map((x) => (
-                  <li key={x}>{x}</li>
-                ))}
-              </ul>
-              <p className="svc-plan__note">Opens an email with a few questions to fill in.</p>
-              <a
-                className={`btn ${e.featured ? "btn--primary" : "btn--plain"}`}
-                href={engagementMail(profile.email, e)}
-                data-track={`Ask about: ${e.name}`}
+      {OPEN_FOR_WORK && (
+        <section className="svc-section">
+          <header className="svc-section__head reveal">
+            <p className="eyebrow">Ways to work together</p>
+            <h2>Pick the shape that fits</h2>
+          </header>
+          <div className="svc-plans">
+            {engagements.map((e, i) => (
+              <article
+                key={e.name}
+                className={`svc-plan reveal ${e.featured ? "svc-plan--featured" : ""}`}
+                style={{ "--d": `${i * 90}ms` } as React.CSSProperties}
               >
-                Ask about a {e.name.toLowerCase()}
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
+                {e.featured && (
+                  <span className="svc-plan__badge">End to end</span>
+                )}
+                <h3>{e.name}</h3>
+                <p className="svc-plan__length">{e.length}</p>
+                <p>{e.summary}</p>
+                <ul>
+                  {e.includes.map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
+                </ul>
+                <p className="svc-plan__note">
+                  Opens an email with a few questions to fill in.
+                </p>
+                <a
+                  className={`btn ${e.featured ? "btn--primary" : "btn--plain"}`}
+                  href={engagementMail(profile.email, e)}
+                  data-track={`Ask about: ${e.name}`}
+                >
+                  Ask about a {e.name.toLowerCase()}
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="svc-section svc-section--tight">
         <header className="svc-section__head reveal">
           <p className="eyebrow">Toolkit</p>
-          <h2>Comfortable in your stack</h2>
+          <h2>
+            {OPEN_FOR_WORK ? "Comfortable in your stack" : "Tools I work in"}
+          </h2>
         </header>
         <div className="svc-marquee" aria-label={toolkit.join(", ")}>
           <div className="svc-marquee__track" aria-hidden>
@@ -271,16 +373,47 @@ export function ServicesView({ profile, onSeeWork }: Props) {
         </div>
       </section>
 
-      <section className="svc-cta reveal">
-        <h2>Have data that isn't pulling its weight?</h2>
-        <p>Tell me what you're working with. I'll reply with where I think the opportunity is, no strings attached.</p>
-        <a className="btn btn--primary btn--large" href={contact} data-track="Tell me about your data">
-          Tell me about your data <ArrowIcon />
-        </a>
-        <p className="svc-cta__email">
-          or email <a href={`mailto:${profile.email}`} data-track="Services footer email">{profile.email}</a>
-        </p>
-      </section>
+      {!OPEN_FOR_WORK && (
+        <section className="svc-cta reveal">
+          <h2>See it in practice.</h2>
+          <p>
+            Every line on this page comes from shipped work. The career map and
+            the resume show where.
+          </p>
+          <button
+            className="btn btn--primary btn--large"
+            onClick={onSeeWork}
+            data-track="See the work (end)"
+          >
+            See the work <ArrowIcon />
+          </button>
+        </section>
+      )}
+      {OPEN_FOR_WORK && (
+        <section className="svc-cta reveal">
+          <h2>Have data that isn't pulling its weight?</h2>
+          <p>
+            Tell me what you're working with. I'll reply with where I think the
+            opportunity is, no strings attached.
+          </p>
+          <a
+            className="btn btn--primary btn--large"
+            href={contact}
+            data-track="Tell me about your data"
+          >
+            Tell me about your data <ArrowIcon />
+          </a>
+          <p className="svc-cta__email">
+            or email{" "}
+            <a
+              href={`mailto:${profile.email}`}
+              data-track="Services footer email"
+            >
+              {profile.email}
+            </a>
+          </p>
+        </section>
+      )}
     </main>
   );
 }
@@ -301,7 +434,15 @@ function engagementMail(email: string, e: (typeof engagements)[number]) {
   return `mailto:${email}?subject=${encodeURIComponent(`${e.name} inquiry`)}&body=${encodeURIComponent(body)}`;
 }
 
-function ServiceCard({ service, index, picked }: { service: Service; index: number; picked: boolean }) {
+function ServiceCard({
+  service,
+  index,
+  picked,
+}: {
+  service: Service;
+  index: number;
+  picked: boolean;
+}) {
   // Tilt toward the pointer, with a soft light that follows it.
   const onMove = (e: React.PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse" || reducedMotion()) return;
@@ -346,20 +487,61 @@ function ServiceCard({ service, index, picked }: { service: Service; index: numb
 /** Decorative connected nodes in the hero, drifting slower than the orbs. */
 function DataNetwork() {
   const nodes = [
-    [120, 140], [300, 80], [460, 210], [640, 120], [820, 240], [980, 100],
-    [200, 360], [420, 430], [610, 340], [790, 460], [1000, 370], [1120, 220],
+    [120, 140],
+    [300, 80],
+    [460, 210],
+    [640, 120],
+    [820, 240],
+    [980, 100],
+    [200, 360],
+    [420, 430],
+    [610, 340],
+    [790, 460],
+    [1000, 370],
+    [1120, 220],
   ];
   const links = [
-    [0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 11], [0, 6], [6, 7], [7, 8],
-    [8, 9], [9, 10], [10, 11], [2, 8], [3, 8], [4, 10], [1, 6],
+    [0, 1],
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [4, 5],
+    [5, 11],
+    [0, 6],
+    [6, 7],
+    [7, 8],
+    [8, 9],
+    [9, 10],
+    [10, 11],
+    [2, 8],
+    [3, 8],
+    [4, 10],
+    [1, 6],
   ];
   return (
-    <svg className="svc-hero__layer svc-hero__net" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden>
+    <svg
+      className="svc-hero__layer svc-hero__net"
+      viewBox="0 0 1200 520"
+      preserveAspectRatio="xMidYMid slice"
+      aria-hidden
+    >
       {links.map(([a, b], i) => (
-        <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} />
+        <line
+          key={i}
+          x1={nodes[a][0]}
+          y1={nodes[a][1]}
+          x2={nodes[b][0]}
+          y2={nodes[b][1]}
+        />
       ))}
       {nodes.map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r={i % 3 === 0 ? 6 : 4} style={{ "--i": i } as React.CSSProperties} />
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r={i % 3 === 0 ? 6 : 4}
+          style={{ "--i": i } as React.CSSProperties}
+        />
       ))}
     </svg>
   );
@@ -383,7 +565,10 @@ function ServiceIcon({ name }: { name: Service["icon"] }) {
     web: (
       <>
         <circle cx="12" cy="12" r="9" {...p} />
-        <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" {...p} />
+        <path
+          d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"
+          {...p}
+        />
       </>
     ),
     revenue: <path d="M4 19l5-6 4 3 7-9M15 7h5v5" {...p} />,
@@ -413,13 +598,22 @@ function ServiceIcon({ name }: { name: Service["icon"] }) {
     ),
     ai: (
       <>
-        <path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" {...p} />
-        <path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" {...p} />
+        <path
+          d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"
+          {...p}
+        />
+        <path
+          d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"
+          {...p}
+        />
       </>
     ),
     lead: (
       <>
-        <path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z" {...p} />
+        <path
+          d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"
+          {...p}
+        />
       </>
     ),
   };
