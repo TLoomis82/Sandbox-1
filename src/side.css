@@ -944,27 +944,33 @@
   background: #ffd24a;
   vertical-align: 1px;
 }
-/* Lulu's hardcover button with its price underneath. */
+/* Lulu's hardcover button with its price underneath. The price hangs in the
+   bottom padding and the top padding matches it, so the button itself (not
+   button plus price) lines up with the buttons beside it. */
 .hc-buy {
+  position: relative;
   display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
+  padding-block: 16px;
 }
-/* Lulu pads its button 24px on every side. Pull most of that back in so the
-   button sits level with its neighbours and the price sits close under it. */
+/* Lulu pads its button 24px on every side. Pull that back in. */
 .hc-buy lulu-buy-button {
-  margin: -18px -16px;
+  margin: -22px -18px;
+}
+.hc-buy__price {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  opacity: 0.85;
 }
 /* A row holding the hardcover button keeps every button its own height. */
 :has(> .hc-buy) {
   align-items: center;
-}
-.hc-buy__price {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  opacity: 0.85;
 }
 .shelf__more {
   margin: 10px 0 0;
