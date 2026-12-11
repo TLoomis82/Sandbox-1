@@ -6,17 +6,19 @@ export const BOOK_IDS: BookId[] = ["gobbledygook", "vitamemes", "remya", "sir-ta
 export const isBookId = (v: string): v is BookId => (BOOK_IDS as string[]).includes(v);
 
 /**
- * Selling the books. Each book can be sold two ways: a PDF (buyUrl, the
- * checkout link) and a paperback (paperbackUrl, the book's Amazon page). Paste
- * a link in and its button appears. While a book has neither, it is "Coming
- * soon" and the button joins its waitlist instead. The PDFs themselves must
- * never be added to this repo: it is public.
+ * Selling the books. Each book can be sold three ways: a hardcover (hardcover,
+ * the id from its Lulu buy button), a PDF (buyUrl, the checkout link) and a
+ * paperback (paperbackUrl, the book's Amazon page). Fill one in and its button
+ * appears. While a book has none, it is "Coming soon". Until the PDF is out
+ * the waitlist button stays. The PDFs themselves must never be added to this
+ * repo: it is public.
  */
-export const BOOK_SALES: Record<BookId, { price: string; buyUrl: string; paperbackUrl: string }> = {
-  gobbledygook: { price: "$4.99", buyUrl: "", paperbackUrl: "" },
-  vitamemes: { price: "$4.99", buyUrl: "", paperbackUrl: "" },
-  remya: { price: "$4.99", buyUrl: "", paperbackUrl: "" },
-  "sir-talks-a-lot": { price: "$4.99", buyUrl: "", paperbackUrl: "" },
+export type BookSale = { price: string; buyUrl: string; paperbackUrl: string; hardcover: string; hardcoverPrice: string };
+export const BOOK_SALES: Record<BookId, BookSale> = {
+  gobbledygook: { price: "$4.99", buyUrl: "", paperbackUrl: "", hardcover: "f9499cd4-0c6b-46a8-b453-52f9ea9d1913", hardcoverPrice: "$26.99" },
+  vitamemes: { price: "$4.99", buyUrl: "", paperbackUrl: "", hardcover: "e2b2b606-21d1-4bf2-82ea-c6e41a63f846", hardcoverPrice: "$24.99" },
+  remya: { price: "$4.99", buyUrl: "", paperbackUrl: "", hardcover: "70899ea7-95f7-4351-9747-c20e88fe980b", hardcoverPrice: "$26.99" },
+  "sir-talks-a-lot": { price: "$4.99", buyUrl: "", paperbackUrl: "", hardcover: "5bc6bcc6-03f5-49b4-8145-8f5ee9b6ec16", hardcoverPrice: "$25.99" },
 };
 
 /** Every friend in the bowl, in book order. Art lives in /side/books/vita/<id>.webp. */
