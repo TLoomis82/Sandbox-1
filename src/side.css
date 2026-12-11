@@ -949,7 +949,16 @@
   display: inline-flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
+}
+/* Lulu pads its button 24px on every side. Pull most of that back in so the
+   button sits level with its neighbours and the price sits close under it. */
+.hc-buy lulu-buy-button {
+  margin: -18px -16px;
+}
+/* A row holding the hardcover button keeps every button its own height. */
+:has(> .hc-buy) {
+  align-items: center;
 }
 .hc-buy__price {
   font-size: 12px;
