@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { CloseIcon } from "./icons";
-import { BOOK_SALES, BOOK_SHELF, IPAD_INTEREST_FORM, WAITLIST_FORMS, type BookId } from "../data/books";
+import { BOOK_SHELF, IPAD_INTEREST_FORM, WAITLIST_FORMS, moreSoon, waitingFor, type BookId } from "../data/books";
 import { track } from "../lib/analytics";
 
 /**
@@ -128,10 +128,10 @@ export function Waitlist({ email: contact }: { email: string }) {
           </div>
         ) : (
           <form className="wl__body" onSubmit={submit}>
-            <p className="wl__kicker">{BOOK_SALES[book].hardcover ? "PDF and paperback coming soon" : "Coming soon"}</p>
+            <p className="wl__kicker">{moreSoon(book) || "Coming soon"}</p>
             <h2 id="wl-title">Be first to read it.</h2>
             <p>
-              Leave an email and get one message the day <em>{info.title}</em> goes live as a PDF and a paperback.
+              Leave an email and get one message the day <em>{info.title}</em> goes live {waitingFor(book) === "Paperback" ? "as a paperback" : waitingFor(book) === "PDF" ? "as a PDF" : "as a PDF and a paperback"}.
             </p>
             <p className="wl__trap" aria-hidden>
               <label>

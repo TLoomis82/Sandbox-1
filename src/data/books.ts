@@ -9,16 +9,36 @@ export const isBookId = (v: string): v is BookId => (BOOK_IDS as string[]).inclu
  * Selling the books. Each book can be sold three ways: a hardcover (hardcover,
  * the id from its Lulu buy button), a PDF (buyUrl, the checkout link) and a
  * paperback (paperbackUrl, the book's Amazon page). Fill one in and its button
- * appears. While a book has none, it is "Coming soon". Until the PDF is out
- * the waitlist button stays. The PDFs themselves must never be added to this
+ * appears. While a book has none, it is "Coming soon". Until the paperback is
+ * out the waitlist button stays. The PDFs themselves must never be added to this
  * repo: it is public.
  */
-export type BookSale = { price: string; buyUrl: string; paperbackUrl: string; hardcover: string; hardcoverPrice: string };
+export type BookSale = { price: string; buyUrl: string; paperbackUrl: string; paperbackPrice: string; hardcover: string; hardcoverPrice: string };
 export const BOOK_SALES: Record<BookId, BookSale> = {
-  gobbledygook: { price: "$4.99", buyUrl: "", paperbackUrl: "", hardcover: "f9499cd4-0c6b-46a8-b453-52f9ea9d1913", hardcoverPrice: "$26.99" },
-  vitamemes: { price: "$4.99", buyUrl: "", paperbackUrl: "", hardcover: "e2b2b606-21d1-4bf2-82ea-c6e41a63f846", hardcoverPrice: "$24.99" },
-  remya: { price: "$4.99", buyUrl: "", paperbackUrl: "", hardcover: "70899ea7-95f7-4351-9747-c20e88fe980b", hardcoverPrice: "$26.99" },
-  "sir-talks-a-lot": { price: "$4.99", buyUrl: "", paperbackUrl: "", hardcover: "5bc6bcc6-03f5-49b4-8145-8f5ee9b6ec16", hardcoverPrice: "$25.99" },
+  gobbledygook: { price: "$4.99", buyUrl: "https://tyler-loomis.kit.com/products/gobbledygook-pdf", paperbackUrl: "", paperbackPrice: "$12.99", hardcover: "f9499cd4-0c6b-46a8-b453-52f9ea9d1913", hardcoverPrice: "$26.99" },
+  vitamemes: { price: "$4.99", buyUrl: "https://tyler-loomis.kit.com/products/vitamemes-pdf", paperbackUrl: "", paperbackPrice: "$12.99", hardcover: "e2b2b606-21d1-4bf2-82ea-c6e41a63f846", hardcoverPrice: "$24.99" },
+  remya: { price: "$4.99", buyUrl: "https://tyler-loomis.kit.com/products/remya-pdf", paperbackUrl: "", paperbackPrice: "$12.99", hardcover: "70899ea7-95f7-4351-9747-c20e88fe980b", hardcoverPrice: "$26.99" },
+  "sir-talks-a-lot": { price: "$4.99", buyUrl: "https://tyler-loomis.kit.com/products/sir-talks-pdf", paperbackUrl: "", paperbackPrice: "$12.99", hardcover: "5bc6bcc6-03f5-49b4-8145-8f5ee9b6ec16", hardcoverPrice: "$25.99" },
+};
+
+/** All four PDFs sold as one Kit product. Leave url empty to hide the offer. */
+export const PDF_BUNDLE = {
+  name: "The Snuggle Time Collection",
+  price: "$14.99",
+  saves: "$4.97",
+  url: "https://tyler-loomis.kit.com/products/cuddlebundle-pdf",
+};
+
+/** What a book's waitlist is still for: "PDF and paperback", "PDF", "Paperback", or "" once both are out. */
+export const waitingFor = (book: BookId) => {
+  const { buyUrl, paperbackUrl } = BOOK_SALES[book];
+  return !buyUrl && !paperbackUrl ? "PDF and paperback" : !buyUrl ? "PDF" : !paperbackUrl ? "Paperback" : "";
+};
+
+/** The "coming soon" line for a book that is partly out, or "" when nothing or everything is out. */
+export const moreSoon = (book: BookId) => {
+  const { buyUrl, paperbackUrl, hardcover } = BOOK_SALES[book];
+  return (hardcover || buyUrl || paperbackUrl) && waitingFor(book) ? `${waitingFor(book)} coming soon` : "";
 };
 
 /** Every friend in the bowl, in book order. Art lives in /side/books/vita/<id>.webp. */

@@ -23,6 +23,8 @@ import { ScreenplaysPage } from "./components/ScreenplaysPage";
 import { MAN_IN_COMA, STORY_MAKER, VideoTeaser } from "./components/VideoTeaser";
 import { UnwrittenPath } from "./components/UnwrittenPath";
 import { Waitlist } from "./components/Waitlist";
+import { Bag } from "./components/Bag";
+import { PdfNews } from "./components/PdfNews";
 import { GobbledygookBook } from "./components/GobbledygookBook";
 import { FruitBowlBook } from "./components/FruitBowlBook";
 import { BOOK_IDS, isBookId, type BookId } from "./data/books";
@@ -377,6 +379,8 @@ export default function App() {
       {coma && <VideoTeaser film={MAN_IN_COMA} email={profile.email} onClose={closeComa} />}
       {path && <UnwrittenPath email={profile.email} onClose={closePath} />}
       <Waitlist email={profile.email} />
+      <Bag />
+      <PdfNews show={view === "books" || Boolean(book)} />
       {book === "gobbledygook" && <GobbledygookBook email={profile.email} onClose={closeBook} />}
       {book === "vitamemes" && <FruitBowlBook email={profile.email} onClose={closeBook} />}
       {book === "remya" && <RemyaBook email={profile.email} onClose={closeBook} />}

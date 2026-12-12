@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { ArrowIcon, PlayIcon } from "./icons";
-import { BOOK_SALES, BOOK_SHELF, BOOK_BYLINE, type BookId } from "../data/books";
-import { BuyBook, comingSoon, moreSoon } from "./BuyBook";
+import { BOOK_SALES, BOOK_SHELF, BOOK_BYLINE, PDF_BUNDLE, type BookId } from "../data/books";
+import { BuyBook, KitLink, comingSoon, moreSoon } from "./BuyBook";
 import { AboutAuthors } from "./AboutAuthors";
 import { GobbleBanner } from "./GobbleBanner";
 import { RemyaBanner } from "./RemyaBanner";
@@ -17,8 +17,13 @@ type Props = {
   onOpenScreenplays: () => void;
 };
 
-const onSale = BOOK_SHELF.some((b) => BOOK_SALES[b.id].buyUrl || BOOK_SALES[b.id].paperbackUrl);
-const inHardcover = BOOK_SHELF.some((b) => BOOK_SALES[b.id].hardcover);
+const has = (k: "hardcover" | "buyUrl" | "paperbackUrl") => BOOK_SHELF.some((b) => BOOK_SALES[b.id][k]);
+const OUT = [has("hardcover") && "in hardcover", has("buyUrl") && "as a PDF", has("paperbackUrl") && "as a paperback"].filter(Boolean);
+const SOON = [!has("buyUrl") && "PDFs", !has("paperbackUrl") && "Paperbacks"].filter(Boolean).join(" and ").replace(" and P", " and p");
+/** The line under the shelf headline: which formats are out and which are still to come. */
+const SHELF_LINE = !OUT.length
+  ? " All four are coming soon. Join a waitlist for an email on launch day."
+  : ` Take one home ${OUT.length > 2 ? `${OUT[0]}, ${OUT[1]} or ${OUT[2]}` : OUT.join(" or ")}.${SOON ? ` ${SOON} are coming soon, with a waitlist for each.` : ""}`;
 
 /**
  * Children's Books: a small bookshop. Its own header replaces the resume
@@ -52,11 +57,7 @@ export function BooksPage({ onOpenBook, onBack, onHome, onOpenScreenplays }: Pro
         <h1>Picture books made for snuggling up and reading out loud.</h1>
         <p className="shop__sub">
           Four stories with silly voices, big feelings and plenty of giggles. Peek inside any of them.
-          {onSale
-            ? " Take one home as a PDF or a paperback."
-            : inHardcover
-              ? " Take one home in hardcover. PDFs and paperbacks are coming soon, with a waitlist for each."
-              : " All four are coming soon. Join a waitlist for an email on launch day."}
+          {SHELF_LINE}
         </p>
         <p className="shop__by">{BOOK_BYLINE}</p>
       </section>
@@ -79,10 +80,31 @@ export function BooksPage({ onOpenBook, onBack, onHome, onOpenScreenplays }: Pro
               </NavLink>
               <BuyBook book={b.id} className="btn shelf__buy" track={`${b.track} shelf`} />
             </div>
-            {moreSoon(b.id) && <p className="shelf__more">PDF and paperback coming soon</p>}
+            {moreSoon(b.id) && <p className="shelf__more">{moreSoon(b.id)}</p>}
           </article>
         ))}
       </section>
+
+      {PDF_BUNDLE.url && (
+        <section className="bundle" aria-label={PDF_BUNDLE.name}>
+          <div className="bundle__covers" aria-hidden>
+            {BOOK_SHELF.map((b) => (
+              <img key={b.id} src={b.poster} alt="" width={b.width} height={b.height} loading="lazy" />
+            ))}
+          </div>
+          <div className="bundle__text">
+            <p className="bundle__kicker">All four as PDFs</p>
+            <h2>{PDF_BUNDLE.name}</h2>
+            <p>
+              All four picture books as PDFs for {PDF_BUNDLE.price}, delivered by email. That is {PDF_BUNDLE.saves} less
+              than buying them one by one.
+            </p>
+            <KitLink url={PDF_BUNDLE.url} className="btn bundle__buy" track="PDF bundle (shelf)">
+              Get all four PDFs · {PDF_BUNDLE.price}
+            </KitLink>
+          </div>
+        </section>
+      )}
 
       <section className="stage">
         <div className="stage__head">
