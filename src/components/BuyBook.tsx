@@ -142,7 +142,7 @@ const FORMAT = "The book is a classic picture book to read together. The tapping
 
 /** The line under the buttons: what is out, what is coming, and that extra is welcome on the PDF. */
 export function BuyNote({ book, className }: { book: BookId; className: string }) {
-  const { price, buyUrl, paperbackUrl, hardcover, hardcoverPrice } = BOOK_SALES[book];
+  const { price, buyUrl, paperbackUrl, paperbackPrice, hardcover, hardcoverPrice } = BOOK_SALES[book];
   if (hardcover && !buyUrl && !paperbackUrl) {
     return (
       <p className={className}>
@@ -152,11 +152,11 @@ export function BuyNote({ book, className }: { book: BookId; className: string }
       </p>
     );
   }
-  if (hardcover && buyUrl && !paperbackUrl) {
+  if (hardcover && buyUrl) {
     return (
       <p className={className}>
-        The hardcover is {hardcoverPrice}, printed to order and shipped to your door. The full PDF is {price},
-        delivered by email
+        The hardcover is {hardcoverPrice}, printed to order and shipped to your door.
+        {paperbackUrl && ` The paperback is ${paperbackPrice} on Amazon.`} The full PDF is {price}, delivered by email
         {PDF_BUNDLE.url && (
           <>
             , or{" "}
@@ -166,7 +166,11 @@ export function BuyNote({ book, className }: { book: BookId; className: string }
           </>
         )}
         . Want to chip in more toward the next book? Add any amount at the PDF checkout.{" "}
-        <b className="soon-tag">Paperback coming soon</b> Pick it in the format list for an email the day it goes live.{" "}
+        {!paperbackUrl && (
+          <>
+            <b className="soon-tag">Paperback coming soon</b> Pick it in the format list for an email the day it goes live.{" "}
+          </>
+        )}
         {FORMAT}
       </p>
     );

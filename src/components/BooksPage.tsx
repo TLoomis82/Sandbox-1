@@ -18,12 +18,21 @@ type Props = {
 };
 
 const has = (k: "hardcover" | "buyUrl" | "paperbackUrl") => BOOK_SHELF.some((b) => BOOK_SALES[b.id][k]);
-const OUT = [has("hardcover") && "in hardcover", has("buyUrl") && "as a PDF", has("paperbackUrl") && "as a paperback"].filter(Boolean);
-const SOON = [!has("buyUrl") && "PDFs", !has("paperbackUrl") && "Paperbacks"].filter(Boolean).join(" and ").replace(" and P", " and p");
+const papers = BOOK_SHELF.filter((b) => BOOK_SALES[b.id].paperbackUrl).length;
+const allPapers = papers === BOOK_SHELF.length;
+const OUT = [has("hardcover") && "in hardcover", has("buyUrl") && "as a PDF", allPapers && "as a paperback"].filter(Boolean);
+// Paperbacks arrive one book at a time, so the line says how far along they are.
+const SOON = !has("buyUrl")
+  ? `${papers ? "PDFs" : "PDFs and paperbacks"} are coming soon, with a waitlist for each.`
+  : allPapers
+    ? ""
+    : papers
+      ? `${papers === 1 ? "The first paperback is" : "Some paperbacks are"} on Amazon now, and the rest are coming soon.`
+      : "Paperbacks are coming soon, with a waitlist for each.";
 /** The line under the shelf headline: which formats are out and which are still to come. */
 const SHELF_LINE = !OUT.length
   ? " All four are coming soon. Join a waitlist for an email on launch day."
-  : ` Take one home ${OUT.length > 2 ? `${OUT[0]}, ${OUT[1]} or ${OUT[2]}` : OUT.join(" or ")}.${SOON ? ` ${SOON} are coming soon, with a waitlist for each.` : ""}`;
+  : ` Take one home ${OUT.length > 2 ? `${OUT[0]}, ${OUT[1]} or ${OUT[2]}` : OUT.join(" or ")}.${SOON ? ` ${SOON}` : ""}`;
 
 /**
  * Children's Books: a small bookshop. Its own header replaces the resume
