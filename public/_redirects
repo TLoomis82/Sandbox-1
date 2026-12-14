@@ -14,3 +14,6 @@
 /the-unwritten-path      /unwritten-path          301
 /about-me                /about                   301
 /bio                     /about                   301
+# The Services tab lives at /what-i-do while OPEN_FOR_WORK (share-pages.ts) is false.
+# When that switch goes back to true, swap the two addresses on this line.
+/services                /what-i-do               301
