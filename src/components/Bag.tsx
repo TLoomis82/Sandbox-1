@@ -9,12 +9,12 @@ const shelf = (book: BookId) => BOOK_SHELF.find((b) => b.id === book)!;
 const money = (n: number) => `$${n.toFixed(2)}`;
 
 /**
- * A hardcover's checkout: Lulu's own page for that book, opened in a new tab.
- * Lulu's in-page pop-up showed the cart but its "Proceed" button did nothing
- * for visitors, so the bag does not use it. Lulu's page takes one book per
- * link, so each hardcover has its own button.
+ * The hardcover checkout: Lulu's own page, opened in a new tab, with every
+ * hardcover in the bag on one order. Lulu only takes several books in one
+ * cart when their buy buttons live in the same Lulu channel, so all four
+ * buttons in books.ts must stay in one channel.
  */
-const luluLink = (id: string) => `https://svc.lulu.com/?items=${id}`;
+const luluLink = (ids: string[]) => `https://svc.lulu.com/?${ids.map((id) => `items=${id}:1`).join("&")}`;
 
 /** The bag has a little face. It smiles all the time and beams when a book lands in it. */
 function BagIcon() {
@@ -153,31 +153,17 @@ export function Bag() {
               <section>
                 <h3>Hardcovers</h3>
                 <p className="bag__how">Printed to order and shipped to you. Shipping is added at checkout.</p>
-                {hard.length > 1 && (
-                  <p className="bag__notice">
-                    <b>One hardcover per checkout for now.</b> Our printer's checkout can't take more than one book at a time at the
-                    moment. We've reported it and hope to have it fixed soon. Until then, please buy each hardcover on its own. Sorry
-                    for the inconvenience!
-                  </p>
-                )}
-                <ul>
-                  {hard.map((i) => (
-                    <li key={i.book} className="bag__pdf">
-                      <Line item={i} />
-                      <a
-                        className={`bag__pay${hard.length > 1 ? " bag__pay--small" : ""}`}
-                        href={luluLink(BOOK_SALES[i.book].hardcover)}
-                        target="_blank"
-                        rel="noopener"
-                        onClick={() => track("bag_checkout", { seller: "lulu", book: i.book, value: dollars(priceOf(i)) })}
-                        data-track={`Bag: Buy the hardcover (${shelf(i.book).track})`}
-                      >
-                        {hard.length > 1 ? "Buy this hardcover" : "Check out the hardcover"} · {priceOf(i)}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-                
+                <ul>{hard.map((i) => <li key={i.book}><Line item={i} /></li>)}</ul>
+                <a
+                  className="bag__pay"
+                  href={luluLink(hard.map((i) => BOOK_SALES[i.book].hardcover))}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={() => track("bag_checkout", { seller: "lulu", books: hard.length, value: hardTotal })}
+                  data-track="Bag: Check out the hardcovers"
+                >
+                  Check out {hard.length === 1 ? "the hardcover" : `${hard.length} hardcovers`} · {money(hardTotal)}
+                </a>
                 <p className="bag__gift">Sending a gift? Hardcovers can ship to any address.</p>
               </section>
             )}
