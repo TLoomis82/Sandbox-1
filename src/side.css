@@ -2408,3 +2408,10 @@
     display: none;
   }
 }
+
+/* Lulu adds its own floating cart tab to the page. The book bag is the one cart
+   here, so Lulu's tab stays out of sight. The bag still opens Lulu's checkout. */
+.lulu-floating-cart,
+[class*="lulu-floating"] {
+  display: none !important;
+}
