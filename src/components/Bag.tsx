@@ -1,41 +1,20 @@
-import { createElement, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { CloseIcon } from "./icons";
 import { KitLink } from "./BuyBook";
 import { BOOK_SALES, BOOK_SHELF, PDF_BUNDLE, type BookId } from "../data/books";
 import { track } from "../lib/analytics";
 import { BAG_FED, BAG_OPEN, addToBag, bagLine, dollars, priceOf, removeFormat, removeFromBag, useBag, type BagItem } from "../lib/bag";
 
-const LULU_SCRIPT = "https://js.lulu.com/lulu-buy.js";
-const LULU_ORIGIN = "https://svc.lulu.com";
 const shelf = (book: BookId) => BOOK_SHELF.find((b) => b.id === book)!;
 const money = (n: number) => `$${n.toFixed(2)}`;
 
 /**
- * Hands the bag's hardcovers to Lulu. Lulu keeps one cart for every buy button
- * on the page, and a tap on a button adds its book and opens the checkout. So
- * each hardcover has a hidden Lulu button here, and this taps the ones Lulu's
- * cart does not hold yet. With nothing new to add it opens Lulu's own cart. If
- * Lulu's buttons have not loaded, the first book's checkout page opens instead.
+ * A hardcover's checkout: Lulu's own page for that book, opened in a new tab.
+ * Lulu's in-page pop-up showed the cart but its "Proceed" button did nothing
+ * for visitors, so the bag does not use it. Lulu's page takes one book per
+ * link, so each hardcover has its own button.
  */
-function checkoutHardcovers(ids: string[]) {
-  const cta = (id: string) =>
-    document.querySelector(`.bag__lulu lulu-buy-button[buy-button-id="${id}"]`)?.shadowRoot?.querySelector<HTMLElement>(".cta-button");
-  if (ids.some((id) => !cta(id))) {
-    window.open(`${LULU_ORIGIN}/?items=${ids[0]}`, "_blank", "noopener");
-    return;
-  }
-  let held = "";
-  try {
-    held = localStorage.getItem("lulu-cart") ?? "";
-  } catch {
-    /* No storage: treat Lulu's cart as empty. */
-  }
-  const fresh = ids.filter((id) => !held.includes(id));
-  if (fresh.length) return fresh.forEach((id) => cta(id)!.click());
-  const cart = document.querySelector<HTMLElement>(".lulu-floating-cart button, .lulu-floating-cart");
-  if (cart) cart.click();
-  else window.open(`${LULU_ORIGIN}/?items=${ids[0]}`, "_blank", "noopener");
-}
+const luluLink = (id: string) => `https://svc.lulu.com/?items=${id}`;
 
 /** The bag has a little face. It smiles all the time and beams when a book lands in it. */
 function BagIcon() {
@@ -116,24 +95,6 @@ export function Bag() {
     return () => window.removeEventListener("keydown", key);
   }, [open]);
 
-  // Lulu's script, once a hardcover is in the bag. When Lulu says an order went through, its books leave the bag.
-  useEffect(() => {
-    if (!hard.length) return;
-    if (!document.querySelector(`script[src="${LULU_SCRIPT}"]`)) {
-      const s = document.createElement("script");
-      s.src = LULU_SCRIPT;
-      s.defer = true;
-      document.head.appendChild(s);
-    }
-    const done = (e: MessageEvent) => {
-      if (e.origin !== LULU_ORIGIN || (e.data as { type?: string } | null)?.type !== "CHECKOUT_COMPLETED") return;
-      track("bag_purchase", { seller: "lulu", value: hardTotal });
-      removeFormat("hardcover");
-    };
-    window.addEventListener("message", done);
-    return () => window.removeEventListener("message", done);
-  }, [hard.length, hardTotal]);
-
   // One offer at a time: the PDF set first, then the PDF of a hardcover in the bag.
   const lone = hard.find((h) => BOOK_SALES[h.book].buyUrl && !pdfs.some((p) => p.book === h.book));
   const addAllPdfs = () => BOOK_SHELF.forEach((b) => BOOK_SALES[b.id].buyUrl && addToBag({ book: b.id, format: "pdf" }));
@@ -179,13 +140,6 @@ export function Bag() {
         {say && !open && items.length > 0 && <span key={say}>{say}</span>}
       </p>
 
-      {/* Lulu's own buttons, out of sight: the bag taps them at checkout. */}
-      <div className="bag__lulu" aria-hidden>
-        {hard.map((i) =>
-          createElement("lulu-buy-button", { key: i.book, "buy-button-id": BOOK_SALES[i.book].hardcover, variant: "button-only", tabIndex: -1 }),
-        )}
-      </div>
-
       {open && (
         <div className="bag" onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
           <div className="bag__panel" role="dialog" aria-modal="true" aria-label="Your book bag">
@@ -199,16 +153,24 @@ export function Bag() {
               <section>
                 <h3>Hardcovers</h3>
                 <p className="bag__how">Printed to order and shipped to you. Shipping is added at checkout.</p>
-                <ul>{hard.map((i) => <li key={i.book}><Line item={i} /></li>)}</ul>
-                <button
-                  className="bag__pay"
-                  onClick={() => {
-                    track("bag_checkout", { seller: "lulu", value: hardTotal });
-                    checkoutHardcovers(hard.map((i) => BOOK_SALES[i.book].hardcover));
-                  }}
-                >
-                  Check out {hard.length === 1 ? "the hardcover" : `${hard.length} hardcovers`} · {money(hardTotal)}
-                </button>
+                <ul>
+                  {hard.map((i) => (
+                    <li key={i.book} className="bag__pdf">
+                      <Line item={i} />
+                      <a
+                        className={`bag__pay${hard.length > 1 ? " bag__pay--small" : ""}`}
+                        href={luluLink(BOOK_SALES[i.book].hardcover)}
+                        target="_blank"
+                        rel="noopener"
+                        onClick={() => track("bag_checkout", { seller: "lulu", book: i.book, value: dollars(priceOf(i)) })}
+                        data-track={`Bag: Buy the hardcover (${shelf(i.book).track})`}
+                      >
+                        {hard.length > 1 ? "Buy this hardcover" : "Check out the hardcover"} · {priceOf(i)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                {hard.length > 1 && <p className="bag__how">Each hardcover has its own checkout, which opens in a new tab.</p>}
                 <p className="bag__gift">Sending a gift? Hardcovers can ship to any address.</p>
               </section>
             )}
