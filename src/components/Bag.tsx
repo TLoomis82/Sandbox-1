@@ -153,6 +153,13 @@ export function Bag() {
               <section>
                 <h3>Hardcovers</h3>
                 <p className="bag__how">Printed to order and shipped to you. Shipping is added at checkout.</p>
+                {hard.length > 1 && (
+                  <p className="bag__notice">
+                    <b>One hardcover per checkout for now.</b> Our printer's checkout can't take more than one book at a time at the
+                    moment. We've reported it and hope to have it fixed soon. Until then, please buy each hardcover on its own. Sorry
+                    for the inconvenience!
+                  </p>
+                )}
                 <ul>
                   {hard.map((i) => (
                     <li key={i.book} className="bag__pdf">
@@ -170,7 +177,7 @@ export function Bag() {
                     </li>
                   ))}
                 </ul>
-                {hard.length > 1 && <p className="bag__how">Each hardcover has its own checkout, which opens in a new tab.</p>}
+                
                 <p className="bag__gift">Sending a gift? Hardcovers can ship to any address.</p>
               </section>
             )}
