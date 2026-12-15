@@ -15,7 +15,7 @@ export const isBookId = (v: string): v is BookId => (BOOK_IDS as string[]).inclu
  */
 export type BookSale = { price: string; buyUrl: string; paperbackUrl: string; paperbackPrice: string; hardcover: string; hardcoverPrice: string };
 export const BOOK_SALES: Record<BookId, BookSale> = {
-  gobbledygook: { price: "$4.99", buyUrl: "https://tyler-loomis.kit.com/products/gobbledygook-pdf", paperbackUrl: "", paperbackPrice: "$12.99", hardcover: "3c159a13-4cbd-4807-84e5-e7519d7fbd51", hardcoverPrice: "$26.99" },
+  gobbledygook: { price: "$4.99", buyUrl: "https://tyler-loomis.kit.com/products/gobbledygook-pdf", paperbackUrl: "https://www.amazon.com/dp/B0HW6Z5NQC", paperbackPrice: "$16.99", hardcover: "3c159a13-4cbd-4807-84e5-e7519d7fbd51", hardcoverPrice: "$26.99" },
   vitamemes: { price: "$4.99", buyUrl: "https://tyler-loomis.kit.com/products/vitamemes-pdf", paperbackUrl: "https://www.amazon.com/dp/B0HVYBQQ8C", paperbackPrice: "$15.99", hardcover: "b9f8e70b-1793-44d1-bf4b-4dd3b4901c1a", hardcoverPrice: "$24.99" },
   remya: { price: "$4.99", buyUrl: "https://tyler-loomis.kit.com/products/remya-pdf", paperbackUrl: "https://www.amazon.com/dp/B0HVNL84WC", paperbackPrice: "$16.99", hardcover: "70899ea7-95f7-4351-9747-c20e88fe980b", hardcoverPrice: "$26.99" },
   "sir-talks-a-lot": { price: "$4.99", buyUrl: "https://tyler-loomis.kit.com/products/sir-talks-pdf", paperbackUrl: "https://www.amazon.com/dp/B0HW1JB1F8", paperbackPrice: "$16.99", hardcover: "a15ee9c4-bf0c-4f72-82db-68910d62921c", hardcoverPrice: "$25.99" },
